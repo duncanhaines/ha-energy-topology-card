@@ -1,0 +1,25 @@
+type: custom:ha-energy-topology-card
+phases: 3
+phase_load_mode: direct
+grid_positive_is: export
+battery_positive_is: charge
+entities:
+  grid_power: sensor.grid_net_power
+  load_l1: sensor.house_power_l1
+  load_l2: sensor.house_power_l2
+  load_l3: sensor.house_power_l3
+  solar_power: sensor.pv_total_power
+  pv1: sensor.pv_string_1_power
+  pv2: sensor.pv_string_2_power
+  battery_power: sensor.battery_net_power
+  battery_soc: sensor.battery_soc
+battery:
+  capacity_kwh: 10
+  reserve_percent: 10
+daily_entities:
+  home: sensor.house_energy_today
+  grid_import: sensor.grid_import_today
+  grid_export: sensor.grid_export_today
+  solar: sensor.solar_energy_today
+  battery_charge: sensor.battery_charge_today
+  battery_discharge: sensor.battery_discharge_today

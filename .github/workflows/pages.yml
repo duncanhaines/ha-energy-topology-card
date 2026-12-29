@@ -1,0 +1,39 @@
+name: Publish interactive demo
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Confirm release metadata is ready
+        run: |
+          test -f LICENSE
+          node -e 'const v=require("./package.json").version;if(!/^[1-9][0-9]*\./.test(v))throw Error("Stamp public release version before deploying")'
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run verify:source
+      - run: npm run build
+      - run: git diff --exit-code -- dist/ha-energy-topology-card.js
+      - run: node scripts/test-demo.cjs
+      - run: node scripts/build-demo.cjs
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .work/pages
+      - id: deployment
+        uses: actions/deploy-pages@v5

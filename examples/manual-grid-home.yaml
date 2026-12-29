@@ -1,0 +1,4 @@
+type: custom:ha-energy-topology-card
+entities:
+  grid_power: sensor.grid_power
+  house_load: sensor.house_power

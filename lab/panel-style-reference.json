@@ -1,0 +1,546 @@
+{
+  "baseline": {
+    "day/live/grid_import": {
+      "markup": "d38ce333e29f006823d3ad35e2befa9091c580b7d8132398a71fe92e5f49fa78",
+      "text": "a30c7c3f0d2cb2321ec9570282aaa2791e813249cadb261691e8a65c7c00fe88",
+      "aria": "9d4b9953f61e8f372cdbbc365f483106011cc1a1b3b2089259a0cc3a745b579c"
+    },
+    "day/live/solar": {
+      "markup": "c6b8416a5299abba1e343070d22b63a56a95fbe74c8331989531e63671b37f0f",
+      "text": "c36e2d454e615105cf1e95aff89cc4146f0627810f6a16310894cb0032394cb9",
+      "aria": "012a8576c39fa30ced0edf4592d820aebc41c82974670cbcaf17eadc5be6c8db"
+    },
+    "day/live/home": {
+      "markup": "30aca3509ef24918831fdf110e7b281e6b38ec73212990c94982a3675e85b635",
+      "text": "0d39a4b0c36458dbea6768ad97a30516db1eb2e5fab37b3459764332b40a2ce1",
+      "aria": "7a64cbb3ba3f8ed471353ad7738302788fc3d6a8857508982e1c1ed2d62f58b9"
+    },
+    "day/live/battery": {
+      "markup": "14c951cb0ce51512e4fa228f55f523a88e73b9db6398ab832d2150ce70e31947",
+      "text": "8b8f942299cd64ba63e88ffd7ee6c95a506c1ba4cf597d8b4d1fb3360a0f2e15",
+      "aria": "71b33a29b5012484b1df5e70af95b16cd9dc903e6089f2caa0d76e220813a5d0"
+    },
+    "day/today/grid_import": {
+      "markup": "d38ce333e29f006823d3ad35e2befa9091c580b7d8132398a71fe92e5f49fa78",
+      "text": "a30c7c3f0d2cb2321ec9570282aaa2791e813249cadb261691e8a65c7c00fe88",
+      "aria": "9d4b9953f61e8f372cdbbc365f483106011cc1a1b3b2089259a0cc3a745b579c"
+    },
+    "day/today/solar": {
+      "markup": "c6b8416a5299abba1e343070d22b63a56a95fbe74c8331989531e63671b37f0f",
+      "text": "c36e2d454e615105cf1e95aff89cc4146f0627810f6a16310894cb0032394cb9",
+      "aria": "012a8576c39fa30ced0edf4592d820aebc41c82974670cbcaf17eadc5be6c8db"
+    },
+    "day/today/home": {
+      "markup": "434e0820a2b9e21f682cf1788b7caf7fe9e95eeb689c5869dd3df7f352ac2dbf",
+      "text": "0cc22d063230f11a9711cf36d452d283ba37b3837011b3d78e2df2d56b4e7762",
+      "aria": "7a64cbb3ba3f8ed471353ad7738302788fc3d6a8857508982e1c1ed2d62f58b9"
+    },
+    "day/today/battery": {
+      "markup": "14c951cb0ce51512e4fa228f55f523a88e73b9db6398ab832d2150ce70e31947",
+      "text": "8b8f942299cd64ba63e88ffd7ee6c95a506c1ba4cf597d8b4d1fb3360a0f2e15",
+      "aria": "71b33a29b5012484b1df5e70af95b16cd9dc903e6089f2caa0d76e220813a5d0"
+    },
+    "day/costs": {
+      "markup": "de216a6076985c2abcfab04d8af2f31138a636472793837b4181f5e9b3187ab5",
+      "text": "9d3f7dfb415faf9c7114ac53aa56fefc804876af7b4365e975e64d25d5854bda",
+      "aria": "b765a0b7aa319419ae7819e22fe52fd579a2fd302af390dc89d197cc1b302ddb"
+    },
+    "actual/live/grid_import": {
+      "markup": "4ba7208d0f67e7cbf9b9cdb008758f56ae2c6a4252d1cd1df989b2a8a5f247b6",
+      "text": "9de2f420ef54c6e8244be9db955a2f9e876101cc830236f35fac2ce6c9ec2dee",
+      "aria": "5c26e157aaceec0e7d48755ecca9de7c11e5a196e3d041c4c461d978b18164ef"
+    },
+    "actual/live/solar": {
+      "markup": "697273121a554c5c2fadf0fb177dbf58def0c5ffb7b2a7f235db5bd4ac1c4fe7",
+      "text": "0a799b272cec61b31b6210d07eb61cbe4d8e0203c5e20dc698d5b1dd9f828da8",
+      "aria": "5c26e157aaceec0e7d48755ecca9de7c11e5a196e3d041c4c461d978b18164ef"
+    },
+    "actual/live/home": {
+      "markup": "bdbae56f5db35b8726ccdad865d3002b63187b7d861a6cbf29cf407fc86102a3",
+      "text": "2391e470b252f0ab3ce4f223ef64614cc92f4650e6d83a597325e3e111f10f52",
+      "aria": "07dceaecdf56a5b9073ae00d3d53d0951404e8e0c8ae32a6c98ca02c95fc712b"
+    },
+    "actual/live/battery": {
+      "markup": "79db949e08cfae5dfae01f9ec6b12402b0a852d673f4efb8f579c132b22b15f5",
+      "text": "a38358804d3a0c195c68a3d46e57c4126a4e39105d1a3cfe399ce734e951b842",
+      "aria": "71b33a29b5012484b1df5e70af95b16cd9dc903e6089f2caa0d76e220813a5d0"
+    },
+    "actual/today/grid_import": {
+      "markup": "4ba7208d0f67e7cbf9b9cdb008758f56ae2c6a4252d1cd1df989b2a8a5f247b6",
+      "text": "9de2f420ef54c6e8244be9db955a2f9e876101cc830236f35fac2ce6c9ec2dee",
+      "aria": "5c26e157aaceec0e7d48755ecca9de7c11e5a196e3d041c4c461d978b18164ef"
+    },
+    "actual/today/solar": {
+      "markup": "697273121a554c5c2fadf0fb177dbf58def0c5ffb7b2a7f235db5bd4ac1c4fe7",
+      "text": "0a799b272cec61b31b6210d07eb61cbe4d8e0203c5e20dc698d5b1dd9f828da8",
+      "aria": "5c26e157aaceec0e7d48755ecca9de7c11e5a196e3d041c4c461d978b18164ef"
+    },
+    "actual/today/home": {
+      "markup": "af8f8643375ae2a1b51e531fbd2ca0580c4417986c5888b72bf08ad5574f006b",
+      "text": "e40182ccf518e86389ee5365a0421c274b225faf1ccff2191d55b0b990d441e4",
+      "aria": "07dceaecdf56a5b9073ae00d3d53d0951404e8e0c8ae32a6c98ca02c95fc712b"
+    },
+    "actual/today/battery": {
+      "markup": "79db949e08cfae5dfae01f9ec6b12402b0a852d673f4efb8f579c132b22b15f5",
+      "text": "a38358804d3a0c195c68a3d46e57c4126a4e39105d1a3cfe399ce734e951b842",
+      "aria": "71b33a29b5012484b1df5e70af95b16cd9dc903e6089f2caa0d76e220813a5d0"
+    },
+    "actual/costs": {
+      "markup": "1c71ae057414c8a0fe33cf2d6be04afe1c54f8a0db1694477bcbfa9390acfaf9",
+      "text": "d7f36c9dac54eab4e201bc927ae229e6c4324ff6776004740d0b14655668021f",
+      "aria": "b765a0b7aa319419ae7819e22fe52fd579a2fd302af390dc89d197cc1b302ddb"
+    },
+    "night/live/grid_import": {
+      "markup": "faa891822a527ae88882ef90b4cd54608cb82e63c8442919ab392fabd25103a0",
+      "text": "741f7d3615035c7978b1595be5d5e0828fd935bb28e616013427432d0f0edf44",
+      "aria": "9d4b9953f61e8f372cdbbc365f483106011cc1a1b3b2089259a0cc3a745b579c"
+    },
+    "night/live/solar": {
+      "markup": "25f5670f80e7bddd85193bc8e7d02d917ce8eb7e59fbe9be00aacef235cae6cb",
+      "text": "cc31953b0c6f3d59cd13dd6fa6056fc9c3cc7cff3eec0721db4d7c3b8782d1f7",
+      "aria": "888a2a362e068f3d001fc53d786ceddf2841ae8d976b84da6ad397039c77d3fb"
+    },
+    "night/live/home": {
+      "markup": "3f41da6439dfcf870dff4116b2fdc8e468164bbca8b8d56ba9d29f0b4a573744",
+      "text": "f488405cd4f23314ba901922d2ad4551bedd0168f00ae4f37642bf98dfc30ca1",
+      "aria": "7a64cbb3ba3f8ed471353ad7738302788fc3d6a8857508982e1c1ed2d62f58b9"
+    },
+    "night/live/battery": {
+      "markup": "c08bfa7514bb31911ec5485a7665055d82c2b7353079c78b4e08e782edeabece",
+      "text": "7660dde8d6f46f2a843596f395369b96f1c88b8ecba1314d7dd4c6ba048ee315",
+      "aria": "71b33a29b5012484b1df5e70af95b16cd9dc903e6089f2caa0d76e220813a5d0"
+    },
+    "night/today/grid_import": {
+      "markup": "faa891822a527ae88882ef90b4cd54608cb82e63c8442919ab392fabd25103a0",
+      "text": "741f7d3615035c7978b1595be5d5e0828fd935bb28e616013427432d0f0edf44",
+      "aria": "9d4b9953f61e8f372cdbbc365f483106011cc1a1b3b2089259a0cc3a745b579c"
+    },
+    "night/today/solar": {
+      "markup": "25f5670f80e7bddd85193bc8e7d02d917ce8eb7e59fbe9be00aacef235cae6cb",
+      "text": "cc31953b0c6f3d59cd13dd6fa6056fc9c3cc7cff3eec0721db4d7c3b8782d1f7",
+      "aria": "888a2a362e068f3d001fc53d786ceddf2841ae8d976b84da6ad397039c77d3fb"
+    },
+    "night/today/home": {
+      "markup": "2bdb579947b3cbec8eee11693d6811dd2465c34d61df623f58175582750d09f8",
+      "text": "b1ea2f84ab3b2cda67543a9ba2d6dc2c1876c9e30b1ee014240cc4e7392fb0b6",
+      "aria": "7a64cbb3ba3f8ed471353ad7738302788fc3d6a8857508982e1c1ed2d62f58b9"
+    },
+    "night/today/battery": {
+      "markup": "c08bfa7514bb31911ec5485a7665055d82c2b7353079c78b4e08e782edeabece",
+      "text": "7660dde8d6f46f2a843596f395369b96f1c88b8ecba1314d7dd4c6ba048ee315",
+      "aria": "71b33a29b5012484b1df5e70af95b16cd9dc903e6089f2caa0d76e220813a5d0"
+    },
+    "night/costs": {
+      "markup": "b873ca7c615e3ed437d41f41d1efd2b9e26e239d31b07dcb27fed641010b15a0",
+      "text": "5023a7143da2c5e6cbab168ebceddaead7d937c1dd1d3d3de31aa321b18f5190",
+      "aria": "b765a0b7aa319419ae7819e22fe52fd579a2fd302af390dc89d197cc1b302ddb"
+    },
+    "zero/live/grid_import": {
+      "markup": "d2a9ccd6e0f6f1adab4ff6e599f0fb9916159d93575824d11a15915439f3b24a",
+      "text": "16baefad2edde1107c3841afcf188a2bc36a2249ced6a201e4511f86e6cdea7f",
+      "aria": "367e072432b56e78a7ce150280a6b940a26e6041b9523c89d3ea5bd070355717"
+    },
+    "zero/live/solar": {
+      "markup": "3b04cdb6c9c268890a754686b102b436b1484d6e1d3676fbdbdc6540598959a6",
+      "text": "8c8e144f4c0b9107b01e951e9195e3ed86674bdaa27440d6fb9d5207497f1cdb",
+      "aria": "012a8576c39fa30ced0edf4592d820aebc41c82974670cbcaf17eadc5be6c8db"
+    },
+    "zero/live/home": {
+      "markup": "30aca3509ef24918831fdf110e7b281e6b38ec73212990c94982a3675e85b635",
+      "text": "0d39a4b0c36458dbea6768ad97a30516db1eb2e5fab37b3459764332b40a2ce1",
+      "aria": "7a64cbb3ba3f8ed471353ad7738302788fc3d6a8857508982e1c1ed2d62f58b9"
+    },
+    "zero/live/battery": {
+      "markup": "14c951cb0ce51512e4fa228f55f523a88e73b9db6398ab832d2150ce70e31947",
+      "text": "8b8f942299cd64ba63e88ffd7ee6c95a506c1ba4cf597d8b4d1fb3360a0f2e15",
+      "aria": "71b33a29b5012484b1df5e70af95b16cd9dc903e6089f2caa0d76e220813a5d0"
+    },
+    "zero/today/grid_import": {
+      "markup": "d2a9ccd6e0f6f1adab4ff6e599f0fb9916159d93575824d11a15915439f3b24a",
+      "text": "16baefad2edde1107c3841afcf188a2bc36a2249ced6a201e4511f86e6cdea7f",
+      "aria": "367e072432b56e78a7ce150280a6b940a26e6041b9523c89d3ea5bd070355717"
+    },
+    "zero/today/solar": {
+      "markup": "3b04cdb6c9c268890a754686b102b436b1484d6e1d3676fbdbdc6540598959a6",
+      "text": "8c8e144f4c0b9107b01e951e9195e3ed86674bdaa27440d6fb9d5207497f1cdb",
+      "aria": "012a8576c39fa30ced0edf4592d820aebc41c82974670cbcaf17eadc5be6c8db"
+    },
+    "zero/today/home": {
+      "markup": "434e0820a2b9e21f682cf1788b7caf7fe9e95eeb689c5869dd3df7f352ac2dbf",
+      "text": "0cc22d063230f11a9711cf36d452d283ba37b3837011b3d78e2df2d56b4e7762",
+      "aria": "7a64cbb3ba3f8ed471353ad7738302788fc3d6a8857508982e1c1ed2d62f58b9"
+    },
+    "zero/today/battery": {
+      "markup": "14c951cb0ce51512e4fa228f55f523a88e73b9db6398ab832d2150ce70e31947",
+      "text": "8b8f942299cd64ba63e88ffd7ee6c95a506c1ba4cf597d8b4d1fb3360a0f2e15",
+      "aria": "71b33a29b5012484b1df5e70af95b16cd9dc903e6089f2caa0d76e220813a5d0"
+    },
+    "zero/costs": {
+      "markup": "e3d45684c67dab401e8c82309af27497619a74b6275c6360f1eaf0a77fcc40a2",
+      "text": "ad50f0629290bf4e5466595a3e29e52ba1003945dac9b3d752a5b28781a9f09c",
+      "aria": "b765a0b7aa319419ae7819e22fe52fd579a2fd302af390dc89d197cc1b302ddb"
+    },
+    "missing/live/grid_import": {
+      "markup": "d38ce333e29f006823d3ad35e2befa9091c580b7d8132398a71fe92e5f49fa78",
+      "text": "a30c7c3f0d2cb2321ec9570282aaa2791e813249cadb261691e8a65c7c00fe88",
+      "aria": "9d4b9953f61e8f372cdbbc365f483106011cc1a1b3b2089259a0cc3a745b579c"
+    },
+    "missing/live/solar": {
+      "markup": "c6b8416a5299abba1e343070d22b63a56a95fbe74c8331989531e63671b37f0f",
+      "text": "c36e2d454e615105cf1e95aff89cc4146f0627810f6a16310894cb0032394cb9",
+      "aria": "012a8576c39fa30ced0edf4592d820aebc41c82974670cbcaf17eadc5be6c8db"
+    },
+    "missing/live/home": {
+      "markup": "30aca3509ef24918831fdf110e7b281e6b38ec73212990c94982a3675e85b635",
+      "text": "0d39a4b0c36458dbea6768ad97a30516db1eb2e5fab37b3459764332b40a2ce1",
+      "aria": "7a64cbb3ba3f8ed471353ad7738302788fc3d6a8857508982e1c1ed2d62f58b9"
+    },
+    "missing/live/battery": {
+      "markup": "14c951cb0ce51512e4fa228f55f523a88e73b9db6398ab832d2150ce70e31947",
+      "text": "8b8f942299cd64ba63e88ffd7ee6c95a506c1ba4cf597d8b4d1fb3360a0f2e15",
+      "aria": "71b33a29b5012484b1df5e70af95b16cd9dc903e6089f2caa0d76e220813a5d0"
+    },
+    "missing/today/grid_import": {
+      "markup": "d38ce333e29f006823d3ad35e2befa9091c580b7d8132398a71fe92e5f49fa78",
+      "text": "a30c7c3f0d2cb2321ec9570282aaa2791e813249cadb261691e8a65c7c00fe88",
+      "aria": "9d4b9953f61e8f372cdbbc365f483106011cc1a1b3b2089259a0cc3a745b579c"
+    },
+    "missing/today/solar": {
+      "markup": "c6b8416a5299abba1e343070d22b63a56a95fbe74c8331989531e63671b37f0f",
+      "text": "c36e2d454e615105cf1e95aff89cc4146f0627810f6a16310894cb0032394cb9",
+      "aria": "012a8576c39fa30ced0edf4592d820aebc41c82974670cbcaf17eadc5be6c8db"
+    },
+    "missing/today/home": {
+      "markup": "434e0820a2b9e21f682cf1788b7caf7fe9e95eeb689c5869dd3df7f352ac2dbf",
+      "text": "0cc22d063230f11a9711cf36d452d283ba37b3837011b3d78e2df2d56b4e7762",
+      "aria": "7a64cbb3ba3f8ed471353ad7738302788fc3d6a8857508982e1c1ed2d62f58b9"
+    },
+    "missing/today/battery": {
+      "markup": "14c951cb0ce51512e4fa228f55f523a88e73b9db6398ab832d2150ce70e31947",
+      "text": "8b8f942299cd64ba63e88ffd7ee6c95a506c1ba4cf597d8b4d1fb3360a0f2e15",
+      "aria": "71b33a29b5012484b1df5e70af95b16cd9dc903e6089f2caa0d76e220813a5d0"
+    },
+    "missing/costs": {
+      "markup": "de216a6076985c2abcfab04d8af2f31138a636472793837b4181f5e9b3187ab5",
+      "text": "9d3f7dfb415faf9c7114ac53aa56fefc804876af7b4365e975e64d25d5854bda",
+      "aria": "b765a0b7aa319419ae7819e22fe52fd579a2fd302af390dc89d197cc1b302ddb"
+    },
+    "history/live/grid_import": {
+      "markup": "3c3ba3d17c0200b00eccb049e7238c987f391c39494471b81a645a13a59a1f89",
+      "text": "19728c2ed47360fb76e4bbb8c2c052cbd963f98ebc0d87e09204427db8518a7a",
+      "aria": "16d8cf1ec6adc52f3a1d73b38f8fc71bedea81f4f043c7623309373d7a6d5f13"
+    },
+    "history/live/solar": {
+      "markup": "dcb519184b1a5cb2646c1126436e386d1f5cac242fc6db785c80abf3e45c04e2",
+      "text": "e0649be2a944b9972abcb679e9986205998606cc68c424b7c4c949b72e1022e4",
+      "aria": "beb0fafc710d9bb1902a883866b3b4de6734cdf44ba79207ae1dc9572e00f51c"
+    },
+    "history/live/home": {
+      "markup": "8af9fc989651f8643cca6861c60822a5586a6fd6bf3df3acd8de129915449214",
+      "text": "f96abdaaf28da5587e77d223f4ca7d55d337a131aa1806222bf12e4f2a75faf2",
+      "aria": "ced8d3555c1d09e63fbb4eddfbcae11f2676a706de23d33b46a81b6b8a6c91c7"
+    },
+    "history/live/battery": {
+      "markup": "ac663861fee711cc270afcdd9f27d4a1a5ffdcc15d37514d842c2c0d35002a00",
+      "text": "c12ffdfd4cfacf53d0b6458be72300e6ef8548ca6b0850d5f3e6e45a0e679f61",
+      "aria": "71b33a29b5012484b1df5e70af95b16cd9dc903e6089f2caa0d76e220813a5d0"
+    },
+    "history/today/grid_import": {
+      "markup": "3c3ba3d17c0200b00eccb049e7238c987f391c39494471b81a645a13a59a1f89",
+      "text": "19728c2ed47360fb76e4bbb8c2c052cbd963f98ebc0d87e09204427db8518a7a",
+      "aria": "16d8cf1ec6adc52f3a1d73b38f8fc71bedea81f4f043c7623309373d7a6d5f13"
+    },
+    "history/today/solar": {
+      "markup": "dcb519184b1a5cb2646c1126436e386d1f5cac242fc6db785c80abf3e45c04e2",
+      "text": "e0649be2a944b9972abcb679e9986205998606cc68c424b7c4c949b72e1022e4",
+      "aria": "beb0fafc710d9bb1902a883866b3b4de6734cdf44ba79207ae1dc9572e00f51c"
+    },
+    "history/today/home": {
+      "markup": "5fbc0e48a8ba9ac25374ef3999125ca2bfd03dc20bb69fb479d9759f6661e9a1",
+      "text": "5f9831f0bbc3ed1f1c602d375360f784f976270f0d6678c729de842fd2fc8e00",
+      "aria": "ced8d3555c1d09e63fbb4eddfbcae11f2676a706de23d33b46a81b6b8a6c91c7"
+    },
+    "history/today/battery": {
+      "markup": "ac663861fee711cc270afcdd9f27d4a1a5ffdcc15d37514d842c2c0d35002a00",
+      "text": "c12ffdfd4cfacf53d0b6458be72300e6ef8548ca6b0850d5f3e6e45a0e679f61",
+      "aria": "71b33a29b5012484b1df5e70af95b16cd9dc903e6089f2caa0d76e220813a5d0"
+    },
+    "history/costs": {
+      "markup": "de216a6076985c2abcfab04d8af2f31138a636472793837b4181f5e9b3187ab5",
+      "text": "9d3f7dfb415faf9c7114ac53aa56fefc804876af7b4365e975e64d25d5854bda",
+      "aria": "b765a0b7aa319419ae7819e22fe52fd579a2fd302af390dc89d197cc1b302ddb"
+    }
+  },
+  "approved": {
+    "day/live/grid_import": {
+      "markup": "82a8821a01a4cf169b4819a8b21f6a6e1017ad75f61eb1c7fd4c082af66dd65d",
+      "text": "a30c7c3f0d2cb2321ec9570282aaa2791e813249cadb261691e8a65c7c00fe88",
+      "aria": "9d4b9953f61e8f372cdbbc365f483106011cc1a1b3b2089259a0cc3a745b579c"
+    },
+    "day/live/solar": {
+      "markup": "dd9893aea4f301c890fa35ab19d7e7ac4a398f437ed7753cd81b669750cf72a6",
+      "text": "c36e2d454e615105cf1e95aff89cc4146f0627810f6a16310894cb0032394cb9",
+      "aria": "012a8576c39fa30ced0edf4592d820aebc41c82974670cbcaf17eadc5be6c8db"
+    },
+    "day/live/home": {
+      "markup": "2d4ce24e1602af2e1d119ba1630c87a0d9cd1bd1d33d34f47e07134a923dcb82",
+      "text": "0d39a4b0c36458dbea6768ad97a30516db1eb2e5fab37b3459764332b40a2ce1",
+      "aria": "7a64cbb3ba3f8ed471353ad7738302788fc3d6a8857508982e1c1ed2d62f58b9"
+    },
+    "day/live/battery": {
+      "markup": "14c951cb0ce51512e4fa228f55f523a88e73b9db6398ab832d2150ce70e31947",
+      "text": "8b8f942299cd64ba63e88ffd7ee6c95a506c1ba4cf597d8b4d1fb3360a0f2e15",
+      "aria": "71b33a29b5012484b1df5e70af95b16cd9dc903e6089f2caa0d76e220813a5d0"
+    },
+    "day/today/grid_import": {
+      "markup": "82a8821a01a4cf169b4819a8b21f6a6e1017ad75f61eb1c7fd4c082af66dd65d",
+      "text": "a30c7c3f0d2cb2321ec9570282aaa2791e813249cadb261691e8a65c7c00fe88",
+      "aria": "9d4b9953f61e8f372cdbbc365f483106011cc1a1b3b2089259a0cc3a745b579c"
+    },
+    "day/today/solar": {
+      "markup": "dd9893aea4f301c890fa35ab19d7e7ac4a398f437ed7753cd81b669750cf72a6",
+      "text": "c36e2d454e615105cf1e95aff89cc4146f0627810f6a16310894cb0032394cb9",
+      "aria": "012a8576c39fa30ced0edf4592d820aebc41c82974670cbcaf17eadc5be6c8db"
+    },
+    "day/today/home": {
+      "markup": "7e8d4250891f5a71b55c411de8a660bf0982c09806cd7552da540bc3c0587800",
+      "text": "0cc22d063230f11a9711cf36d452d283ba37b3837011b3d78e2df2d56b4e7762",
+      "aria": "7a64cbb3ba3f8ed471353ad7738302788fc3d6a8857508982e1c1ed2d62f58b9"
+    },
+    "day/today/battery": {
+      "markup": "14c951cb0ce51512e4fa228f55f523a88e73b9db6398ab832d2150ce70e31947",
+      "text": "8b8f942299cd64ba63e88ffd7ee6c95a506c1ba4cf597d8b4d1fb3360a0f2e15",
+      "aria": "71b33a29b5012484b1df5e70af95b16cd9dc903e6089f2caa0d76e220813a5d0"
+    },
+    "day/costs": {
+      "markup": "de216a6076985c2abcfab04d8af2f31138a636472793837b4181f5e9b3187ab5",
+      "text": "9d3f7dfb415faf9c7114ac53aa56fefc804876af7b4365e975e64d25d5854bda",
+      "aria": "b765a0b7aa319419ae7819e22fe52fd579a2fd302af390dc89d197cc1b302ddb"
+    },
+    "actual/live/grid_import": {
+      "markup": "26eaf4a3c001cb42a881817401cc05dc6cce26c9c764215d4152a8ee561107d3",
+      "text": "9de2f420ef54c6e8244be9db955a2f9e876101cc830236f35fac2ce6c9ec2dee",
+      "aria": "5c26e157aaceec0e7d48755ecca9de7c11e5a196e3d041c4c461d978b18164ef"
+    },
+    "actual/live/solar": {
+      "markup": "ada86065b05bfb57e5fdbcad48f24f68c537e5660f8733575b1f620d2e00c124",
+      "text": "0a799b272cec61b31b6210d07eb61cbe4d8e0203c5e20dc698d5b1dd9f828da8",
+      "aria": "5c26e157aaceec0e7d48755ecca9de7c11e5a196e3d041c4c461d978b18164ef"
+    },
+    "actual/live/home": {
+      "markup": "9fbbe667f0db4066470fb51cefa05242e49f2d8f9800eb0451bd802c8befb25a",
+      "text": "2391e470b252f0ab3ce4f223ef64614cc92f4650e6d83a597325e3e111f10f52",
+      "aria": "07dceaecdf56a5b9073ae00d3d53d0951404e8e0c8ae32a6c98ca02c95fc712b"
+    },
+    "actual/live/battery": {
+      "markup": "79db949e08cfae5dfae01f9ec6b12402b0a852d673f4efb8f579c132b22b15f5",
+      "text": "a38358804d3a0c195c68a3d46e57c4126a4e39105d1a3cfe399ce734e951b842",
+      "aria": "71b33a29b5012484b1df5e70af95b16cd9dc903e6089f2caa0d76e220813a5d0"
+    },
+    "actual/today/grid_import": {
+      "markup": "26eaf4a3c001cb42a881817401cc05dc6cce26c9c764215d4152a8ee561107d3",
+      "text": "9de2f420ef54c6e8244be9db955a2f9e876101cc830236f35fac2ce6c9ec2dee",
+      "aria": "5c26e157aaceec0e7d48755ecca9de7c11e5a196e3d041c4c461d978b18164ef"
+    },
+    "actual/today/solar": {
+      "markup": "ada86065b05bfb57e5fdbcad48f24f68c537e5660f8733575b1f620d2e00c124",
+      "text": "0a799b272cec61b31b6210d07eb61cbe4d8e0203c5e20dc698d5b1dd9f828da8",
+      "aria": "5c26e157aaceec0e7d48755ecca9de7c11e5a196e3d041c4c461d978b18164ef"
+    },
+    "actual/today/home": {
+      "markup": "96173bd5cc3090ae24e6ffc17f6486f3c3f147496066b2aa3bd4412fa3bdde48",
+      "text": "e40182ccf518e86389ee5365a0421c274b225faf1ccff2191d55b0b990d441e4",
+      "aria": "07dceaecdf56a5b9073ae00d3d53d0951404e8e0c8ae32a6c98ca02c95fc712b"
+    },
+    "actual/today/battery": {
+      "markup": "79db949e08cfae5dfae01f9ec6b12402b0a852d673f4efb8f579c132b22b15f5",
+      "text": "a38358804d3a0c195c68a3d46e57c4126a4e39105d1a3cfe399ce734e951b842",
+      "aria": "71b33a29b5012484b1df5e70af95b16cd9dc903e6089f2caa0d76e220813a5d0"
+    },
+    "actual/costs": {
+      "markup": "1c71ae057414c8a0fe33cf2d6be04afe1c54f8a0db1694477bcbfa9390acfaf9",
+      "text": "d7f36c9dac54eab4e201bc927ae229e6c4324ff6776004740d0b14655668021f",
+      "aria": "b765a0b7aa319419ae7819e22fe52fd579a2fd302af390dc89d197cc1b302ddb"
+    },
+    "night/live/grid_import": {
+      "markup": "4596b25fb1f93d7c308a2aef9aa6e3e0b762318dca8fef658f54d66a2c46dad7",
+      "text": "741f7d3615035c7978b1595be5d5e0828fd935bb28e616013427432d0f0edf44",
+      "aria": "9d4b9953f61e8f372cdbbc365f483106011cc1a1b3b2089259a0cc3a745b579c"
+    },
+    "night/live/solar": {
+      "markup": "23895c383c2391421fc919a2f1a9efc00b8e6c06bb45a819a2bba7e6473cf41e",
+      "text": "cc31953b0c6f3d59cd13dd6fa6056fc9c3cc7cff3eec0721db4d7c3b8782d1f7",
+      "aria": "888a2a362e068f3d001fc53d786ceddf2841ae8d976b84da6ad397039c77d3fb"
+    },
+    "night/live/home": {
+      "markup": "9cf2f5617ed7d2d855b3ce6c072f0cb88caa6e302a944be7e800e0c23190a34f",
+      "text": "f488405cd4f23314ba901922d2ad4551bedd0168f00ae4f37642bf98dfc30ca1",
+      "aria": "7a64cbb3ba3f8ed471353ad7738302788fc3d6a8857508982e1c1ed2d62f58b9"
+    },
+    "night/live/battery": {
+      "markup": "c08bfa7514bb31911ec5485a7665055d82c2b7353079c78b4e08e782edeabece",
+      "text": "7660dde8d6f46f2a843596f395369b96f1c88b8ecba1314d7dd4c6ba048ee315",
+      "aria": "71b33a29b5012484b1df5e70af95b16cd9dc903e6089f2caa0d76e220813a5d0"
+    },
+    "night/today/grid_import": {
+      "markup": "4596b25fb1f93d7c308a2aef9aa6e3e0b762318dca8fef658f54d66a2c46dad7",
+      "text": "741f7d3615035c7978b1595be5d5e0828fd935bb28e616013427432d0f0edf44",
+      "aria": "9d4b9953f61e8f372cdbbc365f483106011cc1a1b3b2089259a0cc3a745b579c"
+    },
+    "night/today/solar": {
+      "markup": "23895c383c2391421fc919a2f1a9efc00b8e6c06bb45a819a2bba7e6473cf41e",
+      "text": "cc31953b0c6f3d59cd13dd6fa6056fc9c3cc7cff3eec0721db4d7c3b8782d1f7",
+      "aria": "888a2a362e068f3d001fc53d786ceddf2841ae8d976b84da6ad397039c77d3fb"
+    },
+    "night/today/home": {
+      "markup": "0290fa9c26137062164880da1287cc4e9bb41ef582440ceb6574e69b37039c21",
+      "text": "b1ea2f84ab3b2cda67543a9ba2d6dc2c1876c9e30b1ee014240cc4e7392fb0b6",
+      "aria": "7a64cbb3ba3f8ed471353ad7738302788fc3d6a8857508982e1c1ed2d62f58b9"
+    },
+    "night/today/battery": {
+      "markup": "c08bfa7514bb31911ec5485a7665055d82c2b7353079c78b4e08e782edeabece",
+      "text": "7660dde8d6f46f2a843596f395369b96f1c88b8ecba1314d7dd4c6ba048ee315",
+      "aria": "71b33a29b5012484b1df5e70af95b16cd9dc903e6089f2caa0d76e220813a5d0"
+    },
+    "night/costs": {
+      "markup": "b873ca7c615e3ed437d41f41d1efd2b9e26e239d31b07dcb27fed641010b15a0",
+      "text": "5023a7143da2c5e6cbab168ebceddaead7d937c1dd1d3d3de31aa321b18f5190",
+      "aria": "b765a0b7aa319419ae7819e22fe52fd579a2fd302af390dc89d197cc1b302ddb"
+    },
+    "zero/live/grid_import": {
+      "markup": "3950deb7936a671f10ac34f56c718bf46474d97f9cdd6d0ca0ab74e3b167d74b",
+      "text": "16baefad2edde1107c3841afcf188a2bc36a2249ced6a201e4511f86e6cdea7f",
+      "aria": "367e072432b56e78a7ce150280a6b940a26e6041b9523c89d3ea5bd070355717"
+    },
+    "zero/live/solar": {
+      "markup": "5843fbd1709ddcbe60da0ad49e6a0b1355a73cea79cbb92b03841fa313079c4a",
+      "text": "8c8e144f4c0b9107b01e951e9195e3ed86674bdaa27440d6fb9d5207497f1cdb",
+      "aria": "012a8576c39fa30ced0edf4592d820aebc41c82974670cbcaf17eadc5be6c8db"
+    },
+    "zero/live/home": {
+      "markup": "2d4ce24e1602af2e1d119ba1630c87a0d9cd1bd1d33d34f47e07134a923dcb82",
+      "text": "0d39a4b0c36458dbea6768ad97a30516db1eb2e5fab37b3459764332b40a2ce1",
+      "aria": "7a64cbb3ba3f8ed471353ad7738302788fc3d6a8857508982e1c1ed2d62f58b9"
+    },
+    "zero/live/battery": {
+      "markup": "14c951cb0ce51512e4fa228f55f523a88e73b9db6398ab832d2150ce70e31947",
+      "text": "8b8f942299cd64ba63e88ffd7ee6c95a506c1ba4cf597d8b4d1fb3360a0f2e15",
+      "aria": "71b33a29b5012484b1df5e70af95b16cd9dc903e6089f2caa0d76e220813a5d0"
+    },
+    "zero/today/grid_import": {
+      "markup": "3950deb7936a671f10ac34f56c718bf46474d97f9cdd6d0ca0ab74e3b167d74b",
+      "text": "16baefad2edde1107c3841afcf188a2bc36a2249ced6a201e4511f86e6cdea7f",
+      "aria": "367e072432b56e78a7ce150280a6b940a26e6041b9523c89d3ea5bd070355717"
+    },
+    "zero/today/solar": {
+      "markup": "5843fbd1709ddcbe60da0ad49e6a0b1355a73cea79cbb92b03841fa313079c4a",
+      "text": "8c8e144f4c0b9107b01e951e9195e3ed86674bdaa27440d6fb9d5207497f1cdb",
+      "aria": "012a8576c39fa30ced0edf4592d820aebc41c82974670cbcaf17eadc5be6c8db"
+    },
+    "zero/today/home": {
+      "markup": "7e8d4250891f5a71b55c411de8a660bf0982c09806cd7552da540bc3c0587800",
+      "text": "0cc22d063230f11a9711cf36d452d283ba37b3837011b3d78e2df2d56b4e7762",
+      "aria": "7a64cbb3ba3f8ed471353ad7738302788fc3d6a8857508982e1c1ed2d62f58b9"
+    },
+    "zero/today/battery": {
+      "markup": "14c951cb0ce51512e4fa228f55f523a88e73b9db6398ab832d2150ce70e31947",
+      "text": "8b8f942299cd64ba63e88ffd7ee6c95a506c1ba4cf597d8b4d1fb3360a0f2e15",
+      "aria": "71b33a29b5012484b1df5e70af95b16cd9dc903e6089f2caa0d76e220813a5d0"
+    },
+    "zero/costs": {
+      "markup": "e3d45684c67dab401e8c82309af27497619a74b6275c6360f1eaf0a77fcc40a2",
+      "text": "ad50f0629290bf4e5466595a3e29e52ba1003945dac9b3d752a5b28781a9f09c",
+      "aria": "b765a0b7aa319419ae7819e22fe52fd579a2fd302af390dc89d197cc1b302ddb"
+    },
+    "missing/live/grid_import": {
+      "markup": "82a8821a01a4cf169b4819a8b21f6a6e1017ad75f61eb1c7fd4c082af66dd65d",
+      "text": "a30c7c3f0d2cb2321ec9570282aaa2791e813249cadb261691e8a65c7c00fe88",
+      "aria": "9d4b9953f61e8f372cdbbc365f483106011cc1a1b3b2089259a0cc3a745b579c"
+    },
+    "missing/live/solar": {
+      "markup": "dd9893aea4f301c890fa35ab19d7e7ac4a398f437ed7753cd81b669750cf72a6",
+      "text": "c36e2d454e615105cf1e95aff89cc4146f0627810f6a16310894cb0032394cb9",
+      "aria": "012a8576c39fa30ced0edf4592d820aebc41c82974670cbcaf17eadc5be6c8db"
+    },
+    "missing/live/home": {
+      "markup": "2d4ce24e1602af2e1d119ba1630c87a0d9cd1bd1d33d34f47e07134a923dcb82",
+      "text": "0d39a4b0c36458dbea6768ad97a30516db1eb2e5fab37b3459764332b40a2ce1",
+      "aria": "7a64cbb3ba3f8ed471353ad7738302788fc3d6a8857508982e1c1ed2d62f58b9"
+    },
+    "missing/live/battery": {
+      "markup": "14c951cb0ce51512e4fa228f55f523a88e73b9db6398ab832d2150ce70e31947",
+      "text": "8b8f942299cd64ba63e88ffd7ee6c95a506c1ba4cf597d8b4d1fb3360a0f2e15",
+      "aria": "71b33a29b5012484b1df5e70af95b16cd9dc903e6089f2caa0d76e220813a5d0"
+    },
+    "missing/today/grid_import": {
+      "markup": "82a8821a01a4cf169b4819a8b21f6a6e1017ad75f61eb1c7fd4c082af66dd65d",
+      "text": "a30c7c3f0d2cb2321ec9570282aaa2791e813249cadb261691e8a65c7c00fe88",
+      "aria": "9d4b9953f61e8f372cdbbc365f483106011cc1a1b3b2089259a0cc3a745b579c"
+    },
+    "missing/today/solar": {
+      "markup": "dd9893aea4f301c890fa35ab19d7e7ac4a398f437ed7753cd81b669750cf72a6",
+      "text": "c36e2d454e615105cf1e95aff89cc4146f0627810f6a16310894cb0032394cb9",
+      "aria": "012a8576c39fa30ced0edf4592d820aebc41c82974670cbcaf17eadc5be6c8db"
+    },
+    "missing/today/home": {
+      "markup": "7e8d4250891f5a71b55c411de8a660bf0982c09806cd7552da540bc3c0587800",
+      "text": "0cc22d063230f11a9711cf36d452d283ba37b3837011b3d78e2df2d56b4e7762",
+      "aria": "7a64cbb3ba3f8ed471353ad7738302788fc3d6a8857508982e1c1ed2d62f58b9"
+    },
+    "missing/today/battery": {
+      "markup": "14c951cb0ce51512e4fa228f55f523a88e73b9db6398ab832d2150ce70e31947",
+      "text": "8b8f942299cd64ba63e88ffd7ee6c95a506c1ba4cf597d8b4d1fb3360a0f2e15",
+      "aria": "71b33a29b5012484b1df5e70af95b16cd9dc903e6089f2caa0d76e220813a5d0"
+    },
+    "missing/costs": {
+      "markup": "de216a6076985c2abcfab04d8af2f31138a636472793837b4181f5e9b3187ab5",
+      "text": "9d3f7dfb415faf9c7114ac53aa56fefc804876af7b4365e975e64d25d5854bda",
+      "aria": "b765a0b7aa319419ae7819e22fe52fd579a2fd302af390dc89d197cc1b302ddb"
+    },
+    "history/live/grid_import": {
+      "markup": "c23b7f0827c778cf6c04af018396b21f6c9407010a3e49162e989343c97503e9",
+      "text": "19728c2ed47360fb76e4bbb8c2c052cbd963f98ebc0d87e09204427db8518a7a",
+      "aria": "16d8cf1ec6adc52f3a1d73b38f8fc71bedea81f4f043c7623309373d7a6d5f13"
+    },
+    "history/live/solar": {
+      "markup": "eae87085d2cf30244e133b865fcac23e44cadb74b358087ef78a83690a1d8330",
+      "text": "e0649be2a944b9972abcb679e9986205998606cc68c424b7c4c949b72e1022e4",
+      "aria": "beb0fafc710d9bb1902a883866b3b4de6734cdf44ba79207ae1dc9572e00f51c"
+    },
+    "history/live/home": {
+      "markup": "812e64cafc7fa03ade97c2f2c930daa39016e7f3d882cdb75d0e71c7b2a72088",
+      "text": "f96abdaaf28da5587e77d223f4ca7d55d337a131aa1806222bf12e4f2a75faf2",
+      "aria": "ced8d3555c1d09e63fbb4eddfbcae11f2676a706de23d33b46a81b6b8a6c91c7"
+    },
+    "history/live/battery": {
+      "markup": "ac663861fee711cc270afcdd9f27d4a1a5ffdcc15d37514d842c2c0d35002a00",
+      "text": "c12ffdfd4cfacf53d0b6458be72300e6ef8548ca6b0850d5f3e6e45a0e679f61",
+      "aria": "71b33a29b5012484b1df5e70af95b16cd9dc903e6089f2caa0d76e220813a5d0"
+    },
+    "history/today/grid_import": {
+      "markup": "c23b7f0827c778cf6c04af018396b21f6c9407010a3e49162e989343c97503e9",
+      "text": "19728c2ed47360fb76e4bbb8c2c052cbd963f98ebc0d87e09204427db8518a7a",
+      "aria": "16d8cf1ec6adc52f3a1d73b38f8fc71bedea81f4f043c7623309373d7a6d5f13"
+    },
+    "history/today/solar": {
+      "markup": "eae87085d2cf30244e133b865fcac23e44cadb74b358087ef78a83690a1d8330",
+      "text": "e0649be2a944b9972abcb679e9986205998606cc68c424b7c4c949b72e1022e4",
+      "aria": "beb0fafc710d9bb1902a883866b3b4de6734cdf44ba79207ae1dc9572e00f51c"
+    },
+    "history/today/home": {
+      "markup": "b3c84ea3332b412202db626a17ed43ca40ede60b33c4447e6975d53e59e9c810",
+      "text": "5f9831f0bbc3ed1f1c602d375360f784f976270f0d6678c729de842fd2fc8e00",
+      "aria": "ced8d3555c1d09e63fbb4eddfbcae11f2676a706de23d33b46a81b6b8a6c91c7"
+    },
+    "history/today/battery": {
+      "markup": "ac663861fee711cc270afcdd9f27d4a1a5ffdcc15d37514d842c2c0d35002a00",
+      "text": "c12ffdfd4cfacf53d0b6458be72300e6ef8548ca6b0850d5f3e6e45a0e679f61",
+      "aria": "71b33a29b5012484b1df5e70af95b16cd9dc903e6089f2caa0d76e220813a5d0"
+    },
+    "history/costs": {
+      "markup": "de216a6076985c2abcfab04d8af2f31138a636472793837b4181f5e9b3187ab5",
+      "text": "9d3f7dfb415faf9c7114ac53aa56fefc804876af7b4365e975e64d25d5854bda",
+      "aria": "b765a0b7aa319419ae7819e22fe52fd579a2fd302af390dc89d197cc1b302ddb"
+    }
+  }
+}

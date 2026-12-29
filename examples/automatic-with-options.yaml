@@ -1,0 +1,7 @@
+type: custom:ha-energy-topology-card
+setup_mode: energy_dashboard
+predbat: true
+octopus: true
+entities:
+  pv1: sensor.pv_string_1_power
+  pv2: sensor.pv_string_2_power

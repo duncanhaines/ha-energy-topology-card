@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Energy Topology Card — interactive demo</title>
+  <link rel="stylesheet" href="demo.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Energy Topology Card</h1>
+    <p>Explore Live, Today and Costs using example households. Select a node for more detail.</p>
+    <div class="controls">
+      <label>Example
+        <select id="example">
+          <option value="hybrid">Solar, battery and three phases</option>
+          <option value="solar">Solar and grid</option>
+          <option value="grid">Grid and home only</option>
+        </select>
+      </label>
+      <label>Scenario
+        <select id="scenario">
+          <option value="day">Typical day</option>
+          <option value="export">Exporting solar</option>
+          <option value="charge">Charging battery</option>
+          <option value="night">Night</option>
+          <option value="negative">Negative import prices</option>
+        </select>
+      </label>
+      <label>Theme
+        <select id="theme">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+    </div>
+    <div class="status" aria-live="polite" id="status">Loading Home Assistant preview…</div>
+    <button id="fallback" type="button" hidden>Use local preview instead</button>
+    <iframe id="frame" title="Interactive Energy Topology Card" height="620"></iframe>
+    <p class="note">Demonstration data only. The main preview uses Home Assistant’s official embedded frontend. No connection to your Home Assistant installation is required.</p>
+    <noscript>Enable JavaScript to use the demo.</noscript>
+  </main>
+</body>
+</html>

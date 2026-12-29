@@ -1,0 +1,3 @@
+const C={home:'var(--energy-topology-home-color,#555555)',solar:'var(--energy-solar-color,#ff9800)',import:'var(--energy-grid-consumption-color,#488fc2)',export:'var(--energy-grid-return-color,#8359bb)',charge:'var(--energy-battery-in-color,#df6498)',discharge:'var(--energy-battery-out-color,#4db6ac)',idle:'var(--energy-topology-idle-color,#a0a0a0)',track:'var(--energy-topology-track-color,color-mix(in srgb, var(--primary-text-color,#000) 10%, var(--card-background-color,var(--primary-background-color,#fff))))',background:'var(--card-background-color,var(--primary-background-color,#fff))',l1:'var(--energy-topology-l1-color,#795548)',l2:'var(--energy-topology-l2-color,var(--primary-text-color,#161616))',l3:'var(--energy-topology-l3-color,#656D76)'};
+
+export { C };

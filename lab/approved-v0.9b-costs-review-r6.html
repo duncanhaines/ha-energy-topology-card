@@ -1,0 +1,1077 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>v0.9b · Costs panel review · r6</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f5f6;color:#222;font-family:Roboto,Arial,sans-serif;font-size:14px;line-height:1.4}
+main{width:min(100%,940px);margin:0 auto;padding:24px 16px 32px}
+h1{font-size:23px;font-weight:600;letter-spacing:-.35px;margin:0 0 5px}
+.intro{color:#63676b;font-size:13px;margin:0 0 18px}
+.settings{background:#fff;border:1px solid #dadde0;border-radius:10px;padding:15px 16px;margin-bottom:14px;display:grid;grid-template-columns:2fr 1.15fr 1fr 1fr;gap:12px}
+label{display:flex;min-width:0;flex-direction:column;gap:5px;font-weight:600;font-size:12px}
+select{font:inherit;font-size:13px;font-weight:400;min-width:0;width:100%;padding:9px 8px;border:1px solid #d1d5d8;border-radius:5px;background:white;color:#222;text-overflow:ellipsis}
+select:focus-visible{outline:2px solid #03a9f4;outline-offset:2px}
+#description{font-size:13px;color:#565a5e;margin:0 0 12px;min-height:19px}
+.stage{display:flex;justify-content:center;padding:0;margin:0 auto}
+#preview{width:100%;max-width:754px;min-width:0;padding:0 9px;background:var(--card-background-color);border:1px solid var(--divider-color);border-radius:12px;overflow:hidden;--card-background-color:#fff;--primary-background-color:#fff;--primary-text-color:#171717;--secondary-text-color:#626262;--secondary-background-color:#e8e8e8;--divider-color:#dedede;--primary-color:#03a9f4;--text-primary-color:white;--negative-credit-color:#285b9e}
+#preview[data-size=mobile]{max-width:365px}
+#preview[data-theme=dark]{--card-background-color:#1c1c1c;--primary-background-color:#1c1c1c;--primary-text-color:#eee;--secondary-text-color:#b4b4b4;--secondary-background-color:#383838;--divider-color:#454545;--primary-color:#4ca4d4;--negative-credit-color:#8bb6f0}
+@media(max-width:780px){main{padding:18px 12px}.settings{grid-template-columns:1fr 1fr;padding:12px;gap:10px}.settings label:first-child{grid-column:1/-1}.settings label:nth-child(2){grid-column:1/-1}}
+@media(max-width:370px){main{padding:12px 6px}.settings{padding:9px}.stage{padding:0}#preview{padding:0 3px}}
+</style></head><body><main>
+<h1>v0.9b · Costs panel review · r6</h1>
+<p class="intro">Switch between the existing and proposed design. Example data only; no connection to Home Assistant.</p>
+<div class="settings" role="group" aria-label="Preview controls">
+<label>Scenario<select id="scenario"></select></label>
+<label>Design<select id="design"><option value="spacious">Refined spacing (r6)</option><option value="actual-emphasis">Actual net emphasis (r5)</option><option value="expected-emphasis">Expected net emphasis (r5)</option><option value="grouped">Grouped proposal (r4)</option><option value="separated">Separated proposal (r3)</option><option value="compact">Compact proposal (r2)</option><option value="proposed">Previous proposal (r1)</option><option value="current">Current (v0.9a)</option></select></label>
+<label>Theme<select id="theme"><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<label>Width<select id="size"><option value="desktop">Desktop</option><option value="mobile">Mobile</option></select></label>
+</div>
+<p id="description" aria-live="polite"></p>
+<div class="stage"><div id="preview"></div></div>
+</main>
+<script>(() => {
+  // tmp/v09b-mockup/src/core/time-format.mjs
+  var esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  function midnight(now2, zone) {
+    const f = new Intl.DateTimeFormat("en-CA", { timeZone: zone, year: "numeric", month: "2-digit", day: "2-digit" });
+    const date = f.format(now2);
+    let lo = now2 - 36 * 36e5, hi = now2;
+    while (hi - lo > 1) {
+      const m = Math.floor((lo + hi) / 2);
+      if (f.format(m) === date) hi = m;
+      else lo = m;
+    }
+    return hi;
+  }
+
+  // tmp/v09b-mockup/src/charts/time-axis.mjs
+  function costTimeLabels(zone) {
+    const clock = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: zone });
+    const zoneFmt = new Intl.DateTimeFormat("en-GB", { timeZone: zone, timeZoneName: "short" });
+    const offsetFmt = new Intl.DateTimeFormat("en-GB", { timeZone: zone, timeZoneName: "longOffset" });
+    const part = (f, t) => f.formatToParts(t).find((v) => v.type === "timeZoneName")?.value || "";
+    const tm = (t) => clock.format(t), offset = (t) => part(offsetFmt, t), withZone = (t) => tm(t) + " " + part(zoneFmt, t);
+    const transition = (a, b) => offset(a) !== offset(b - 1);
+    const range = (r) => {
+      if (!r) return "\u2014";
+      const day2 = midnight(r.a, zone), end2 = midnight(day2 + 30 * 36e5, zone), last = midnight(r.b, zone), lastEnd = midnight(last + 30 * 36e5, zone);
+      const show = transition(day2, end2) || transition(last, lastEnd) || offset(r.a) !== offset(r.b);
+      return show ? withZone(r.a) + "\u2013" + withZone(r.b) : tm(r.a) + "\u2013" + tm(r.b);
+    };
+    return { tm, withZone, transition, range };
+  }
+  function timeAxis(start, end2, L, R, y, format, interval = 3, rolling = false) {
+    let out = "", last = -Infinity;
+    const seen = /* @__PURE__ */ new Set();
+    for (let t = Math.ceil(start / 9e5) * 9e5; t < end2; t += 9e5) {
+      const label = format(t);
+      if (!/^\d{2}:00$/.test(label) || Number(label.slice(0, 2)) % interval !== 0) continue;
+      const x = L + (R - L) * (t - start) / (end2 - start);
+      if (rolling && (x - L < 32 || x - last < 29) || !rolling && seen.has(label)) continue;
+      seen.add(label);
+      out += `<text class="time-axis-label" x="${x}" y="${y}" text-anchor="${x - L < 1 ? "start" : R - x < 15 ? "end" : "middle"}">${esc(label)}</text>`;
+      last = x;
+    }
+    return out;
+  }
+  function costTransitionAxis(start, end2, L, R, y, labels) {
+    const ticks = [];
+    for (let t = Math.ceil(start / 9e5) * 9e5; t < end2; t += 9e5) {
+      const label = labels.tm(t);
+      if (/^\d{2}:00$/.test(label) && Number(label.slice(0, 2)) % 3 === 0) ticks.push({ t, label });
+    }
+    let out = "", last = -Infinity;
+    for (const v of ticks) {
+      const x = L + (R - L) * (v.t - start) / (end2 - start), repeated = ticks.filter((q) => q.label === v.label).length > 1;
+      if (repeated && x - last < 30) continue;
+      last = x;
+      out += `<text class="time-axis-label" x="${x}" y="${y}" text-anchor="${x - L < 1 ? "start" : R - x < 15 ? "end" : "middle"}">${esc(repeated ? labels.withZone(v.t) : v.label)}</text>`;
+    }
+    return out;
+  }
+
+  // tmp/v09b-mockup/src/core/visual-constants.mjs
+  var C = { home: "var(--energy-topology-home-color,#555555)", solar: "var(--energy-solar-color,#ff9800)", import: "var(--energy-grid-consumption-color,#488fc2)", export: "var(--energy-grid-return-color,#8359bb)", charge: "var(--energy-battery-in-color,#df6498)", discharge: "var(--energy-battery-out-color,#4db6ac)", idle: "var(--energy-topology-idle-color,#a0a0a0)", track: "var(--energy-topology-track-color,color-mix(in srgb, var(--primary-text-color,#000) 10%, var(--card-background-color,var(--primary-background-color,#fff))))", background: "var(--card-background-color,var(--primary-background-color,#fff))", l1: "var(--energy-topology-l1-color,#795548)", l2: "var(--energy-topology-l2-color,var(--primary-text-color,#161616))", l3: "var(--energy-topology-l3-color,#656D76)" };
+
+  // tmp/v09b-mockup/src/charts/costs.mjs
+  function costGeometry(rows, L, R, tariff) {
+    const n = rows.length, step = (R - L) / Math.max(1, n), start = rows[0]?.a, end2 = rows.at(-1)?.b, duration = end2 - start, uniform = !tariff || rows.every((r) => r.b - r.a === rows[0].b - rows[0].a);
+    const at = (t) => L + (R - L) * (t - start) / duration;
+    const left = (i) => uniform ? L + i * step : at(rows[i].a), span = (i) => uniform ? step : at(rows[i].b) - at(rows[i].a), center = (i) => uniform ? L + (i + 0.5) * step : left(i) + span(i) / 2;
+    const pick = (x) => {
+      if (!n) return -1;
+      if (x <= L) return 0;
+      if (x >= R) return n - 1;
+      if (uniform) return Math.max(0, Math.min(n - 1, Math.floor((x - L) / step)));
+      const i = rows.findIndex((r, i2) => x < at(r.b));
+      return i < 0 ? n - 1 : i;
+    };
+    return { step, uniform, left, span, center, pick, at };
+  }
+  function costChart(rows, o) {
+    const { width: w, tariff, now: now2, selected, format, historyMode, presentation } = o, T = 12, B = 112, H = 142, n = rows.length, exportChart = tariff && o.direction === "export", energyColor = exportChart ? o.dark ? "#cfb7f6" : "#ae8bdc" : C.import;
+    if (!n) return '<div class="cost-note">No tariff data available</div>';
+    const vals = tariff ? rows.map((r) => r.rate == null ? null : r.rate * presentation.scale) : rows.flatMap((r) => [r.imp, r.exp == null ? null : -r.exp, r.avgI, r.avgE == null ? null : -r.avgE]);
+    const valid = vals.filter(Number.isFinite), max = Math.max(0, ...valid), min = Math.min(0, ...valid), nice = (v) => {
+      if (v <= 0) return 1;
+      const p = 10 ** Math.floor(Math.log10(v));
+      return [1, 2, 2.5, 5, 10].map((x2) => x2 * p).find((x2) => x2 >= v) || 10 * p;
+    }, tick = nice((max - min) / 4), hi = Math.max(tick, Math.ceil(max / tick) * tick), lo = Math.floor(min / tick) * tick, y = (v) => T + (hi - v) / (hi - lo) * (B - T), energyMax = nice(Math.max(1, ...rows.flatMap((r) => [r.actual, r.forecast]).filter(Number.isFinite))), axis = (v) => esc(tariff ? presentation.rateAxis(v) : presentation.moneyAxis(v)), labels = [];
+    for (let v = lo; v <= hi + tick * 1e-3; v += tick) labels.push(axis(v));
+    const L = presentation.currency === "GBP" ? 36 : Math.min(w * 0.36, Math.max(36, ...labels.map((s) => s.length * 5 + 6))), R = w - (tariff ? 28 : 8), geometry = costGeometry(rows, L, R, tariff), { step, uniform, left, span, center: x, at } = geometry, ey = (v) => y(0) - v / energyMax * (y(0) - T), cadence = tariff && uniform ? rows[0].b - rows[0].a : 0, tariffLabel = cadence === 18e5 ? "Half-hourly tariff and imported energy" : cadence === 9e5 ? "Quarter-hourly tariff and imported energy" : cadence === 36e5 ? "Hourly tariff and imported energy" : "Tariff intervals and imported energy";
+    let html = `<svg class="cost-chart" data-chart="${tariff ? exportChart ? "export" : "tariff" : "history"}" data-left="${L}" data-step="${step}" data-count="${n}" tabindex="0" role="img" aria-label="${tariff ? exportChart ? tariffLabel.replace("imported", "exported") : tariffLabel : historyMode === "import" ? "Daily import costs" : historyMode === "export" ? "Daily export credits" : "Daily energy costs"}; arrow keys inspect periods" viewBox="0 0 ${w} ${H}">`;
+    for (let v = lo; v <= hi + tick * 1e-3; v += tick) html += `<path d="M${L} ${y(v)}H${R}" stroke="currentColor" opacity="${Math.abs(v) < 1e-8 ? 0.4 : 0.12}"/><text x="${L - 4}" y="${y(v) + 3}" text-anchor="end">${axis(v)}</text>`;
+    if (tariff) {
+      for (const v of [0, energyMax / 2, energyMax]) html += `<text x="${R + 3}" y="${ey(v) + 3}" fill="${energyColor}">${Number(v.toFixed(2))}</text>`;
+      html += `<text x="${R + 3}" y="${H - 4}" fill="${energyColor}">kWh</text>`;
+    }
+    html += `<rect class="cost-selection" x="${left(selected)}" y="${T}" width="${span(selected)}" height="${B - T}" fill="currentColor" opacity=".08"/>`;
+    const fixedTariffGap = tariff && cadence !== 18e5 ? Math.min(1.5, (R - L) * 9e5 / (rows.at(-1).b - rows[0].a) * 0.22) : null;
+    const bar = (i, v, c, op = 1, part = 0) => {
+      if (v == null) return "";
+      const dense = tariff && rows[i].b - rows[i].a <= 9e5, pad = dense ? 0.04 : 0.09;
+      let bw = span(i) * (part ? 0.4 : dense ? 0.92 : 0.82), radius = dense ? Math.min(0.6, bw * 0.2) : 0.6, bx = left(i) + span(i) * (part === 2 ? 0.51 : pad);
+      if (fixedTariffGap != null) {
+        const gap = Math.min(fixedTariffGap, span(i) * 0.4);
+        bx = left(i) + gap / 2;
+        bw = span(i) - gap;
+        radius = Math.min(0.6, bw * 0.2);
+      }
+      return `<rect x="${bx}" y="${Math.min(y(0), y(v))}" width="${bw}" height="${Math.max(v === 0 ? tariff ? 0.8 : 0 : 0.6, Math.abs(y(v) - y(0)))}" rx="${radius === 0.6 ? ".6" : radius}" fill="${c}" opacity="${op}"${exportChart && o.dark ? ' stroke="rgba(255,255,255,.33)" stroke-width=".5"' : ""}/>`;
+    };
+    rows.forEach((r, i) => {
+      html += tariff ? bar(i, r.rate == null ? null : r.rate * presentation.scale, presentation.color(r.rate), r.b <= now2 && rows.at(-1).b > now2 ? 0.55 : 1) : bar(i, r.imp, C.import, 0.7, r.imp < 0 && r.exp > 0 ? 1 : 0) + bar(i, r.exp == null ? null : -r.exp, C.export, 0.7, r.imp < 0 && r.exp > 0 ? 2 : 0);
+    });
+    const line = (key, fn, col, dash = "") => {
+      let path = "", active = false;
+      rows.forEach((r, i) => {
+        const v = r[key];
+        if (v == null) {
+          active = false;
+          return;
+        }
+        path += `${active ? "L" : "M"}${x(i)} ${fn(v)} `;
+        active = true;
+      });
+      return `<path d="${path}" fill="none" stroke="${col}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" ${dash ? 'stroke-dasharray="' + dash + '"' : ""}/>`;
+    };
+    if (tariff) {
+      html += line("actual", ey, energyColor) + line("forecast", ey, energyColor, "4 3");
+      const i = rows.findIndex((r) => r.a <= now2 && r.b > now2);
+      if (i >= 0) {
+        const xx = uniform ? L + (i + (now2 - rows[i].a) / (rows[i].b - rows[i].a)) * step : at(now2);
+        html += `<path d="M${xx} ${T}V${B}" stroke="currentColor" stroke-dasharray="3 2"/><text x="${xx - 3}" y="9" text-anchor="end">Now</text>`;
+      }
+    } else html += (rows.some((r) => r.avgI != null) ? line("avgI", y, "#286fa8") : "") + (rows.some((r) => r.avgE != null) ? line("avgE", (v) => y(-v), "#76439f") : "");
+    if (tariff) html += o.timeLabels && o.timeLabels.transition(rows[0].a, rows.at(-1).b) ? costTransitionAxis(rows[0].a, rows.at(-1).b, L, R, B + 15, o.timeLabels) : timeAxis(rows[0].a, rows.at(-1).b, L, R, B + 15, format);
+    else {
+      const every = Math.ceil(n / (w < 400 ? 5 : 8));
+      rows.forEach((r, i) => {
+        if (i % every === 0) html += `<text x="${x(i)}" y="${B + 15}" text-anchor="middle">${esc(format(r.t))}</text>`;
+      });
+    }
+    return html + "</svg>";
+  }
+
+  // tmp/v09b-mockup/src/core/entities.mjs
+  var entityStatus = (h, id) => !id ? "unconfigured" : !Object.hasOwn(h?.states || {}, id) ? "missing" : !h.states[id] || h.states[id].state == null || ["", "unknown", "unavailable"].includes(String(h.states[id].state).trim().toLowerCase()) ? "unavailable" : "present";
+
+  // tmp/v09b-mockup/src/core/series.mjs
+  function costAt(pts, t) {
+    if (!pts.length || t < pts[0][0] || t > pts.at(-1)[0]) return null;
+    let i = pts.findIndex((p) => p[0] >= t);
+    if (i < 0) return null;
+    const b = pts[i], a = pts[Math.max(0, i - 1)];
+    return b[0] === t || a[0] === b[0] ? b[1] : a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0]);
+  }
+  function costDelta(pts, a, b) {
+    const x = costAt(pts, a), y = costAt(pts, b);
+    return x == null || y == null || y < x ? null : y - x;
+  }
+
+  // tmp/v09b-mockup/src/core/numbers.mjs
+  var costNumber = (v) => (typeof v === "number" || typeof v === "string") && String(v).trim() !== "" && Number.isFinite(Number(v)) ? Number(v) : null;
+
+  // tmp/v09b-mockup/src/costs/currency.mjs
+  var ISO_CURRENCIES = typeof Intl.supportedValuesOf === "function" ? new Set(Intl.supportedValuesOf("currency")) : null;
+  var COST_MINOR_LABELS = Object.freeze({ GBP: "p", EUR: "\u20ACc", USD: "US\xA2", CAD: "CA\xA2", AUD: "A\xA2", NZD: "NZ\xA2", CHF: "Rp" });
+  var COST_MAJOR_ALIASES = Object.freeze({ GBP: ["\xA3"], EUR: ["\u20AC"], INR: ["\u20B9"], KRW: ["\u20A9"], PLN: ["z\u0142"] });
+  function scaledCost(v, f) {
+    const n = costNumber(v);
+    if (n == null || f == null) return null;
+    const value = n * f;
+    return Number.isFinite(value) ? value : null;
+  }
+
+  // tmp/v09b-mockup/src/core/constants.mjs
+  var W = 360;
+  var PV_KEYS = ["pv1", "pv2", "pv3"];
+  var PHASES = ["l1", "l2", "l3"];
+  var PHASE_NAMES = Object.freeze({ iec: ["L1", "L2", "L3"], abc: ["A", "B", "C"], rst: ["R", "S", "T"], ryb: ["R", "Y", "B"], numeric: ["1", "2", "3"] });
+  var PHASE_COLOURS = Object.freeze({
+    brown_black_grey: Object.freeze(["brown", "black", "grey"]),
+    red_yellow_blue: Object.freeze(["red", "yellow", "blue"]),
+    black_red_blue: Object.freeze(["black", "red", "blue"]),
+    red_black_blue: Object.freeze(["red", "black", "blue"]),
+    red_white_blue: Object.freeze(["red", "white", "blue"]),
+    yellow_green_red: Object.freeze(["yellow", "green", "red"])
+  });
+  var PHASE_COLOUR_SHADES = Object.freeze({
+    brown: ["#795548", "#C08C71"],
+    black: ["var(--primary-text-color,#161616)", "var(--primary-text-color,#E1E1E1)"],
+    grey: ["#656D76", "#9299A3"],
+    red: ["#B94248", "#F08085"],
+    yellow: ["#957000", "#EBC552"],
+    blue: ["#326AAB", "#80B4F0"],
+    white: ["#697580", "#F1F1F0"],
+    green: ["#2E7B51", "#73CA92"]
+  });
+  var DAILY_KEYS = [...PV_KEYS, "solar", "home", "load_l1", "load_l2", "load_l3", "grid_import", "grid_export", "battery_charge", "battery_discharge"];
+
+  // tmp/v09b-mockup/src/core/config.mjs
+  var ENTITY_KEYS = [...PV_KEYS, "solar_power", "grid_power", "house_load", "battery_power", "battery_soc", ...PHASES.flatMap((k) => ["load_" + k, "inverter_" + k, "grid_" + k])];
+
+  // tmp/v09b-mockup/src/discovery/dashboard-data.mjs
+  var finite = Number.isFinite;
+
+  // tmp/v09b-mockup/src/costs/presentation.mjs
+  var COST_COLOUR_STEPS = Object.freeze({ GBP: 0.05, EUR: 0.05, USD: 0.025, CAD: 0.025, AUD: 0.05, NZD: 0.05, CHF: 0.05, SEK: 0.5, NOK: 0.25, DKK: 0.25, PLN: 0.25, CZK: 1.25, JPY: 5 });
+  var COST_POSITIVE_COLOURS = Object.freeze(["#369b75", "#65ad64", "#a5bd52", "#e0c545", "#edb32c", "#ef9900", "#e97632", "#df5555", "#e35179", "#df6498", "#9264bf"]);
+  function costColor(r, step) {
+    if (!Number.isFinite(r)) return C.idle;
+    if (r < 0) return "#285b9e";
+    if (r === 0) return "#488fc2";
+    if (!(step > 0)) return "currentColor";
+    const ratio = r / step;
+    const i = Math.max(0, Math.min(10, Math.ceil(ratio - Number.EPSILON * Math.max(1, ratio) * 4) - 1));
+    return COST_POSITIVE_COLOURS[Number.isFinite(i) ? i : 10];
+  }
+  var EXPORT_POSITIVE_COLOURS = Object.freeze(["#c9b7e5", "#aa87d5", "#8359bb", "#7445ae", "#57278a", "#38125f"]);
+  function exportCostColor(r, step) {
+    if (!Number.isFinite(r)) return C.idle;
+    if (r < 0) return "#d76b65";
+    if (r === 0) return "#b0a7ba";
+    if (!(step > 0)) return "currentColor";
+    const ratio = r / step, i = Math.max(0, Math.min(5, Math.ceil(ratio - Number.EPSILON * Math.max(1, ratio) * 4) - 1));
+    return EXPORT_POSITIVE_COLOURS[Number.isFinite(i) ? i : 5];
+  }
+  function exportCostPresentation(currency, step) {
+    return { ...costPresentation(currency, step), color: (v) => exportCostColor(v, step) };
+  }
+  function costPresentation(currency, step) {
+    const minor = COST_MINOR_LABELS[currency], scale = minor ? 100 : 1;
+    const moneyFmt = currency ? new Intl.NumberFormat("en-GB", { style: "currency", currency }) : null;
+    const money = (v) => !Number.isFinite(v) || !moneyFmt ? "\u2014" : (v < 0 ? "\u2212" : "") + moneyFmt.format(Math.abs(v));
+    const compact = (v) => Number(v.toPrecision(10)).toString();
+    const label = (v) => minor ? minor : currency === "JPY" ? "\xA5" : currency ? " " + currency : "";
+    const rateValue = (v, axis = false) => {
+      if (!Number.isFinite(v)) return "\u2014";
+      let n = axis ? compact(v) : v.toFixed(2);
+      if (!axis && v !== 0 && Number(n) === 0) n = compact(v);
+      return currency === "JPY" ? "\xA5" + n : n + label(v);
+    };
+    const moneyAxis = (v) => {
+      if (!moneyFmt) return "\u2014";
+      if (currency === "GBP") return (v < 0 ? "\u2212" : "") + "\xA3" + Number(Math.abs(v).toFixed(2));
+      return money(v);
+    };
+    return { currency, scale, step, money, rate: (v) => Number.isFinite(v) ? rateValue(v * scale) : "\u2014", rateAxis: (v) => rateValue(v, true), moneyAxis, color: (v) => costColor(v, step) };
+  }
+
+  // tmp/v09b-mockup/src/costs/tariffs.mjs
+  var COST_DURATIONS = /* @__PURE__ */ new Set([9e5, 18e5, 36e5]);
+  var sameCostRate = (a, b) => Math.abs(a - b) <= Number.EPSILON * Math.max(Math.abs(a), Math.abs(b)) * 4;
+  var ratePart = (r, a, b) => r.a === a && r.b === b ? r : { ...r, a, b, sourceA: r.sourceA ?? r.a, sourceB: r.sourceB ?? r.b };
+  var costWithin = (rows, a, b) => rows.filter((r) => r.a < b && r.b > a).map((r) => ratePart(r, Math.max(a, r.a), Math.min(b, r.b)));
+  var costComplete = (rows, a, b) => rows.length > 0 && rows[0].a === a && rows.at(-1).b === b && rows.every((v, i) => !i || v.a === rows[i - 1].b);
+  var costPeriod = (rows, t) => rows.find((r) => r.a <= t && t < r.b);
+  var costOverlaps = (rows, a, b) => rows.some((r) => r.a < b && r.b > a);
+  function costDayRows(rates, conflicts, a, b) {
+    const durations = new Set(rates.map((r) => (r.sourceB ?? r.b) - (r.sourceA ?? r.a))), cadence = durations.size === 1 ? [...durations][0] : null;
+    const parts = [...rates, ...conflicts.map((r) => ({ ...r, rate: null, conflict: true }))].sort((u, v) => u.a - v.a), out = [];
+    const gap = (x, y) => {
+      if (x >= y) return;
+      if (cadence && COST_DURATIONS.has(cadence) && (y - x) % cadence === 0) {
+        for (let t2 = x; t2 < y; t2 += cadence) out.push({ a: t2, b: t2 + cadence, rate: null });
+      } else out.push({ a: x, b: y, rate: null });
+    };
+    let t = a;
+    for (const r of parts) {
+      gap(t, r.a);
+      out.push(r);
+      t = r.b;
+    }
+    gap(t, b);
+    return out;
+  }
+
+  // tmp/v09b-mockup/src/costs/model.mjs
+  var costSum = (a, div = 1) => a.length && a.every(Number.isFinite) ? a.reduce((x, y) => x + y, 0) / div : null;
+  function costActualDelta(pts, a, b, day2, end2) {
+    const dayPts = pts.filter((p) => p[0] >= day2 && p[0] < end2);
+    if (!dayPts.length) return null;
+    const previous = pts.filter((p) => p[0] < day2).at(-1);
+    const reset = dayPts.findIndex((p, i) => p[0] < day2 + 15 * 6e4 && p[1] != null && ((i ? dayPts[i - 1][1] : previous?.[1]) ?? -1) > p[1]);
+    let q = reset >= 0 ? dayPts.slice(reset) : dayPts;
+    if (q[0][0] > day2 && q[0][0] - day2 <= 15 * 6e4) q = [[day2, 0], ...q];
+    const value = (t) => {
+      const before = q.filter((p) => p[0] <= t).at(-1);
+      if (!before || before[1] == null) return null;
+      const after = q.find((p) => p[0] > t);
+      if (after && after[1] != null && after[1] >= before[1] && after[0] - before[0] <= 15 * 6e4) return before[1] + (after[1] - before[1]) * (t - before[0]) / (after[0] - before[0]);
+      return before[1];
+    };
+    const x = value(a), y = value(b);
+    return x == null || y == null || y < x || q.some((p, i) => p[0] > a && p[0] < b && (p[1] == null || i && q[i - 1][1] != null && p[1] < q[i - 1][1])) ? null : y - x;
+  }
+
+  // tmp/v09b-mockup/src/topology/markup.mjs
+  var PHASE_SPLIT = 0.25;
+  var PV_MERGE = 1 - PHASE_SPLIT;
+
+  // tmp/v09b-mockup/src/ui/costs-current.mjs
+  function renderUpdateCosts() {
+    const panel2 = this.q(".costs");
+    if (!this.h) return;
+    const now2 = Date.now(), zone = this.h.config?.time_zone || Intl.DateTimeFormat().resolvedOptions().timeZone, day2 = midnight(now2, zone), prev = midnight(day2 - 1, zone), end2 = midnight(day2 + 30 * 36e5, zone), nextEnd = midnight(end2 + 30 * 36e5, zone), model = this.costModel(), presentation = costPresentation(model.currency, this.cfg.tariff_colour_step ?? COST_COLOUR_STEPS[model.currency]), ids = model.ids, avail = model.availability, importTariff = model.import, exportTariff = model.export, showExport = avail.exportActual;
+    const today = costWithin(importTariff.intervals, day2, end2), tomorrow = costWithin(importTariff.intervals, end2, nextEnd), yesterday = costWithin(importTariff.intervals, prev, day2);
+    const exportToday = costWithin(exportTariff.intervals, day2, end2), exportTomorrow = costWithin(exportTariff.intervals, end2, nextEnd), exportYesterday = costWithin(exportTariff.intervals, prev, day2);
+    const exportDays = [[exportYesterday, prev, day2], [exportToday, day2, end2], [exportTomorrow, end2, nextEnd]], relevantExport = exportDays.flatMap(([rows]) => rows);
+    const exportPlotConflict = costWithin(exportTariff.conflicts, prev, nextEnd), sameFullExport = relevantExport.length > 0 && exportDays.every(([rows, a, b]) => !rows.length || costComplete(rows, a, b)) && relevantExport.every((r) => sameCostRate(r.rate, relevantExport[0].rate)) && !exportPlotConflict.length;
+    const exportNowPeriod = costPeriod(exportTariff.intervals, now2), exportScalarConflict = exportNowPeriod && exportTariff.current != null && Math.abs(exportNowPeriod.rate - exportTariff.current) > 1e-7;
+    const showExportChart = avail.exportRates && !exportTariff.fixedConfigured && !!(relevantExport.length || exportPlotConflict.length) && (!sameFullExport || exportScalarConflict);
+    const showImportChart = avail.importTariff && !!(today.length || yesterday.length || tomorrow.length);
+    this.costLoad(ids, day2, prev, now2, avail, !!(today.length || yesterday.length), showExportChart && !!(exportToday.length || exportYesterday.length || costWithin(exportTariff.conflicts, prev, end2).length));
+    const hasTomorrow = tomorrow.length > 0 || showExportChart && (exportTomorrow.length > 0 || costWithin(exportTariff.conflicts, end2, nextEnd).length > 0), days = hasTomorrow ? ["today", "tomorrow"] : ["yesterday", "today"];
+    if (!days.includes(this._costDay)) this._costDay = "today";
+    const imp = model.actual.import, exp = showExport ? model.actual.export : 0, standing = model.actual.standing, exportRate = exportTariff.current, cur = importTariff.current, next = importTariff.next;
+    const fi = this.costForecast("grid_import"), fe = this.costForecast("grid_export"), forecastStart = fi[0]?.[0], fresh = fi.length > 1 && Number.isFinite(forecastStart) && Math.abs(now2 - forecastStart) <= 10 * 6e4;
+    const conflictsScalar = (tariff, r) => {
+      const current2 = costPeriod(tariff.intervals, now2), upcoming2 = current2 && tariff.intervals.find((v) => v.a === current2.b);
+      return !!r && (current2 && r.a < current2.b && r.b > current2.a && tariff.current != null && Math.abs(tariff.current - current2.rate) > 1e-7 || upcoming2 && r.a < upcoming2.b && r.b > upcoming2.a && tariff.next != null && Math.abs(tariff.next - upcoming2.rate) > 1e-7);
+    };
+    const remaining = (pts, tariff, key) => {
+      if (pts.length < 2 || Math.abs(pts[0][0] - now2) > 6e5 || pts.at(-1)[0] < end2) return null;
+      const start = Math.max(now2, pts[0][0]);
+      if (start >= end2) return start === end2 ? 0 : null;
+      const assumed = this.costAssumedData(key), bounds2 = /* @__PURE__ */ new Set([start, end2]);
+      const add = (t2) => {
+        if (t2 > start && t2 < end2) bounds2.add(t2);
+      };
+      for (const p of pts) add(p[0]);
+      for (const r of [...tariff.intervals, ...tariff.conflicts]) {
+        add(r.a);
+        add(r.b);
+      }
+      for (const t2 of assumed.boundaries) add(t2);
+      for (let t2 = day2; t2 < end2; t2 += 3e5) add(t2);
+      const edges = [...bounds2].sort((a, b) => a - b);
+      let cost = 0;
+      for (let i = 0; i < edges.length - 1; i++) {
+        const a = edges[i], b = edges[i + 1], n = costDelta(pts, a, b);
+        if (n == null) return null;
+        if (n === 0) continue;
+        const published2 = costPeriod(tariff.intervals, a);
+        if (costOverlaps(tariff.conflicts, a, b) || conflictsScalar(tariff, published2)) return null;
+        const rate = published2 && published2.b >= b ? published2.rate : tariff.fixed ?? assumed.rate(a, b);
+        if (rate == null) return null;
+        cost += n * rate;
+      }
+      return Number.isFinite(cost) ? cost : null;
+    };
+    const ri = remaining(fi, importTariff, "cost_import_rates"), publishedExport = costWithin(exportTariff.intervals, day2, end2), re = remaining(fe, exportTariff, "cost_export_rates"), ei = imp != null && ri != null ? imp + ri : null, ee = !showExport ? 0 : exp != null && re != null ? exp + re : null, expectedNet = this.costExpectedNet(standing);
+    const published = { today, yesterday, tomorrow }[this._costDay], bounds = { today: [day2, end2], yesterday: [prev, day2], tomorrow: [end2, nextEnd] }[this._costDay], conflicts = costWithin(importTariff.conflicts, ...bounds), rateSet = costDayRows(published, conflicts, ...bounds);
+    const actualPts = this._costRaw?.pts || [], actualEnd = this._costRaw?.at ?? 0;
+    const slotRows = rateSet.map((r) => {
+      const todaySlot = r.a >= day2 && r.a < end2, old = r.b <= now2;
+      const aEnd = Math.min(r.b, actualEnd, now2), startDay = r.a < day2 ? prev : day2;
+      let a = null, f = null;
+      if (aEnd > r.a && r.a < now2 && actualPts.length) a = costActualDelta(actualPts, r.a, aEnd, startDay, r.a < day2 ? day2 : end2);
+      if (r.b > now2 && fresh) {
+        const fa = Math.max(r.a, now2, fi[0][0]);
+        if (r.b > fa) f = costDelta(fi, fa, r.b);
+      }
+      const label = r.conflict ? "Conflicting rates" : r.rate == null ? "Rate unavailable" : conflictsScalar(importTariff, r) ? "Rate conflict" : old ? a != null ? "Actual" : "No actual data" : todaySlot && r.a < now2 ? "In progress" : f != null ? "Forecast" : "Upcoming";
+      return { ...r, costRate: conflictsScalar(importTariff, r) ? null : r.rate, actual: a, forecast: f, label: label + (r.rate != null && r.sourceA != null ? " \xB7 partial interval" : "") };
+    });
+    const exportPublished = { today: exportToday, yesterday: exportYesterday, tomorrow: exportTomorrow }[this._costDay], exportConflicts = costWithin(exportTariff.conflicts, ...bounds);
+    const exportRateSet = showExportChart ? costDayRows(exportPublished, exportConflicts, ...bounds) : [], exportPts = this._costExportRaw?.pts || [], exportEnd = this._costExportRaw?.at ?? 0, exportFresh = fe.length > 1 && Math.abs(now2 - fe[0][0]) <= 6e5;
+    const exportRows = exportRateSet.map((r) => {
+      const old = r.b <= now2, aEnd = Math.min(r.b, exportEnd, now2), startDay = r.a < day2 ? prev : day2;
+      const a = r.a < now2 && aEnd > r.a && exportPts.length ? costActualDelta(exportPts, r.a, aEnd, startDay, r.a < day2 ? day2 : end2) : null;
+      const fa = Math.max(r.a, now2, fe[0]?.[0] ?? Infinity);
+      const f = exportFresh && r.b > fa && fe[0][0] <= fa && fe.at(-1)[0] >= r.b && !fe.some((p, i) => i && p[0] > fa && fe[i - 1][0] < r.b && p[1] < fe[i - 1][1]) ? costDelta(fe, fa, r.b) : null;
+      const conflict = conflictsScalar(exportTariff, r), label = r.conflict ? "Conflicting rates" : r.rate == null ? "Rate unavailable" : conflict ? "Rate conflict" : old ? a == null ? "No actual data" : aEnd < r.b ? "Partial actual" : "Actual" : r.a < now2 ? "In progress" : f != null ? "Forecast" : "Upcoming";
+      return { ...r, actual: a, forecast: f, costRate: conflict ? null : r.rate, label: label + (r.rate != null && r.sourceA != null ? " \xB7 partial interval" : "") };
+    });
+    const exportPresentation = exportCostPresentation(model.currency, this.cfg.export_tariff_colour_step ?? COST_COLOUR_STEPS[model.currency]);
+    const stats = this._costStats || {}, statTime = (v) => typeof v === "number" ? v < 1e12 ? v * 1e3 : v : Date.parse(v), map = (id, k) => new Map((Array.isArray(stats[id]) ? stats[id] : []).filter((v) => !this._dashboard || Number.isFinite(statTime(v.start)) && midnight(statTime(v.start), zone) === statTime(v.start) && midnight(statTime(v.start) + 30 * 36e5, zone) === statTime(v.end)).map((v) => [statTime(v.start), scaledCost(v[k], this.costStatFactor(id))])), im = map(ids.import_cost, "change"), em = map(ids.export_credit, "change"), sm = map(ids.standing, "mean"), smin = map(ids.standing, "min"), smax = map(ids.standing, "max");
+    let dates = [], t = day2;
+    for (let i = 0; i < 36; i++) {
+      t = midnight(t - 1, zone);
+      dates.unshift(t);
+    }
+    const all = dates.map((t2) => ({ t: t2, imp: im.get(t2) ?? null, exp: showExport ? em.get(t2) ?? null : 0, standing: smin.get(t2) === smax.get(t2) ? sm.get(t2) ?? null : null })), hist = all.slice(6).map((v, i) => ({ ...v, avgI: costSum(all.slice(i, i + 7).map((x) => x.imp), 7), avgE: costSum(all.slice(i, i + 7).map((x) => x.exp), 7) }));
+    const ti = costSum(hist.map((v) => v.imp)), te = costSum(hist.map((v) => v.exp)), ts = costSum(hist.map((v) => v.standing)), coverage = hist.filter((v) => (!avail.hasImport || v.imp != null) && (!avail.hasExport || v.exp != null)).length;
+    const net = (a, b) => a != null && b != null ? a - b : null;
+    const money = (v) => esc(presentation.money(v));
+    const timeLabels = costTimeLabels(zone), tm = timeLabels.tm, dt = (t2) => new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: zone }).format(t2);
+    const rateText = (r) => esc(presentation.rate(r));
+    const timeRange = (r) => esc(timeLabels.range(r));
+    const current = costPeriod(importTariff.intervals, now2), upcoming = current && importTariff.intervals.find((r) => r.a === current.b);
+    const headline = (label, value, col, sub = "") => `<div><small>${label}</small><b style="color:${col}">${value}</b>${sub ? `<small>${sub}</small>` : ""}</div>`;
+    const width2 = Math.max(220, Math.min(700, Math.round(panel2.clientWidth - 20) || 350));
+    const actualKey = this._costDay + ":" + bounds[0] + ":" + zone;
+    const defaultSlot = Math.max(0, slotRows.findIndex((r) => r.a <= now2 && r.b > now2));
+    if (this._costSelectedDay !== actualKey) {
+      this._costSelectedDay = actualKey;
+      this._costExportSlot = null;
+      this._costExportSlotTime = null;
+      this._costSlot = this._costDay === "yesterday" ? Math.max(0, slotRows.length - 1) : defaultSlot;
+    } else if (Number.isFinite(this._costSlotTime)) {
+      const i = slotRows.findIndex((r) => r.a <= this._costSlotTime && this._costSlotTime < r.b);
+      if (i >= 0) this._costSlot = i;
+    }
+    this._costSlot = Math.max(0, Math.min(slotRows.length - 1, this._costSlot ?? defaultSlot));
+    this._costSlotTime = slotRows[this._costSlot]?.a;
+    const defaultExport = this._costDay === "yesterday" ? Math.max(0, exportRows.length - 1) : Math.max(0, exportRows.findIndex((r) => r.a <= now2 && r.b > now2));
+    if (Number.isFinite(this._costExportSlotTime)) {
+      const i = exportRows.findIndex((r) => r.a <= this._costExportSlotTime && this._costExportSlotTime < r.b);
+      if (i >= 0) this._costExportSlot = i;
+    }
+    this._costExportSlot = Math.max(0, Math.min(exportRows.length - 1, this._costExportSlot ?? defaultExport));
+    this._costExportSlotTime = exportRows[this._costExportSlot]?.a;
+    this._costHist = Math.max(0, Math.min(hist.length - 1, this._costHist ?? hist.length - 1));
+    const coverageNote = (published.length && !costComplete(published, ...bounds) ? `<div class="cost-note">Rates available until ${esc(tm(published.at(-1).b))}${published[0].a !== bounds[0] || published.some((r, i) => i && r.a !== published[i - 1].b) ? " \xB7 gaps in published rates" : ""}</div>` : "") + (conflicts.length ? '<div class="cost-note">Conflicting published rates</div>' : "");
+    const canNet = avail.hasImport && (!showExport || avail.hasExport);
+    const incompatibleActual = [ids.import_cost, showExport ? ids.export_credit : null, ids.standing].some((id) => id && entityStatus(this.h, id) === "present" && this.costStatFactor(id) == null);
+    const expected = (incompatibleActual ? null : expectedNet) ?? net(ei, ee), actualNet = canNet && (!this._dashboard || !showExport || model.actual.importEnd === model.actual.exportEnd) ? net(imp, exp) : null;
+    const dailyHero = (canNet ? headline("Net cost so far", money(actualNet), "currentColor") : "") + (Number.isFinite(expected) ? headline("Expected net cost", money(expected), "currentColor") : "");
+    const dailyRows = (avail.hasImport ? headline("Import", money(imp), C.import, ei != null ? money(ei) + " expected" : "") : "") + (avail.hasExport ? headline("Export credit", money(exp == null ? null : -exp), C.export, ee != null ? money(-ee) + " expected" : "") : "");
+    const dashboardNote = Object.keys(this._dashboard?.refs.costs || {}).length ? '<div class="cost-note">' + (avail.hasStanding ? "Recorded energy costs" : "Energy costs only \xB7 standing charges not included") + ([model.actual.importEnd, model.actual.exportEnd].filter(Number.isFinite).length ? " \xB7 Recorded to " + esc(tm(Math.min(...[model.actual.importEnd, model.actual.exportEnd].filter(Number.isFinite)))) : "") + "</div>" : "";
+    const standingNote = avail.hasStanding ? `<div class="cost-note">${standing == null ? "Standing charge unavailable" : (dailyHero || dailyRows ? "Excludes daily standing charge of " : "Daily standing charge of ") + money(standing)}</div>` : "";
+    const dailyHtml = avail.hasDaily || dailyHero ? `<section><h3>Today's costs</h3>${dailyHero ? `<div class="cost-grid ${canNet && expected != null ? "two" : "one"} hero">${dailyHero}</div>` : ""}${standingNote}${dashboardNote}${dailyRows ? `<div class="cost-grid ${avail.hasImport && avail.hasExport ? "two" : "one"}">${dailyRows}</div>` : ""}</section>` : "";
+    const showCur = importTariff.fixedConfigured || importTariff.currentConfigured || !!current || importTariff.scheduleConfigured && costOverlaps(importTariff.conflicts, now2, now2 + 1), showNext = !importTariff.fixedConfigured && (importTariff.nextConfigured || !!upcoming);
+    const rateCur = importTariff.fixedConfigured ? importTariff.fixed : importTariff.currentConfigured ? cur : current?.rate ?? null, rateNext = importTariff.nextConfigured ? next : upcoming?.rate ?? null;
+    const exportPeriod = costPeriod(exportTariff.intervals, now2);
+    const rateExport = exportTariff.fixedConfigured ? exportTariff.fixed : exportTariff.currentConfigured ? exportRate : exportPeriod?.rate ?? null;
+    const exportFixed = exportTariff.fixedConfigured || costComplete(publishedExport, day2, end2) && publishedExport.every((r) => r.rate === publishedExport[0].rate) && !conflictsScalar(exportTariff, exportPeriod);
+    const heads = [showCur ? headline("Current import", rateText(rateCur), presentation.color(rateCur), importTariff.fixedConfigured && rateCur != null ? "Fixed rate" : current ? timeRange(current) : "") : "", showNext ? headline("Next import", rateText(rateNext), presentation.color(rateNext), upcoming ? timeRange(upcoming) : "") : "", avail.exportRates ? headline("Export", rateText(rateExport), showExportChart ? exportPresentation.color(rateExport) : C.export, rateExport == null ? "" : exportFixed ? exportTariff.fixedConfigured ? "Fixed rate" : "Fixed rate today" : exportPeriod ? timeRange(exportPeriod) : "") : ""].filter(Boolean);
+    const tariffGraph = showImportChart && published.length ? costChart(slotRows, { width: width2, tariff: true, now: now2, selected: this._costSlot, format: tm, presentation, timeLabels }) : "";
+    const scheduleConfigured = importTariff.scheduleConfigured;
+    const exportConflictNote = costWithin(exportTariff.conflicts, day2, end2).length ? '<div class="cost-note">Conflicting published export rates</div>' : "";
+    const exportGraph = showExportChart && exportPublished.length ? costChart(exportRows, { width: width2, tariff: true, direction: "export", dark: !!this.h?.themes?.darkMode, now: now2, selected: this._costExportSlot, format: tm, presentation: exportPresentation, timeLabels }) : "";
+    const exportCoverage = (exportPublished.length && !costComplete(exportPublished, ...bounds) ? '<div class="cost-note">Export rates incomplete for this day \xB7 gaps remain unavailable</div>' : "") + (exportConflicts.length ? '<div class="cost-note">Conflicting published export rates</div>' : "");
+    const exportHtml = showExportChart ? `<h4 class="tariff-direction${showImportChart ? " chart-separator" : ""}">Export</h4>${exportGraph}${exportCoverage}${exportGraph ? '<div class="cost-inspect" data-inspect="export"></div>' : '<div class="cost-note">Export tariff data unavailable for this day</div>'}${this._costExportRawError && exportGraph ? `<small class="cost-note">${esc(this._costExportRawError)}</small>` : ""}` : "";
+    const tariffHtml = avail.hasTariff ? `<section><h3>Tariffs</h3>${heads.length ? `<div class="cost-grid ${["", "one", "two", "three"][heads.length]}">${heads.join("")}</div>` : ""}${showImportChart || showExportChart ? `<div class="cost-day" role="group" aria-label="Tariff day">${days.map((d) => `<button data-cost-day="${d}" aria-pressed="${d === this._costDay}">${d[0].toUpperCase() + d.slice(1)}</button>`).join("")}</div>` : ""}${showExportChart && showImportChart ? '<h4 class="tariff-direction">Import</h4>' : ""}${tariffGraph}${coverageNote}${showExportChart ? "" : exportConflictNote}${tariffGraph ? '<div class="cost-inspect" data-inspect="tariff"></div>' : scheduleConfigured ? '<div class="cost-note">Import tariff data unavailable for this day</div>' : ""}${exportHtml}${avail.exportRates && rateExport == null ? '<div class="cost-note">Export tariff unavailable</div>' : ""}${this._costRawError && tariffGraph ? `<small class="cost-note">${esc(this._costRawError)}</small>` : ""}</section>` : "";
+    const importHistory = avail.hasImport && hist.some((v) => v.imp != null), exportHistory = avail.hasExport && hist.some((v) => v.exp != null), anyHistory = importHistory || exportHistory;
+    const historyModes = ["combined", "import", "export"], historySelector = importHistory && exportHistory;
+    const historyMode = historySelector && historyModes.includes(this._costHistoryMode) ? this._costHistoryMode : "combined";
+    const historyImport = avail.hasImport && historyMode !== "export", historyExport = avail.hasExport && historyMode !== "import", historyNet = historyMode === "combined" && canNet;
+    const historyCoverage = historyMode === "combined" ? coverage : hist.filter((v) => historyMode === "import" ? v.imp != null : v.exp != null).length;
+    const historyCoverageLabel = historyMode === "combined" ? canNet ? "complete days" : "days with mapped cost history" : "days with " + historyMode + " cost history";
+    const historyControls = historySelector ? `<div class="cost-day" role="group" aria-label="Cost history view">${historyModes.map((m) => `<button data-cost-history="${m}" aria-pressed="${m === historyMode}">${m[0].toUpperCase() + m.slice(1)}</button>`).join("")}</div>` : "";
+    const historyGraph = anyHistory ? costChart(hist.map((v) => ({ ...v, imp: historyImport ? v.imp : null, avgI: historyImport ? v.avgI : null, exp: historyExport ? v.exp : null, avgE: historyExport ? v.avgE : null })), { width: width2, tariff: false, selected: this._costHist, format: dt, historyMode, presentation }) : "";
+    const historyRows = (avail.hasImport ? headline("Import", money(ti), C.import) : "") + (avail.hasExport ? headline("Export credit", money(te == null ? null : -te), C.export) : "");
+    const historyHtml = avail.hasHistory ? `<section><h3>Last 30 days</h3><div class="cost-note cost-date-range">${dt(hist[0].t)} \u2013 ${dt(hist.at(-1).t)} ${new Intl.DateTimeFormat("en-GB", { year: "numeric", timeZone: zone }).format(hist.at(-1).t)}</div>${anyHistory ? `${canNet ? `<div class="cost-grid hero one">${headline("Net energy cost", money(net(ti, te)), "currentColor")}</div>` : ""}${avail.hasStanding ? `<div class="cost-note">${ts == null ? "Standing charge history incomplete" : "Excludes " + money(ts) + " standing charges"}</div>` : ""}<div class="cost-grid ${avail.hasImport && avail.hasExport ? "two" : "one"}">${historyRows}</div>${historyControls}${historyGraph}<div class="cost-inspect" data-inspect="history"></div>${historyCoverage < 30 ? `<div class="cost-note">${historyCoverage}/30 ${historyCoverageLabel}${this._costStatsToken ? " \xB7 Loading\u2026" : ""}</div>` : ""}` : `<div class="cost-note">${this._costStatsToken ? "Loading history\u2026" : this._costError ? "Historical cost statistics unavailable." : "Historical cost data unavailable"}</div>`}${anyHistory && this._costError ? `<div class="cost-note">${esc(this._costError)}</div>` : ""}</section>` : "";
+    const html = dailyHtml + tariffHtml + historyHtml;
+    if (panel2._html !== html) {
+      const focusedHistory = this.shadowRoot.activeElement?.dataset?.costHistory;
+      panel2._html = html;
+      panel2.innerHTML = html;
+      panel2.querySelectorAll("[data-cost-day]").forEach((b) => b.onclick = () => {
+        this._costDay = b.dataset.costDay;
+        this.update();
+      });
+      panel2.querySelectorAll("[data-cost-history]").forEach((b) => b.onclick = () => {
+        this._costHistoryMode = b.dataset.costHistory;
+        this.update();
+      });
+      if (historySelector && historyModes.includes(focusedHistory)) panel2.querySelector(`[data-cost-history="${focusedHistory}"]`)?.focus({ preventScroll: true });
+    }
+    const inspect = (kind, index) => {
+      const rows = kind === "tariff" ? slotRows : kind === "export" ? exportRows : hist, d = rows[index], target = panel2.querySelector(`[data-inspect="${kind}"]`);
+      if (!target) return;
+      if (!d) {
+        target.textContent = "No data available";
+        return;
+      }
+      if (kind === "tariff") {
+        const energy = d.actual != null ? d.actual : d.forecast;
+        const both = d.actual != null && d.forecast != null;
+        target.innerHTML = `<div class="cost-inspect-title"><b>${timeRange(d)}</b><small>${d.label}</small></div><div class="cost-grid three">${headline("Unit rate", rateText(d.rate), presentation.color(d.rate))}${headline("Import", energy == null ? "\u2014" : energy.toFixed(2) + " kWh", C.import, both ? d.forecast.toFixed(2) + " kWh forecast" : "")}${headline("Cost", money(energy == null || d.costRate == null ? null : energy * d.costRate), "currentColor", both ? money(d.costRate == null ? null : d.forecast * d.costRate) + " forecast" : "")}</div>`;
+      } else if (kind === "export") {
+        const energy = d.actual ?? d.forecast, both = d.actual != null && d.forecast != null, amount = energy == null || d.costRate == null ? null : -energy * d.costRate;
+        target.innerHTML = `<div class="cost-inspect-title"><b>${timeRange(d)}</b><small>${d.label}</small></div><div class="cost-grid three">${headline("Unit rate", rateText(d.rate), exportPresentation.color(d.rate))}${headline("Export", energy == null ? "\u2014" : energy.toFixed(2) + " kWh", C.export, both ? d.forecast.toFixed(2) + " kWh forecast" : "")}${headline(d.rate < 0 ? "Cost" : "Export credit", money(amount), "currentColor", both ? money(d.costRate == null ? null : -d.forecast * d.costRate) + " forecast" : "")}</div>`;
+      } else target.innerHTML = `<div class="cost-inspect-title"><b>${dt(d.t)}</b>${historyNet ? `<b>${money(net(d.imp, d.exp))} net</b>` : ""}</div><div class="cost-grid ${historyImport && historyExport ? "two" : "one"}">${historyImport ? headline("Import", money(d.imp), C.import) : ""}${historyExport ? headline("Export credit", money(d.exp == null ? null : -d.exp), C.export) : ""}</div>`;
+      const svg = panel2.querySelector(`[data-chart="${kind}"]`);
+      if (svg) {
+        const marker = svg.querySelector(".cost-selection");
+        const L = Number(svg.dataset.left), step = Number(svg.dataset.step), geometry = costGeometry(rows, L, L + rows.length * step, kind !== "history");
+        marker?.setAttribute("x", String(geometry.left(index)));
+        marker?.setAttribute("width", String(geometry.span(index)));
+      }
+    };
+    inspect("tariff", this._costSlot);
+    if (showExportChart) inspect("export", this._costExportSlot);
+    inspect("history", this._costHist);
+    panel2.querySelectorAll("[data-chart]").forEach((svg) => {
+      const kind = svg.dataset.chart, n = Number(svg.dataset.count);
+      const pick = (e) => {
+        if (!n) return;
+        const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) * width2 / r.width, L = Number(svg.dataset.left), step = Number(svg.dataset.step), rows = kind === "tariff" ? slotRows : kind === "export" ? exportRows : hist, i = costGeometry(rows, L, L + n * step, kind !== "history").pick(x);
+        if (kind === "tariff") {
+          this._costSlot = i;
+          this._costSlotTime = slotRows[i]?.a;
+        } else if (kind === "export") {
+          this._costExportSlot = i;
+          this._costExportSlotTime = exportRows[i]?.a;
+        } else this._costHist = i;
+        inspect(kind, i);
+      };
+      svg.onpointermove = (e) => {
+        if (e.pointerType === "mouse" || e.buttons) pick(e);
+      };
+      svg.onblur = () => svg.removeAttribute("data-pointer-focus");
+      svg.onpointerdown = (e) => {
+        svg.setAttribute("data-pointer-focus", "");
+        pick(e);
+        if (e.pointerType !== "mouse") svg.setPointerCapture?.(e.pointerId);
+      };
+      svg.onkeydown = (e) => {
+        svg.removeAttribute("data-pointer-focus");
+        if (!["ArrowLeft", "ArrowRight"].includes(e.key) || !n) return;
+        e.preventDefault();
+        const i = Math.max(0, Math.min(n - 1, (kind === "tariff" ? this._costSlot : kind === "export" ? this._costExportSlot : this._costHist) + (e.key === "ArrowLeft" ? -1 : 1)));
+        if (kind === "tariff") {
+          this._costSlot = i;
+          this._costSlotTime = slotRows[i]?.a;
+        } else if (kind === "export") {
+          this._costExportSlot = i;
+          this._costExportSlotTime = exportRows[i]?.a;
+        } else this._costHist = i;
+        inspect(kind, i);
+      };
+    });
+  }
+
+  // tmp/v09b-mockup/src/ui/costs.mjs
+  function renderUpdateCosts2() {
+    const panel2 = this.q(".costs");
+    if (!this.h) return;
+    const now2 = Date.now(), zone = this.h.config?.time_zone || Intl.DateTimeFormat().resolvedOptions().timeZone, day2 = midnight(now2, zone), prev = midnight(day2 - 1, zone), end2 = midnight(day2 + 30 * 36e5, zone), nextEnd = midnight(end2 + 30 * 36e5, zone), model = this.costModel(), presentation = costPresentation(model.currency, this.cfg.tariff_colour_step ?? COST_COLOUR_STEPS[model.currency]), ids = model.ids, avail = model.availability, importTariff = model.import, exportTariff = model.export, showExport = avail.exportActual;
+    const today = costWithin(importTariff.intervals, day2, end2), tomorrow = costWithin(importTariff.intervals, end2, nextEnd), yesterday = costWithin(importTariff.intervals, prev, day2);
+    const exportToday = costWithin(exportTariff.intervals, day2, end2), exportTomorrow = costWithin(exportTariff.intervals, end2, nextEnd), exportYesterday = costWithin(exportTariff.intervals, prev, day2);
+    const exportDays = [[exportYesterday, prev, day2], [exportToday, day2, end2], [exportTomorrow, end2, nextEnd]], relevantExport = exportDays.flatMap(([rows]) => rows);
+    const exportPlotConflict = costWithin(exportTariff.conflicts, prev, nextEnd), sameFullExport = relevantExport.length > 0 && exportDays.every(([rows, a, b]) => !rows.length || costComplete(rows, a, b)) && relevantExport.every((r) => sameCostRate(r.rate, relevantExport[0].rate)) && !exportPlotConflict.length;
+    const exportNowPeriod = costPeriod(exportTariff.intervals, now2), exportScalarConflict = exportNowPeriod && exportTariff.current != null && Math.abs(exportNowPeriod.rate - exportTariff.current) > 1e-7;
+    const showExportChart = avail.exportRates && !exportTariff.fixedConfigured && !!(relevantExport.length || exportPlotConflict.length) && (!sameFullExport || exportScalarConflict);
+    const showImportChart = avail.importTariff && !!(today.length || yesterday.length || tomorrow.length);
+    this.costLoad(ids, day2, prev, now2, avail, !!(today.length || yesterday.length), showExportChart && !!(exportToday.length || exportYesterday.length || costWithin(exportTariff.conflicts, prev, end2).length));
+    const hasTomorrow = tomorrow.length > 0 || showExportChart && (exportTomorrow.length > 0 || costWithin(exportTariff.conflicts, end2, nextEnd).length > 0), days = hasTomorrow ? ["today", "tomorrow"] : ["yesterday", "today"];
+    if (!days.includes(this._costDay)) this._costDay = "today";
+    const imp = model.actual.import, exp = showExport ? model.actual.export : 0, standing = model.actual.standing, exportRate = exportTariff.current, cur = importTariff.current, next = importTariff.next;
+    const fi = this.costForecast("grid_import"), fe = this.costForecast("grid_export"), forecastStart = fi[0]?.[0], fresh = fi.length > 1 && Number.isFinite(forecastStart) && Math.abs(now2 - forecastStart) <= 10 * 6e4;
+    const conflictsScalar = (tariff, r) => {
+      const current2 = costPeriod(tariff.intervals, now2), upcoming2 = current2 && tariff.intervals.find((v) => v.a === current2.b);
+      return !!r && (current2 && r.a < current2.b && r.b > current2.a && tariff.current != null && Math.abs(tariff.current - current2.rate) > 1e-7 || upcoming2 && r.a < upcoming2.b && r.b > upcoming2.a && tariff.next != null && Math.abs(tariff.next - upcoming2.rate) > 1e-7);
+    };
+    let importCreditBreakdown = null;
+    const remaining = (pts, tariff, key) => {
+      if (pts.length < 2 || Math.abs(pts[0][0] - now2) > 6e5 || pts.at(-1)[0] < end2) return null;
+      const start = Math.max(now2, pts[0][0]);
+      if (start >= end2) return start === end2 ? 0 : null;
+      const assumed = this.costAssumedData(key), bounds2 = /* @__PURE__ */ new Set([start, end2]);
+      const add = (t2) => {
+        if (t2 > start && t2 < end2) bounds2.add(t2);
+      };
+      for (const p of pts) add(p[0]);
+      for (const r of [...tariff.intervals, ...tariff.conflicts]) {
+        add(r.a);
+        add(r.b);
+      }
+      for (const t2 of assumed.boundaries) add(t2);
+      for (let t2 = day2; t2 < end2; t2 += 3e5) add(t2);
+      const edges = [...bounds2].sort((a, b) => a - b);
+      let cost = 0, credit = 0, otherCost = 0, verified = pts[0][0] <= now2;
+      for (let i = 0; i < edges.length - 1; i++) {
+        const a = edges[i], b = edges[i + 1], n = costDelta(pts, a, b);
+        if (n == null) return null;
+        if (n === 0) continue;
+        const published2 = costPeriod(tariff.intervals, a);
+        if (costOverlaps(tariff.conflicts, a, b) || conflictsScalar(tariff, published2)) return null;
+        const rate = published2 && published2.b >= b ? published2.rate : tariff.fixed ?? assumed.rate(a, b);
+        if (rate == null) return null;
+        const amount = n * rate;
+        cost += amount;
+        if (!(published2 && published2.b >= b) && tariff.fixed == null) verified = false;
+        if (amount < 0) credit -= amount;
+        else otherCost += amount;
+      }
+      if (key === "cost_import_rates" && verified && [cost, credit, otherCost].every(Number.isFinite)) importCreditBreakdown = { credit, otherCost, net: cost };
+      return Number.isFinite(cost) ? cost : null;
+    };
+    const ri = remaining(fi, importTariff, "cost_import_rates"), publishedExport = costWithin(exportTariff.intervals, day2, end2), re = remaining(fe, exportTariff, "cost_export_rates"), ei = imp != null && ri != null ? imp + ri : null, ee = !showExport ? 0 : exp != null && re != null ? exp + re : null, expectedNet = this.costExpectedNet(standing);
+    const published = { today, yesterday, tomorrow }[this._costDay], bounds = { today: [day2, end2], yesterday: [prev, day2], tomorrow: [end2, nextEnd] }[this._costDay], conflicts = costWithin(importTariff.conflicts, ...bounds), rateSet = costDayRows(published, conflicts, ...bounds);
+    const actualPts = this._costRaw?.pts || [], actualEnd = this._costRaw?.at ?? 0;
+    const slotRows = rateSet.map((r) => {
+      const todaySlot = r.a >= day2 && r.a < end2, old = r.b <= now2;
+      const aEnd = Math.min(r.b, actualEnd, now2), startDay = r.a < day2 ? prev : day2;
+      let a = null, f = null;
+      if (aEnd > r.a && r.a < now2 && actualPts.length) a = costActualDelta(actualPts, r.a, aEnd, startDay, r.a < day2 ? day2 : end2);
+      if (r.b > now2 && fresh) {
+        const fa = Math.max(r.a, now2, fi[0][0]);
+        if (r.b > fa) f = costDelta(fi, fa, r.b);
+      }
+      const label = r.conflict ? "Conflicting rates" : r.rate == null ? "Rate unavailable" : conflictsScalar(importTariff, r) ? "Rate conflict" : old ? a != null ? "Actual" : "No actual data" : todaySlot && r.a < now2 ? "In progress" : f != null ? "Forecast" : "Upcoming";
+      return { ...r, costRate: conflictsScalar(importTariff, r) ? null : r.rate, actual: a, forecast: f, label: label + (r.rate != null && r.sourceA != null ? " \xB7 partial interval" : "") };
+    });
+    const exportPublished = { today: exportToday, yesterday: exportYesterday, tomorrow: exportTomorrow }[this._costDay], exportConflicts = costWithin(exportTariff.conflicts, ...bounds);
+    const exportRateSet = showExportChart ? costDayRows(exportPublished, exportConflicts, ...bounds) : [], exportPts = this._costExportRaw?.pts || [], exportEnd = this._costExportRaw?.at ?? 0, exportFresh = fe.length > 1 && Math.abs(now2 - fe[0][0]) <= 6e5;
+    const exportRows = exportRateSet.map((r) => {
+      const old = r.b <= now2, aEnd = Math.min(r.b, exportEnd, now2), startDay = r.a < day2 ? prev : day2;
+      const a = r.a < now2 && aEnd > r.a && exportPts.length ? costActualDelta(exportPts, r.a, aEnd, startDay, r.a < day2 ? day2 : end2) : null;
+      const fa = Math.max(r.a, now2, fe[0]?.[0] ?? Infinity);
+      const f = exportFresh && r.b > fa && fe[0][0] <= fa && fe.at(-1)[0] >= r.b && !fe.some((p, i) => i && p[0] > fa && fe[i - 1][0] < r.b && p[1] < fe[i - 1][1]) ? costDelta(fe, fa, r.b) : null;
+      const conflict = conflictsScalar(exportTariff, r), label = r.conflict ? "Conflicting rates" : r.rate == null ? "Rate unavailable" : conflict ? "Rate conflict" : old ? a == null ? "No actual data" : aEnd < r.b ? "Partial actual" : "Actual" : r.a < now2 ? "In progress" : f != null ? "Forecast" : "Upcoming";
+      return { ...r, actual: a, forecast: f, costRate: conflict ? null : r.rate, label: label + (r.rate != null && r.sourceA != null ? " \xB7 partial interval" : "") };
+    });
+    const exportPresentation = exportCostPresentation(model.currency, this.cfg.export_tariff_colour_step ?? COST_COLOUR_STEPS[model.currency]);
+    const stats = this._costStats || {}, statTime = (v) => typeof v === "number" ? v < 1e12 ? v * 1e3 : v : Date.parse(v), map = (id, k) => new Map((Array.isArray(stats[id]) ? stats[id] : []).filter((v) => !this._dashboard || Number.isFinite(statTime(v.start)) && midnight(statTime(v.start), zone) === statTime(v.start) && midnight(statTime(v.start) + 30 * 36e5, zone) === statTime(v.end)).map((v) => [statTime(v.start), scaledCost(v[k], this.costStatFactor(id))])), im = map(ids.import_cost, "change"), em = map(ids.export_credit, "change"), sm = map(ids.standing, "mean"), smin = map(ids.standing, "min"), smax = map(ids.standing, "max");
+    let dates = [], t = day2;
+    for (let i = 0; i < 36; i++) {
+      t = midnight(t - 1, zone);
+      dates.unshift(t);
+    }
+    const all = dates.map((t2) => ({ t: t2, imp: im.get(t2) ?? null, exp: showExport ? em.get(t2) ?? null : 0, standing: smin.get(t2) === smax.get(t2) ? sm.get(t2) ?? null : null })), hist = all.slice(6).map((v, i) => ({ ...v, avgI: costSum(all.slice(i, i + 7).map((x) => x.imp), 7), avgE: costSum(all.slice(i, i + 7).map((x) => x.exp), 7) }));
+    const ti = costSum(hist.map((v) => v.imp)), te = costSum(hist.map((v) => v.exp)), ts = costSum(hist.map((v) => v.standing)), coverage = hist.filter((v) => (!avail.hasImport || v.imp != null) && (!avail.hasExport || v.exp != null)).length;
+    const net = (a, b) => a != null && b != null ? a - b : null;
+    const money = (v) => esc(presentation.money(v));
+    const timeLabels = costTimeLabels(zone), tm = timeLabels.tm, dt = (t2) => new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: zone }).format(t2);
+    const rateText = (r) => esc(presentation.rate(r));
+    const timeRange = (r) => esc(timeLabels.range(r));
+    const current = costPeriod(importTariff.intervals, now2), upcoming = current && importTariff.intervals.find((r) => r.a === current.b);
+    const headline = (label, value, col, sub = "") => `<div><small>${label}</small><b style="color:${col}">${value}</b>${sub ? `<small>${sub}</small>` : ""}</div>`;
+    const width2 = Math.max(220, Math.min(700, Math.round(panel2.clientWidth - 20) || 350));
+    const actualKey = this._costDay + ":" + bounds[0] + ":" + zone;
+    const defaultSlot = Math.max(0, slotRows.findIndex((r) => r.a <= now2 && r.b > now2));
+    if (this._costSelectedDay !== actualKey) {
+      this._costSelectedDay = actualKey;
+      this._costExportSlot = null;
+      this._costExportSlotTime = null;
+      this._costSlot = this._costDay === "yesterday" ? Math.max(0, slotRows.length - 1) : defaultSlot;
+    } else if (Number.isFinite(this._costSlotTime)) {
+      const i = slotRows.findIndex((r) => r.a <= this._costSlotTime && this._costSlotTime < r.b);
+      if (i >= 0) this._costSlot = i;
+    }
+    this._costSlot = Math.max(0, Math.min(slotRows.length - 1, this._costSlot ?? defaultSlot));
+    this._costSlotTime = slotRows[this._costSlot]?.a;
+    const defaultExport = this._costDay === "yesterday" ? Math.max(0, exportRows.length - 1) : Math.max(0, exportRows.findIndex((r) => r.a <= now2 && r.b > now2));
+    if (Number.isFinite(this._costExportSlotTime)) {
+      const i = exportRows.findIndex((r) => r.a <= this._costExportSlotTime && this._costExportSlotTime < r.b);
+      if (i >= 0) this._costExportSlot = i;
+    }
+    this._costExportSlot = Math.max(0, Math.min(exportRows.length - 1, this._costExportSlot ?? defaultExport));
+    this._costExportSlotTime = exportRows[this._costExportSlot]?.a;
+    this._costHist = Math.max(0, Math.min(hist.length - 1, this._costHist ?? hist.length - 1));
+    const coverageNote = (published.length && !costComplete(published, ...bounds) ? `<div class="cost-note">Rates available until ${esc(tm(published.at(-1).b))}${published[0].a !== bounds[0] || published.some((r, i) => i && r.a !== published[i - 1].b) ? " \xB7 gaps in published rates" : ""}</div>` : "") + (conflicts.length ? '<div class="cost-note">Conflicting published rates</div>' : "");
+    const canNet = avail.hasImport && (!showExport || avail.hasExport);
+    const incompatibleActual = [ids.import_cost, showExport ? ids.export_credit : null, ids.standing].some((id) => id && entityStatus(this.h, id) === "present" && this.costStatFactor(id) == null);
+    const expected = (incompatibleActual ? null : expectedNet) ?? net(ei, ee), actualNet = canNet && (!this._dashboard || !showExport || model.actual.importEnd === model.actual.exportEnd) ? net(imp, exp) : null;
+    const heroLeft = canNet ? headline("Net cost so far", money(actualNet), "currentColor") : "";
+    const heroRight = Number.isFinite(expected) ? headline("Expected net cost", money(expected), "currentColor") : "";
+    const importBox = avail.hasImport ? headline("Import", money(imp), C.import, ei != null ? money(ei) + " expected" : "") : "";
+    const exportBox = avail.hasExport ? headline("Export credit", money(exp == null ? null : -exp), C.export, ee != null ? money(-ee) + " expected" : "") : "";
+    const dailyHero = heroLeft + heroRight, dailyRows = importBox + exportBox;
+    const dashboardNote = Object.keys(this._dashboard?.refs.costs || {}).length ? '<div class="cost-note">' + (avail.hasStanding ? "Recorded energy costs" : "Energy costs only \xB7 standing charges not included") + ([model.actual.importEnd, model.actual.exportEnd].filter(Number.isFinite).length ? " \xB7 Recorded to " + esc(tm(Math.min(...[model.actual.importEnd, model.actual.exportEnd].filter(Number.isFinite)))) : "") + "</div>" : "";
+    const standingNote = avail.hasStanding ? `<div class="cost-note">${standing == null ? "Standing charge unavailable" : (dailyHero || dailyRows ? "Excludes daily standing charge of " : "Daily standing charge of ") + money(standing)}</div>` : "";
+    const creditInfo = avail.hasImport && ei != null && importCreditBreakdown && money(importCreditBreakdown.credit) !== money(0) ? importCreditBreakdown : null;
+    const creditHtml = creditInfo ? `<div class="cost-negative-credit"><div class="credit-main"><small>Forecast negative-rate import credit</small><b>${money(-creditInfo.credit)}</b></div><div class="cost-note">Other import costs ${money(creditInfo.otherCost)} \xB7 Remaining import cost <strong>${money(creditInfo.net)}</strong></div></div>` : "";
+    const previousDailyHtml = avail.hasDaily || dailyHero ? `<section><h3>Today's costs</h3>${dailyHero ? `<div class="cost-grid ${canNet && expected != null ? "two" : "one"} hero">${dailyHero}</div>` : ""}${standingNote}${dashboardNote}${dailyRows ? `<div class="cost-grid ${avail.hasImport && avail.hasExport ? "two" : "one"}">${dailyRows}</div>` : ""}${creditHtml}</section>` : "";
+    // r2: pair the original metrics, with the note in the centre at spacious widths.
+    // Reading order stays left metric, right metric, contextual note. Single-metric rows never force a three-column grid.
+    const heroPair = !!(heroLeft && heroRight), rowPair = !!(importBox && exportBox);
+    const centre = (content) => content ? `<div class="daily-centre">${content}</div>` : "";
+    const compactHero = dailyHero ? `<div class="cost-grid hero ${heroPair ? "two daily-pair" : "one"}">${dailyHero}${heroPair ? centre(standingNote) : ""}</div>` : "";
+    const compactRows = dailyRows ? `<div class="cost-grid ${rowPair ? "two daily-pair" : "one"}">${dailyRows}${rowPair ? centre(creditHtml) : ""}</div>` : "";
+    const summaryBreak = this._separatedCosts && compactHero && compactRows ? '<hr class="daily-summary-break" aria-hidden="true">' : "";
+    const compactDailyHtml = avail.hasDaily || dailyHero ? `<section class="costs-today-compact"><h3>Today's costs</h3>${compactHero}${heroPair ? "" : standingNote}${dashboardNote}${summaryBreak}${compactRows}${rowPair ? "" : creditHtml}</section>` : "";
+    // r4: components first, net totals second; visually and semantically grouped.
+    const groupedPair = !!(dailyRows && dailyHero);
+    const componentGroup = dailyRows ? `<div class="daily-components" role="group" aria-label="Import and export costs"><div class="cost-grid ${rowPair ? "two" : "one"}">${dailyRows}</div>${creditHtml}${dailyHero ? "" : standingNote}</div>` : "";
+    const hierarchyClass = this._netEmphasis && heroPair ? (actualNet == null || this._netEmphasis === "expected" ? " emphasize-expected" : " emphasize-actual") : "";
+    const netGroup = dailyHero ? `<div class="daily-net" role="group" aria-label="Net costs"><div class="cost-grid hero ${heroPair ? "two" : "one"}${hierarchyClass}">${dailyHero}</div>${standingNote}</div>` : "";
+    const groupedDailyHtml = avail.hasDaily || dailyHero ? `<section class="costs-today-grouped${this._netEmphasis ? " costs-today-hierarchy" : ""}${this._spaciousCosts ? " costs-today-spacious" : ""}"><h3>Today's costs</h3><div class="daily-groups${groupedPair ? " has-pair" : ""}">${componentGroup}${netGroup}</div>${!dailyRows && !dailyHero ? standingNote : ""}${dashboardNote}</section>` : "";
+    const dailyHtml = this._groupedCosts ? groupedDailyHtml : this._compactCosts ? compactDailyHtml : previousDailyHtml;
+    const showCur = importTariff.fixedConfigured || importTariff.currentConfigured || !!current || importTariff.scheduleConfigured && costOverlaps(importTariff.conflicts, now2, now2 + 1), showNext = !importTariff.fixedConfigured && (importTariff.nextConfigured || !!upcoming);
+    const rateCur = importTariff.fixedConfigured ? importTariff.fixed : importTariff.currentConfigured ? cur : current?.rate ?? null, rateNext = importTariff.nextConfigured ? next : upcoming?.rate ?? null;
+    const exportPeriod = costPeriod(exportTariff.intervals, now2);
+    const rateExport = exportTariff.fixedConfigured ? exportTariff.fixed : exportTariff.currentConfigured ? exportRate : exportPeriod?.rate ?? null;
+    const exportFixed = exportTariff.fixedConfigured || costComplete(publishedExport, day2, end2) && publishedExport.every((r) => r.rate === publishedExport[0].rate) && !conflictsScalar(exportTariff, exportPeriod);
+    const heads = [showCur ? headline("Current import", rateText(rateCur), presentation.color(rateCur), importTariff.fixedConfigured && rateCur != null ? "Fixed rate" : current ? timeRange(current) : "") : "", showNext ? headline("Next import", rateText(rateNext), presentation.color(rateNext), upcoming ? timeRange(upcoming) : "") : "", avail.exportRates ? headline("Export", rateText(rateExport), showExportChart ? exportPresentation.color(rateExport) : C.export, rateExport == null ? "" : exportFixed ? exportTariff.fixedConfigured ? "Fixed rate" : "Fixed rate today" : exportPeriod ? timeRange(exportPeriod) : "") : ""].filter(Boolean);
+    const tariffGraph = showImportChart && published.length ? costChart(slotRows, { width: width2, tariff: true, now: now2, selected: this._costSlot, format: tm, presentation, timeLabels }) : "";
+    const scheduleConfigured = importTariff.scheduleConfigured;
+    const exportConflictNote = costWithin(exportTariff.conflicts, day2, end2).length ? '<div class="cost-note">Conflicting published export rates</div>' : "";
+    const exportGraph = showExportChart && exportPublished.length ? costChart(exportRows, { width: width2, tariff: true, direction: "export", dark: !!this.h?.themes?.darkMode, now: now2, selected: this._costExportSlot, format: tm, presentation: exportPresentation, timeLabels }) : "";
+    const exportCoverage = (exportPublished.length && !costComplete(exportPublished, ...bounds) ? '<div class="cost-note">Export rates incomplete for this day \xB7 gaps remain unavailable</div>' : "") + (exportConflicts.length ? '<div class="cost-note">Conflicting published export rates</div>' : "");
+    const exportHtml = showExportChart ? `<h4 class="tariff-direction${showImportChart ? " chart-separator" : ""}">Export</h4>${exportGraph}${exportCoverage}${exportGraph ? '<div class="cost-inspect" data-inspect="export"></div>' : '<div class="cost-note">Export tariff data unavailable for this day</div>'}${this._costExportRawError && exportGraph ? `<small class="cost-note">${esc(this._costExportRawError)}</small>` : ""}` : "";
+    const tariffHtml = avail.hasTariff ? `<section><h3>Tariffs</h3>${heads.length ? `<div class="cost-grid ${["", "one", "two", "three"][heads.length]}">${heads.join("")}</div>` : ""}${showImportChart || showExportChart ? `<div class="cost-day" role="group" aria-label="Tariff day">${days.map((d) => `<button data-cost-day="${d}" aria-pressed="${d === this._costDay}">${d[0].toUpperCase() + d.slice(1)}</button>`).join("")}</div>` : ""}${showExportChart && showImportChart ? '<h4 class="tariff-direction">Import</h4>' : ""}${tariffGraph}${coverageNote}${showExportChart ? "" : exportConflictNote}${tariffGraph ? '<div class="cost-inspect" data-inspect="tariff"></div>' : scheduleConfigured ? '<div class="cost-note">Import tariff data unavailable for this day</div>' : ""}${exportHtml}${avail.exportRates && rateExport == null ? '<div class="cost-note">Export tariff unavailable</div>' : ""}${this._costRawError && tariffGraph ? `<small class="cost-note">${esc(this._costRawError)}</small>` : ""}</section>` : "";
+    const importHistory = avail.hasImport && hist.some((v) => v.imp != null), exportHistory = avail.hasExport && hist.some((v) => v.exp != null), anyHistory = importHistory || exportHistory;
+    const historyModes = ["combined", "import", "export"], historySelector = importHistory && exportHistory;
+    const historyMode = historySelector && historyModes.includes(this._costHistoryMode) ? this._costHistoryMode : "combined";
+    const historyImport = avail.hasImport && historyMode !== "export", historyExport = avail.hasExport && historyMode !== "import", historyNet = historyMode === "combined" && canNet;
+    const historyCoverage = historyMode === "combined" ? coverage : hist.filter((v) => historyMode === "import" ? v.imp != null : v.exp != null).length;
+    const historyCoverageLabel = historyMode === "combined" ? canNet ? "complete days" : "days with mapped cost history" : "days with " + historyMode + " cost history";
+    const historyControls = historySelector ? `<div class="cost-day" role="group" aria-label="Cost history view">${historyModes.map((m) => `<button data-cost-history="${m}" aria-pressed="${m === historyMode}">${m[0].toUpperCase() + m.slice(1)}</button>`).join("")}</div>` : "";
+    const historyGraph = anyHistory ? costChart(hist.map((v) => ({ ...v, imp: historyImport ? v.imp : null, avgI: historyImport ? v.avgI : null, exp: historyExport ? v.exp : null, avgE: historyExport ? v.avgE : null })), { width: width2, tariff: false, selected: this._costHist, format: dt, historyMode, presentation }) : "";
+    const historyRows = (avail.hasImport ? headline("Import", money(ti), C.import) : "") + (avail.hasExport ? headline("Export credit", money(te == null ? null : -te), C.export) : "");
+    const historyHtml = avail.hasHistory ? `<section><h3>Last 30 days</h3><div class="cost-note cost-date-range">${dt(hist[0].t)} \u2013 ${dt(hist.at(-1).t)} ${new Intl.DateTimeFormat("en-GB", { year: "numeric", timeZone: zone }).format(hist.at(-1).t)}</div>${anyHistory ? `${canNet ? `<div class="cost-grid hero one">${headline("Net energy cost", money(net(ti, te)), "currentColor")}</div>` : ""}${avail.hasStanding ? `<div class="cost-note">${ts == null ? "Standing charge history incomplete" : "Excludes " + money(ts) + " standing charges"}</div>` : ""}<div class="cost-grid ${avail.hasImport && avail.hasExport ? "two" : "one"}">${historyRows}</div>${historyControls}${historyGraph}<div class="cost-inspect" data-inspect="history"></div>${historyCoverage < 30 ? `<div class="cost-note">${historyCoverage}/30 ${historyCoverageLabel}${this._costStatsToken ? " \xB7 Loading\u2026" : ""}</div>` : ""}` : `<div class="cost-note">${this._costStatsToken ? "Loading history\u2026" : this._costError ? "Historical cost statistics unavailable." : "Historical cost data unavailable"}</div>`}${anyHistory && this._costError ? `<div class="cost-note">${esc(this._costError)}</div>` : ""}</section>` : "";
+    const html = dailyHtml + tariffHtml + historyHtml;
+    if (panel2._html !== html) {
+      const focusedHistory = this.shadowRoot.activeElement?.dataset?.costHistory;
+      panel2._html = html;
+      panel2.innerHTML = html;
+      panel2.querySelectorAll("[data-cost-day]").forEach((b) => b.onclick = () => {
+        this._costDay = b.dataset.costDay;
+        this.update();
+      });
+      panel2.querySelectorAll("[data-cost-history]").forEach((b) => b.onclick = () => {
+        this._costHistoryMode = b.dataset.costHistory;
+        this.update();
+      });
+      if (historySelector && historyModes.includes(focusedHistory)) panel2.querySelector(`[data-cost-history="${focusedHistory}"]`)?.focus({ preventScroll: true });
+    }
+    const inspect = (kind, index) => {
+      const rows = kind === "tariff" ? slotRows : kind === "export" ? exportRows : hist, d = rows[index], target = panel2.querySelector(`[data-inspect="${kind}"]`);
+      if (!target) return;
+      if (!d) {
+        target.textContent = "No data available";
+        return;
+      }
+      if (kind === "tariff") {
+        const energy = d.actual != null ? d.actual : d.forecast;
+        const both = d.actual != null && d.forecast != null;
+        target.innerHTML = `<div class="cost-inspect-title"><b>${timeRange(d)}</b><small>${d.label}</small></div><div class="cost-grid three">${headline("Unit rate", rateText(d.rate), presentation.color(d.rate))}${headline("Import", energy == null ? "\u2014" : energy.toFixed(2) + " kWh", C.import, both ? d.forecast.toFixed(2) + " kWh forecast" : "")}${headline("Cost", money(energy == null || d.costRate == null ? null : energy * d.costRate), "currentColor", both ? money(d.costRate == null ? null : d.forecast * d.costRate) + " forecast" : "")}</div>`;
+      } else if (kind === "export") {
+        const energy = d.actual ?? d.forecast, both = d.actual != null && d.forecast != null, amount = energy == null || d.costRate == null ? null : -energy * d.costRate;
+        target.innerHTML = `<div class="cost-inspect-title"><b>${timeRange(d)}</b><small>${d.label}</small></div><div class="cost-grid three">${headline("Unit rate", rateText(d.rate), exportPresentation.color(d.rate))}${headline("Export", energy == null ? "\u2014" : energy.toFixed(2) + " kWh", C.export, both ? d.forecast.toFixed(2) + " kWh forecast" : "")}${headline(d.rate < 0 ? "Cost" : "Export credit", money(amount), "currentColor", both ? money(d.costRate == null ? null : -d.forecast * d.costRate) + " forecast" : "")}</div>`;
+      } else target.innerHTML = `<div class="cost-inspect-title"><b>${dt(d.t)}</b>${historyNet ? `<b>${money(net(d.imp, d.exp))} net</b>` : ""}</div><div class="cost-grid ${historyImport && historyExport ? "two" : "one"}">${historyImport ? headline("Import", money(d.imp), C.import) : ""}${historyExport ? headline("Export credit", money(d.exp == null ? null : -d.exp), C.export) : ""}</div>`;
+      const svg = panel2.querySelector(`[data-chart="${kind}"]`);
+      if (svg) {
+        const marker = svg.querySelector(".cost-selection");
+        const L = Number(svg.dataset.left), step = Number(svg.dataset.step), geometry = costGeometry(rows, L, L + rows.length * step, kind !== "history");
+        marker?.setAttribute("x", String(geometry.left(index)));
+        marker?.setAttribute("width", String(geometry.span(index)));
+      }
+    };
+    inspect("tariff", this._costSlot);
+    if (showExportChart) inspect("export", this._costExportSlot);
+    inspect("history", this._costHist);
+    panel2.querySelectorAll("[data-chart]").forEach((svg) => {
+      const kind = svg.dataset.chart, n = Number(svg.dataset.count);
+      const pick = (e) => {
+        if (!n) return;
+        const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) * width2 / r.width, L = Number(svg.dataset.left), step = Number(svg.dataset.step), rows = kind === "tariff" ? slotRows : kind === "export" ? exportRows : hist, i = costGeometry(rows, L, L + n * step, kind !== "history").pick(x);
+        if (kind === "tariff") {
+          this._costSlot = i;
+          this._costSlotTime = slotRows[i]?.a;
+        } else if (kind === "export") {
+          this._costExportSlot = i;
+          this._costExportSlotTime = exportRows[i]?.a;
+        } else this._costHist = i;
+        inspect(kind, i);
+      };
+      svg.onpointermove = (e) => {
+        if (e.pointerType === "mouse" || e.buttons) pick(e);
+      };
+      svg.onblur = () => svg.removeAttribute("data-pointer-focus");
+      svg.onpointerdown = (e) => {
+        svg.setAttribute("data-pointer-focus", "");
+        pick(e);
+        if (e.pointerType !== "mouse") svg.setPointerCapture?.(e.pointerId);
+      };
+      svg.onkeydown = (e) => {
+        svg.removeAttribute("data-pointer-focus");
+        if (!["ArrowLeft", "ArrowRight"].includes(e.key) || !n) return;
+        e.preventDefault();
+        const i = Math.max(0, Math.min(n - 1, (kind === "tariff" ? this._costSlot : kind === "export" ? this._costExportSlot : this._costHist) + (e.key === "ArrowLeft" ? -1 : 1)));
+        if (kind === "tariff") {
+          this._costSlot = i;
+          this._costSlotTime = slotRows[i]?.a;
+        } else if (kind === "export") {
+          this._costExportSlot = i;
+          this._costExportSlotTime = exportRows[i]?.a;
+        } else this._costHist = i;
+        inspect(kind, i);
+      };
+    });
+  }
+
+  // tmp/v09b-mockup/src/ui/styles.mjs
+  function renderCardStyles() {
+    return `<style>
+:host{display:block;min-width:0;max-width:100%}ha-card{display:block;box-sizing:border-box;padding:18px;color:var(--primary-text-color);overflow:hidden}h2{margin:0;font-size:22px;font-weight:600}.muted{color:var(--secondary-text-color);font-size:11px}.top{display:flex;align-items:center;justify-content:space-between;gap:8px}.viewport{position:relative;overflow:hidden;touch-action:none;height:clamp(310px,75vw,600px);min-width:0;cursor:grab}.viewport:active{cursor:grabbing}.canvas{position:absolute;width:${W}px;height:${this._topologyLayout.height}px;transform-origin:0 0}.canvas svg{position:absolute;inset:0;overflow:visible;pointer-events:none}.mapcircle{position:absolute;width:100px;height:100px;box-sizing:border-box;border:1.8px solid var(--circle-quality,var(--divider-color));border-radius:50%;padding:8px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:var(--card-background-color,var(--primary-background-color));color:var(--primary-text-color);text-align:center;overflow:hidden;cursor:pointer;font:inherit}.mapcircle ha-icon{width:22px;height:22px;--mdc-icon-size:22px;color:var(--circle-quality,var(--primary-text-color));flex:none}.mapcircle[data-node=solar]>.solar-night-icon{display:none;position:static;inset:auto;width:22px;height:22px;color:var(--circle-quality,var(--primary-text-color));flex:none;pointer-events:none}.mapcircle[data-node=solar].solar-night-outline>ha-icon{display:none}.mapcircle[data-node=solar].solar-night-outline>.solar-night-icon{display:block}.mapcircle[data-node=home],.mapcircle[data-node=home] ha-icon{color:var(--energy-topology-home-color,#555555)}.mapcircle[data-node=home] .home-sources{color:var(--primary-text-color)}.mapcircle[data-node=battery]{gap:1px}.mapcircle[data-node=battery] small{font-size:8px}.pv-symbol{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:22px;flex:none;color:var(--circle-quality);font-size:13px;font-weight:500;line-height:22px}.mapcircle b{font-size:11px;font-weight:500;line-height:12px;width:100%}.mapcircle .power{font-size:13px;font-weight:600;line-height:14px;white-space:nowrap;font-variant-numeric:tabular-nums}.mapcircle small{font-size:9px;line-height:10px;white-space:nowrap;color:var(--secondary-text-color)}.mapcircle.selected{outline:2px solid var(--primary-color);outline-offset:2px}.mapcircle.circleoffline{opacity:.65}.edge-label{font:500 11px sans-serif;paint-order:stroke;stroke:var(--card-background-color,var(--primary-background-color,#fff));stroke-width:5;stroke-linejoin:round;text-anchor:middle}.footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.controls{display:flex;gap:4px;flex-wrap:wrap}button.control{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;border:1px solid var(--divider-color);border-radius:7px;background:var(--card-background-color,var(--primary-background-color));color:var(--primary-text-color);cursor:pointer;padding:5px}button.control ha-icon{--mdc-icon-size:19px}.details{border-top:1px solid var(--divider-color);padding-top:10px;margin-top:10px;font-size:12px}.details .row{display:flex;justify-content:space-between;gap:8px;margin:6px 0;align-items:center}.details .row span{overflow-wrap:anywhere}.details button{font-size:12px}.notice{font-size:11px;color:var(--secondary-text-color);margin:4px 0 8px;min-height:14px}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){.particle{display:none}}
+ .mapcircle[data-node=home]{width:200px;height:200px;border:0;padding:24px 30px;gap:1px;overflow:visible;isolation:isolate}.mapcircle[data-node=home] .home-rings{position:absolute;inset:0;width:200px;height:200px;z-index:-1;pointer-events:none}.home-rings circle{transition:stroke-dasharray .3s ease,stroke-dashoffset .3s ease}.mapcircle[data-node=home] ha-icon{--mdc-icon-size:22px;width:22px;height:22px}.mapcircle[data-node=home] b{font-size:13px;line-height:13px}.mapcircle[data-node=home] .power{font-size:21px;line-height:23px;max-width:120px;overflow:hidden;text-overflow:ellipsis}.mapcircle[data-node=home] small:empty{display:none}.home-sources{width:88px;border-top:1px solid var(--divider-color,#ddd);padding-top:3px;margin-top:2px;display:flex;flex-direction:column;gap:2px}.source-row{display:grid;grid-template-columns:7px 1fr auto;align-items:center;gap:3px;font-size:11px;line-height:12px;text-align:left;white-space:nowrap}.source-row i{width:6px;height:6px;border-radius:50%;background:var(--source)}.source-row strong{color:var(--source);font-variant-numeric:tabular-nums}.source-row.zero{opacity:.55}.mapcircle[data-node=home]:hover,.mapcircle[data-node=home]:focus-within{z-index:3}@media(prefers-reduced-motion:reduce){.home-rings circle{transition:none}}
+ .view-toggle{display:flex;gap:2px;border:1px solid var(--divider-color);border-radius:8px;padding:2px}.view-toggle button{font:inherit;font-size:12px;border:0;border-radius:5px;padding:6px 10px;color:var(--primary-text-color);background:transparent;cursor:pointer}.view-toggle button[aria-pressed=true]{background:var(--primary-color);color:var(--text-primary-color,#fff)}.top{flex-wrap:wrap}.today .mapcircle:not([data-node=home]) .power{font-size:11px;line-height:12px}.today .mapcircle[data-node=grid] small,.today .mapcircle[data-node=battery] small{font-size:10px;line-height:12px;font-weight:600;color:var(--daily-secondary)}.today .mapcircle[data-node=home] .power{font-size:18px}.today .mapcircle[data-node=grid] .power,.today .mapcircle[data-node=battery] .power{color:var(--daily-primary)}.today .mapcircle[data-node=grid],.today .mapcircle[data-node=battery]{gap:2px}.today .mapcircle[data-node=grid] ha-icon,.today .mapcircle[data-node=battery] ha-icon{--mdc-icon-size:18px;width:18px;height:18px}
+.footer{justify-content:flex-end}.top{flex-wrap:nowrap}.top h2{min-width:0;font-size:20px}.view-toggle{flex-shrink:0}.mapcircle{transition:border-color .25s}.mapcircle .power{color:var(--reading-color,var(--primary-text-color))}.mapcircle[data-node=battery],.mapcircle[data-node^=load_],.today .mapcircle[data-node=grid]{border:0;isolation:isolate;overflow:visible}.canvas .node-gauge{width:100px;height:100px;position:absolute;inset:auto;left:50%;top:50%;transform:translate(-50%,-50%);z-index:-1;pointer-events:none;overflow:visible}.mapcircle[data-node=grid] .node-gauge{display:none}.today .mapcircle[data-node=grid] .node-gauge{display:block}.node-gauge circle{transition:stroke .25s,stroke-dasharray .25s}.mapcircle[data-node=home]{padding:17px 30px}.home-sources{gap:3px}.source-row{line-height:13px}.mapcircle[data-node=battery] small{font-size:10px;line-height:11px}.mapcircle small:empty{display:none}.today .mapcircle[data-node=grid] small,.today .mapcircle[data-node=battery] small{color:var(--daily-secondary)}.edge{transition:stroke .25s,stroke-width .25s}.mapcircle.selected{outline:2px solid var(--primary-color)}@media(prefers-reduced-motion:reduce){.edge,.node-gauge circle,.mapcircle{transition:none}}
+.today .mapcircle[data-node=battery],.today .mapcircle[data-node=grid]{gap:2px;padding:6px}.today .mapcircle[data-node=battery] ha-icon,.today .mapcircle[data-node=grid] ha-icon{width:22px;height:22px;--mdc-icon-size:22px}.today .mapcircle[data-node=battery] b,.today .mapcircle[data-node=grid] b{line-height:11px}.today .mapcircle[data-node=battery] small,.today .mapcircle[data-node=grid] small,.today .mapcircle[data-node=battery] .power,.today .mapcircle[data-node=grid] .power{font-size:13px;line-height:14px}.today .mapcircle .power,.today .mapcircle[data-node=grid] small,.today .mapcircle[data-node=battery] small{flex:none;max-width:none;overflow:visible;text-overflow:clip}.today .mapcircle[data-node=home] .power{max-width:120px}
+/* Portrait panel: controls are outside the transformed canvas. */
+ha-card{padding:4px 4px max(8px,env(safe-area-inset-bottom));overflow:visible;position:relative}.top{position:sticky;top:0;z-index:10;justify-content:space-between;pointer-events:none;padding:3px max(4px,env(safe-area-inset-right)) 3px 4px}.view-toggle{pointer-events:auto;background:var(--card-background-color,var(--primary-background-color,#fff))}.view-toggle button{min-height:44px;min-width:54px;padding:6px 12px}.viewport{touch-action:pan-y;cursor:default;height:660px;overflow:hidden}.viewport:active{cursor:default}.canvas{will-change:transform}.footer{display:none}.notice{padding:0 6px;min-height:0}.notice:empty{display:none}.details{position:absolute;z-index:12;box-sizing:border-box;width:min(320px,calc(100% - 16px));max-height:260px;overflow:auto;margin:0;padding:10px;background:var(--card-background-color,var(--primary-background-color,#fff));border:1px solid var(--divider-color,#ddd);border-radius:9px;box-shadow:0 4px 16px #0003}.details .control{min-height:44px}.mapcircle:focus-visible,.view-toggle button:focus-visible{outline:2px solid var(--primary-color);outline-offset:2px}.viewport .canvas{touch-action:pan-y}.paused .particle{visibility:hidden}
+/* Network Map navigation: sticky footer reserves its own space on mobile. */
+.top{justify-content:flex-end}
+/* v0.3.4: centre the visible stack; activity and percentage rings have distinct weights. */
+.mapcircle[data-node=grid],.mapcircle[data-node=solar],.mapcircle[data-node=battery]{padding:0;gap:4px}.today .mapcircle[data-node=grid],.today .mapcircle[data-node=battery]{padding:0;gap:3px}.mapcircle[data-node=home]{padding:0;gap:4px}.mapcircle[data-node=home] .home-sources{margin-top:2px}.mapcircle ha-icon,.mapcircle .power,.mapcircle small,.mapcircle b,.home-sources{flex-shrink:0}.mapcircle[data-node=home] small{display:none}
+/* Common typography in both views; only exceptionally long values shrink. */
+.mapcircle .power,.mapcircle small{font-variant-numeric:tabular-nums;text-align:center}
+.mapcircle:not([data-node=home]) .power,.today .mapcircle:not([data-node=home]) .power,.today .mapcircle[data-node=grid] small,.today .mapcircle[data-node=battery] small{font-size:13px;line-height:14px}.mapcircle[data-node=home] .power,.today .mapcircle[data-node=home] .power{font-size:21px;line-height:23px}.mapcircle small,.mapcircle[data-node=battery] small{font-size:10px;line-height:11px}
+.fcbar{height:9px;border-radius:4px;overflow:hidden;background:var(--divider-color,#ddd)}.fcbar i{display:block;height:100%;border-radius:4px}.fcsection{margin:10px 0;padding-bottom:9px;border-bottom:1px solid var(--divider-color,#ddd)}.fcweek{display:flex;align-items:flex-end;height:90px;gap:5px;margin-top:8px}.fcweek>div{flex:1;min-width:0;display:flex;align-items:center;justify-content:flex-end;flex-direction:column;font-size:10px}.fcweek i{display:block;width:65%;background:var(--energy-solar-color,#ff9800);border-radius:2px}
+.details{position:static;box-sizing:border-box;width:auto;max-height:none;overflow:visible;margin:12px 8px 8px;padding:16px 4px 8px;border:0;border-top:1px solid var(--divider-color,#ddd);border-radius:0;box-shadow:none;font-size:14px}.details .row{margin:9px 0;gap:12px}.details .row>strong{font-size:17px}.details .muted{font-size:12px;line-height:1.5}.details .control{min-height:36px}.fcbar{height:12px}.fcsection{margin:16px 0;padding-bottom:16px}.fcends{display:flex;justify-content:space-between;gap:10px;margin-top:8px}.fcends>div:last-child{text-align:right}.fcends small{display:block;color:var(--secondary-text-color);font-size:12px}.fcweek{height:145px;gap:8px}.fcweek>div{font-size:12px}.fcmix{display:flex;height:12px;border-radius:4px;overflow:hidden;background:var(--divider-color,#ddd)}
+.viewport,.viewport .canvas{touch-action:auto;cursor:default}.mapcircle.selected{outline:1px dashed var(--secondary-text-color,#888);outline-offset:3px}.details{margin:6px 8px 8px;padding:10px 4px 8px}.details .row{margin:7px 0}.fcsection{margin:12px 0;padding-bottom:12px}.fcbar,.fcmix{height:12px}.fcgood{color:var(--success-color,#27843b)}.fcbad{color:var(--error-color,#c62828)}.fctotal b{font-size:18px}.fcweek{height:auto;margin:8px 0 0;display:block}.fcweek svg{display:block;width:100%;height:auto}.fclegend{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:var(--secondary-text-color)}.fclegend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}.fcschedule{display:flex;align-items:center;gap:10px;margin:12px 0}.fcschedule ha-icon{flex:none}.fcschedule div{flex:1}.fcschedule small{display:block;color:var(--secondary-text-color)}
+/* Shared summary bar and capacity/mix key */
+.fcbar,.fcmix{display:flex;gap:2px;height:14px;border-radius:4px;overflow:hidden;background:var(--card-background-color,var(--primary-background-color,#fff))}.fcbar i,.fcmix i{display:block;height:100%;border-radius:0;min-width:1px}.fcmix i:first-child,.fcbar i:first-child{border-radius:4px 0 0 4px}.fcmix i:last-child,.fcbar i:last-child{border-radius:0 4px 4px 0}.fcmix i:only-child,.fcbar i:only-child{border-radius:4px}.fcsegments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:8px 0 12px;text-align:center}.fcsegments>div{min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px}.fcsegments small{display:flex;align-items:center;gap:4px;color:var(--secondary-text-color);font-size:12px}.fcsegments i{display:inline-block;width:9px;height:9px;flex:none;border-radius:2px}.fcsegments b{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}.fcweek{width:100%;max-width:405px;margin:8px auto 0}.fcweek svg{width:100%;height:auto;max-height:220px}.fctotal.available b{font-size:22px}.details .summary-heading{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:600}.summary-heading ha-icon{--mdc-icon-size:22px;flex:none}.battery-heading-soc{font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}.battery-heading-soc[hidden]{display:none}.battery-heading-status{margin-left:auto;min-width:0;overflow-wrap:anywhere}.battery-heading-status[hidden]{display:none}.battery-heading{flex:none}.detail-heading:has(.battery-heading-status:not([hidden])){gap:6px}.battery-daily-summary:not(:last-child){border-bottom:1px solid var(--divider-color,#ddd);padding-bottom:12px}.battery-daily-summary{margin:10px 0 12px}.battery-daily-summary small{font-size:12px;color:var(--secondary-text-color)}.battery-daily-summary b{font-size:16px}.details [data-close]{border-color:transparent;background:transparent;color:var(--secondary-text-color);flex:none}.viewport:active{cursor:default}.fcbar:empty,.fcmix:empty{background:var(--energy-topology-track-color,color-mix(in srgb, var(--primary-text-color,#000) 10%, var(--card-background-color,var(--primary-background-color,#fff))))}
+
+.mapcircle[data-node^=grid_] ha-icon:not(.grid-arrow){transform:translateX(-7px)}.mapcircle .grid-arrow{position:absolute;top:19px;left:56px;width:14px;height:14px;--mdc-icon-size:14px}.mapcircle[data-node^=grid_] .node-gauge,.mapcircle[data-node=solar] .node-gauge{display:none}.today .mapcircle:not([data-node=home]) .power{font-size:13px;line-height:14px}.mapcircle[data-node^=grid_] .power{font-size:13px}
+.grid-symbol{display:flex;align-items:center;justify-content:center;gap:0;flex:none;height:22px}.mapcircle[data-node^=grid_] .grid-symbol ha-icon:not(.grid-arrow){transform:none}.mapcircle[data-node^=grid_] .grid-symbol .grid-arrow{position:static;width:14px;height:14px;--mdc-icon-size:14px}
+
+
+/* Shared equipment nodes. */
+
+.mapcircle[data-node=grid_import],.mapcircle[data-node=battery]{z-index:2;padding:0;gap:3px;background:var(--card-background-color,var(--primary-background-color,#fff));}
+.mapcircle[data-node=grid_import] ha-icon{transform:none!important;color:var(--circle-quality)!important;}
+
+
+
+
+
+
+
+.today .mapcircle[data-node=battery],.today .mapcircle[data-node=grid_import]{border:0;isolation:isolate;overflow:visible;}
+.today .mapcircle[data-node=battery] .node-gauge,.today .mapcircle[data-node=grid_import] .node-gauge{display:block;}
+.today .mapcircle[data-node=battery] ha-icon{width:22px;height:22px;--mdc-icon-size:22px;}
+.today .mapcircle[data-node=battery] .power,.today .mapcircle[data-node=grid_import] .power{color:var(--reading-color);}
+.today .mapcircle[data-node=battery] small,.today .mapcircle[data-node=grid_import] small{color:var(--daily-secondary);font-size:13px;font-weight:600;line-height:14px;}
+.today .mapcircle[data-node=battery] small:empty{display:none;}
+.mapcircle:not(button){cursor:default}.fcsource-pct{font-size:12px;color:var(--secondary-text-color)}
+
+
+.top{position:static;justify-content:flex-start;pointer-events:auto;padding:8px 8px 10px;z-index:auto}.view-toggle{border:0;background:var(--secondary-background-color,#eee);padding:2px;gap:2px}.view-toggle button{min-height:36px;min-width:54px}.costs{max-width:720px;margin:auto;padding:0 10px 12px;box-sizing:border-box;font-size:13px}.costs section{padding:12px 0;border-bottom:1px solid var(--divider-color,#ddd)}.costs section:last-child{border:0}.costs h3{font-size:15px;font-weight:600;margin:0 0 12px}.cost-grid{display:grid;gap:8px;margin:8px 0;grid-template-columns:repeat(2,minmax(0,1fr));text-align:center}.cost-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.cost-grid.one{grid-template-columns:1fr}.cost-grid>div{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}.cost-grid b{font-size:clamp(15px,4vw,21px);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.cost-grid.hero b{font-size:clamp(23px,6vw,31px)}.costs small,.cost-note{font-size:11px;color:var(--secondary-text-color,#666);line-height:1.4}.cost-note{text-align:center;margin:5px 0 10px}.cost-day{display:flex;max-width:250px;margin:12px auto 4px;gap:2px;padding:2px;border-radius:8px;background:var(--secondary-background-color,#eee)}.cost-day button{flex:1;min-height:32px;border:0;border-radius:6px;background:transparent;color:inherit;font:inherit;cursor:pointer}.cost-day button[aria-pressed=true]{background:var(--card-background-color,#fff);font-weight:600}.power-detail{margin:8px 0 12px;padding-bottom:10px;border-bottom:1px solid var(--divider-color,#ddd)}.power-inspect{min-height:64px}.power-detail .cost-grid{text-align:center}.cost-chart{display:block;width:100%;height:auto;touch-action:pan-y;outline-offset:2px;cursor:crosshair}.cost-chart text{font-size:10px}.cost-chart text:not([fill]){fill:currentColor}.cost-date-range{text-align:left;margin:-8px 0 10px}.cost-inspect{border-top:1px solid var(--divider-color,#ddd);padding-top:8px;min-height:75px}.cost-inspect-title{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px}.cost-inspect .cost-grid b{font-size:14px}.costs button:focus-visible,.cost-chart:focus-visible{outline:2px solid var(--primary-color)}.details{width:100%;max-width:720px;margin:6px auto 8px;padding:10px 10px 8px}.fcweek{max-width:none;width:100%}.fcweek svg{max-height:none}.power-detail .cost-grid b{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}.power-detail .cost-grid>div{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}.power-detail small{font-size:11px;color:var(--secondary-text-color,#666)}.cost-chart{-webkit-tap-highlight-color:transparent}.cost-chart[data-pointer-focus]:focus,.cost-chart[data-pointer-focus]:focus-visible{outline:none}
+.mapcircle[data-node=battery] .predbat-badge{position:absolute;left:calc(50% + 41.72px);top:calc(50% + 41.72px);transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 0 1.5px var(--card-background-color,#fff);z-index:4;pointer-events:none}.mapcircle[data-node=battery].soc-unavailable .predbat-badge{left:calc(50% + 38.5px);top:calc(50% + 38.5px)}.mapcircle[data-node=battery] .predbat-badge ha-icon{width:15px;height:15px;--mdc-icon-size:15px;color:white!important;display:block;line-height:0;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;padding:0}.predbat-badge[hidden],.today .predbat-badge{display:none!important}.fcfuture{margin:4px 0 10px 32px;font-size:12px;color:var(--secondary-text-color)}.fcfuture .row{margin:4px 0}
+.fcmetrics b{font-size:14px;white-space:normal;overflow-wrap:anywhere}.fcmetrics small,.fc-capacity-labels small{font-size:11px;color:var(--secondary-text-color,#666);line-height:1.3}.fc-capacity-labels{display:flex;justify-content:space-between;gap:8px;margin:4px 0}.schedule-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.schedule-range{margin:0;max-width:112px}.schedule-range button{min-width:44px}.schedule-inspect{min-height:46px;padding-top:3px;container-type:inline-size;container-name:schedule-inspector}.schedule-inspect .schedule-inspect-grid{grid-template-columns:repeat(4,minmax(0,1fr))}@container schedule-inspector (max-width:420px){.schedule-inspect .schedule-inspect-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}.schedule-chart text{font-size:10px;font-weight:400}.schedule-chart .schedule-day{fill:var(--secondary-text-color,#666)}.schedule-action-charge{color:#df6498}.schedule-action-export{color:#9264bf}.schedule-timeline{margin:6px 0}.schedule-chart{touch-action:pan-y}.schedule-countdown{white-space:nowrap;text-align:right}.schedule-countdown-prefix{font-weight:400;color:var(--secondary-text-color,#666)}
+.fc-status{display:inline-flex;align-items:center;gap:6px}.fc-status-icon{position:relative;display:inline-block;width:22px;height:22px;flex:none;border-radius:50%}.fc-status-icon ha-icon{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:block;width:15px;height:15px;--mdc-icon-size:15px;line-height:0;color:white}
+
+.details[hidden]{display:none!important}.details:not([hidden]){position:static;box-sizing:border-box;width:auto;max-width:720px;margin:0 auto;padding:0 10px 12px;overflow:visible;color:var(--primary-text-color);border:0;background:transparent}.details>.detail-heading{margin:0;padding:6px 0;border-bottom:1px solid var(--divider-color,#ddd)}.detail-heading [data-close]{min-width:40px;min-height:40px}.fc-status-icon{display:grid;place-items:center}.fc-status-icon ha-icon{position:static;transform:none;display:flex;align-items:center;justify-content:center;line-height:1;margin:0;padding:0;--mdc-icon-size:15px}.power-inspect{min-height:110px}.power-inspect.actual-only{min-height:0}.power-inspect .forecast-comparison{font-size:11px;color:var(--secondary-text-color);line-height:1.4;white-space:normal}.power-inspect .cost-grid>div{min-width:0}
+.details > .fcsection:last-child,.details > .fcsection:has(+ .muted:last-child){border-bottom:0;padding-bottom:0}.details > .fcsection:last-child{margin-bottom:0}
+@media(min-width:768px){.details:not([hidden]){border:1px solid var(--divider-color,#ddd);border-radius:8px;padding:0 10px 12px}}
+[hidden]{display:none!important}.grid-only .source-row:not([data-source="1"]){display:none}.total-solar .source-row[data-source="2"],.battery-only .source-row[data-source="0"]{display:none}.battery-only .fcsegments{grid-template-columns:repeat(2,minmax(0,1fr))}.total-solar .fcsegments{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-only .fcsegments{grid-template-columns:1fr}.grid-only .mapcircle[data-node=grid_import] small:empty{display:none}
+
+/* r4: Cost-panel typography and section rhythm, scoped to Battery. */
+.cost-chart .time-axis-label{font-size:9px;font-weight:400;fill:var(--secondary-text-color,#666)}.tariff-direction{font-size:13px;font-weight:600;margin:12px 0 2px}.tariff-direction.chart-separator{border-top:1px solid var(--divider-color,#ddd);padding-top:10px;margin-top:6px}
+.details[data-detail="battery"] .battery-heading-soc{font-weight:500}
+.details[data-detail="battery"] .battery-heading-status{font-size:14px;font-weight:500}
+.details[data-detail="battery"] .power-inspect{padding-top:8px;padding-bottom:0}
+.details[data-detail="battery"] .battery-daily-summary{margin:0 0 16px;padding-top:0}
+.details[data-detail="battery"] .battery-daily-summary b{font-size:16px;font-weight:600}
+.details[data-detail="battery"] .fctotal.available b{font-size:20px;font-weight:600}
+.details[data-detail="battery"] .fcsegments{grid-template-columns:repeat(3,minmax(0,1fr))}
+.details[data-detail="battery"] .fcsegments b,.details[data-detail="battery"] .fcmetrics b{font-size:14px;font-weight:500}
+.details[data-detail="battery"] .fcsection{border-top:1px solid var(--divider-color,#ddd);padding-top:14px;margin-top:16px}
+.details[data-detail="battery"] .schedule-head strong{font-size:14px;font-weight:600}
+.details[data-detail="battery"] .schedule-label{font-size:12px;font-weight:400;color:var(--secondary-text-color,#666)}
+.details[data-detail="battery"] .schedule-time{display:block;font-size:14px;font-weight:500;margin-top:3px}
+.details[data-detail="battery"] .schedule-countdown b{font-size:13px;font-weight:600}
+.details[data-detail="battery"] .fcschedule{margin:14px 0;gap:8px}
+.mapcircle.phase-unconfigured{opacity:.48}.phase-unconfigured small{display:none}
+</style>`;
+  }
+
+  // tmp/v09b-mockup/scenarios.mjs
+  var day = Date.UTC(2026, 11, 27);
+  var hour = 36e5;
+  var half = hour / 2;
+  var now = day + 13 * hour;
+  var end = day + 24 * hour;
+  var scenarios = [
+    { id: "negative-net", label: "Negative rates \u2014 net credit", description: "The remaining negative-rate import credit exceeds other import costs. The expected daily cost falls.", currency: "GBP", imp: 1.85, exp: 0.01, standing: 0.52, negRate: -0.08, negEnergy: 4, posRate: 0.11, posEnergy: 1 },
+    { id: "mixed-positive", label: "Negative rates \u2014 net cost", description: "There is still a credit from some periods, but later paid imports outweigh it. The daily cost rises.", currency: "GBP", imp: 1.85, exp: 0.01, standing: 0.52, negRate: -0.08, negEnergy: 4, posRate: 0.14, posEnergy: 5 },
+    { id: "negative-day", label: "Net credit for the day", description: "The expected energy cost for the day goes below zero. Standing charge is still excluded.", currency: "GBP", imp: 0.35, exp: 0.04, standing: 0.52, negRate: -0.15, negEnergy: 8, posRate: 0.1, posEnergy: 2 },
+    { id: "normal", label: "Ordinary positive rates", description: "No negative import credit: the Costs panel stays exactly as it is today.", currency: "GBP", imp: 1.85, exp: 0.01, standing: 0.52, negRate: 0.08, negEnergy: 4, posRate: 0.11, posEnergy: 1 },
+    { id: "unused-negative", label: "Negative rates \u2014 no forecast import", description: "Negative tariffs are published, but no energy is forecast to be imported in those intervals. No credit is shown.", currency: "GBP", imp: 1.85, exp: 0.01, standing: 0.52, negRate: -0.08, negEnergy: 0, posRate: 0.11, posEnergy: 1 },
+    { id: "export-only-reduction", label: "Expected cost falls \u2014 export credit", description: "Expected net cost falls due to export, not negative import rates. No negative import explanation is shown.", currency: "GBP", imp: 1.85, exp: 0.01, standing: 0.52, negRate: 0.08, negEnergy: 0, posRate: 0.11, posEnergy: 1, exportEnergy: 3 },
+    { id: "incomplete", label: "Negative rates \u2014 incomplete forecast", description: "Rates are visible but future import energy is incomplete. The card does not estimate a negative-rate credit.", currency: "GBP", imp: 1.85, exp: 0.01, standing: 0.52, negRate: -0.08, negEnergy: 4, posRate: 0.11, posEnergy: 1, incomplete: true },
+    { id: "independent-net", label: "Independent Predbat net forecast", description: "Predbat supplies an independent net cost forecast. The import credit explains the import forecast only; it is not presented as a reconciliation of the net figure.", currency: "GBP", imp: 1.85, exp: 0.01, standing: 0.52, negRate: -0.08, negEnergy: 4, posRate: 0.11, posEnergy: 1, independentNet: 1.65 },
+    { id: "euro", label: "Negative rates \u2014 EUR", description: "The same treatment uses the configured native currency, with no conversion to GBP.", currency: "EUR", imp: 2.5, exp: 0.18, standing: 0.45, negRate: -0.12, negEnergy: 6, posRate: 0.22, posEnergy: 1 },
+    { id: "import-only", label: "Negative rates \u2014 no export mapping", description: "The import credit is independent of whether an export tariff or cost is mapped.", currency: "GBP", imp: 1.85, exp: 0, standing: 0.52, negRate: -0.08, negEnergy: 4, posRate: 0.11, posEnergy: 1, noExport: true },
+    { id: "gap", label: "Negative rates \u2014 missing tariff interval", description: "Imported energy is forecast, but a necessary tariff period is missing. The credit explanation is withheld.", currency: "GBP", imp: 1.85, exp: 0.01, standing: 0.52, negRate: -0.08, negEnergy: 4, posRate: 0.11, posEnergy: 1, gap: true }
+  ];
+  var earlyRate = (i) => [0.19, 0.21, 0.18, 0.12, 0.23, 0.28][Math.floor(i / 4) % 6];
+  function fixtures(s) {
+    const negStart = 14, negEnd = 16, startIndex = 26;
+    const exportRate = s.currency === "EUR" ? 0.15 : 0.12;
+    let rates = [], f = [[now, 0]], e = [[now, 0]], v = 0, ev = 0;
+    for (let i = 0; i < 96; i++) {
+      let a = day + i * half, b = a + half, h = i / 2 % 24;
+      let rate = i < startIndex ? earlyRate(i) : h >= negStart && h < negEnd ? s.negRate : s.posRate;
+      if (!(s.gap && i === 29)) rates.push({ a, b, rate });
+      if (i >= startIndex && i < 48) {
+        let n = h >= negStart && h < negEnd ? s.negEnergy / 4 : s.posEnergy / 18;
+        v += n;
+        ev += (s.exportEnergy || 0) / 22;
+        if (!s.incomplete || i < 34) f.push([b, v]);
+        e.push([b, ev]);
+      }
+    }
+    const actualRaw = Array.from({ length: startIndex + 1 }, (_, i) => [day + i * half, 0]);
+    let count = 0;
+    for (let i = 1; i < actualRaw.length; i++) {
+      count += 0.18 + (i % 9 === 0 ? 0.65 : 0);
+      actualRaw[i][1] = count;
+    }
+    const ids = { import_cost: "sensor.imp_cost", export_credit: s.noExport ? null : "sensor.exp_credit", standing: "sensor.standing" };
+    const stats = {};
+    for (let i = 1; i <= 36; i++) {
+      let t = day - i * 24 * hour;
+      for (const [k, entry] of [[ids.import_cost, { change: 1.45 + 0.36 * Math.cos(i / 2) + 0.24 * (i % 4) }], [ids.export_credit, { change: 0.13 + 0.07 * Math.sin(i / 3) }], [ids.standing, { mean: s.standing, min: s.standing, max: s.standing }]]) if (k) (stats[k] ??= []).push({ start: t, end: t + 24 * hour, ...entry });
+    }
+    function tariff(intervals, fixed) {
+      return { intervals, conflicts: [], fixed, fixedConfigured: fixed != null, currentConfigured: false, nextConfigured: false, scheduleConfigured: fixed == null, current: null, next: null };
+    }
+    return { now, day, end, model: { currency: s.currency, ids, availability: { hasDaily: true, hasImport: true, hasExport: !s.noExport, hasStanding: true, hasTariff: true, hasHistory: true, exportActual: !s.noExport, exportRates: !s.noExport, importTariff: true }, import: tariff(rates, null), export: tariff([], s.noExport ? null : exportRate), actual: { import: s.imp, export: s.exp, standing: s.standing } }, fi: f, fe: s.noExport ? [] : e, actualRaw, stats, expectedNet: s.independentNet ?? null };
+  }
+
+  // tmp/v09b-mockup/preview.mjs
+  function createContext(panel2, s, mode, dark = false) {
+    const f = fixtures(s);
+    const ctx2 = {
+      h: { config: { currency: s.currency, time_zone: "Europe/London" }, themes: { darkMode: dark }, states: {} },
+      cfg: {},
+      q: () => panel2,
+      shadowRoot: panel2.getRootNode(),
+      _compactCosts: mode === "compact" || mode === "separated",
+      _separatedCosts: mode === "separated",
+      _groupedCosts: mode === "grouped" || mode === "actual-emphasis" || mode === "expected-emphasis" || mode === "spacious",
+      _spaciousCosts: mode === "spacious",
+      _netEmphasis: mode === "actual-emphasis" || mode === "spacious" ? "actual" : mode === "expected-emphasis" ? "expected" : null,
+      _costStats: f.stats,
+      _costRaw: { pts: f.actualRaw, at: f.now },
+      costModel: () => f.model,
+      costLoad() {
+      },
+      costForecast: (k) => k === "grid_import" ? f.fi : f.fe,
+      costAssumedData: () => ({ boundaries: [], rate: () => null }),
+      costExpectedNet: () => f.expectedNet,
+      costStatFactor: () => 1,
+      update() {
+        const orig = Date.now;
+        try {
+          Date.now = () => f.now;
+          (mode === "current" ? renderUpdateCosts : renderUpdateCosts2).call(ctx2);
+        } finally {
+          Date.now = orig;
+        }
+      }
+    };
+    return ctx2;
+  }
+
+  // tmp/v09b-mockup/browser.mjs
+  var $ = (id) => document.getElementById(id);
+  var root = $("preview").attachShadow({ mode: "open" });
+  root.innerHTML = renderCardStyles.call({ _topologyLayout: { height: 600 } }) + `<style>
+:host{color:var(--primary-text-color);font-family:Roboto,Arial,sans-serif;display:block}
+.costs{padding:0 10px 12px;max-width:720px}.costs .cost-negative-credit{margin:14px 0 0;text-align:center}
+.credit-main{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:5px 9px}
+.credit-main b{font-size:16px;font-weight:600;color:var(--negative-credit-color,#285b9e);font-variant-numeric:tabular-nums}
+.cost-negative-credit .cost-note{margin:4px 0 0}.cost-negative-credit strong{font-weight:600;color:var(--primary-text-color)}
+/* Responsive to actual card width, not the viewport. Unsupported container queries keep the readable two-column layout. */
+.costs-today-compact{container-name:cost-today;container-type:inline-size}
+.costs-today-compact .daily-pair{align-items:center}
+.costs-today-compact .daily-summary-break{border:0;border-top:1px solid var(--divider-color,#ddd);height:0;margin:13px 0 12px;width:100%}
+.costs-today-compact .daily-pair>.daily-centre{grid-column:1/-1;grid-row:2;display:block;min-width:0;max-width:100%;text-align:center}
+.costs-today-compact .daily-centre .cost-note{margin:0;overflow-wrap:anywhere}
+.costs-today-compact .daily-centre .cost-negative-credit{margin:4px 0 0}
+.costs-today-compact .daily-centre .cost-negative-credit .cost-note{margin:4px 0 0}
+@container cost-today (min-width:560px){
+ .costs-today-compact .daily-pair{grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) minmax(0,1fr);column-gap:12px;row-gap:0;align-items:center}
+ .costs-today-compact .daily-pair>div:first-child{grid-column:1;grid-row:1}
+ .costs-today-compact .daily-pair>div:nth-child(2){grid-column:3;grid-row:1}
+ .costs-today-compact .daily-pair>.daily-centre{grid-column:2;grid-row:1}
+ .costs-today-compact .daily-centre .cost-negative-credit{margin:0}
+}
+/* r4: components -> net, with a separator that follows the card's available width. */
+.costs-today-grouped{container-name:cost-grouped;container-type:inline-size}
+.costs-today-grouped .daily-groups{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:stretch}
+.costs-today-grouped .daily-components,.costs-today-grouped .daily-net{min-width:0}
+.costs-today-grouped .daily-groups .cost-grid{margin:0 0 6px;align-items:start}
+.costs-today-grouped .daily-groups .cost-grid b{white-space:normal;overflow-wrap:anywhere;text-align:center}
+.costs-today-grouped .daily-net .cost-note{margin:8px 0 0}
+.costs-today-grouped .daily-components .cost-negative-credit{margin:10px 0 0}
+.costs-today-grouped .daily-groups.has-pair>.daily-net{border-top:1px solid var(--divider-color,#ddd);padding-top:12px}
+@container cost-grouped (min-width:560px){
+ .costs-today-grouped .daily-groups.has-pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+ .costs-today-grouped .daily-groups.has-pair>.daily-components{padding-right:14px}
+ .costs-today-grouped .daily-groups.has-pair>.daily-net{border-top:0;border-left:1px solid var(--divider-color,#ddd);padding-top:0;padding-left:14px}
+}
+/* r5: breathing room for the components; distinguish net figures by hierarchy, not a new colour. */
+.costs-today-hierarchy .daily-groups{gap:14px}
+.costs-today-hierarchy .daily-components{padding:5px 6px 4px}
+.costs-today-hierarchy .daily-components .cost-grid{margin:0 0 12px;gap:16px}
+.costs-today-hierarchy .daily-components .cost-grid>div{gap:6px}
+.costs-today-hierarchy .daily-components .cost-negative-credit{margin:12px 0 0}
+.costs-today-hierarchy .daily-net{padding-top:5px}
+.costs-today-hierarchy .daily-net .cost-grid>div{gap:5px}
+.costs-today-hierarchy .daily-net .cost-grid.hero b{display:flex;justify-content:center;align-items:center;min-height:1.3em;line-height:1.3}
+.costs-today-hierarchy .daily-net .cost-grid.emphasize-actual>div:nth-child(2)>b,
+.costs-today-hierarchy .daily-net .cost-grid.emphasize-expected>div:first-child>b{font-size:clamp(19px,4vw,23px);min-height:clamp(30px,7.8vw,40.3px)}
+@container cost-grouped (min-width:560px){
+ .costs-today-hierarchy .daily-groups.has-pair{gap:0}
+ .costs-today-hierarchy .daily-groups.has-pair>.daily-components{padding:5px 20px 4px 8px}
+ .costs-today-hierarchy .daily-groups.has-pair>.daily-net{padding:5px 7px 4px 20px}
+}
+/* r6: restore the original panel's relaxed vertical rhythm. Use the theme's
+   secondary neutral tone, subtly blended towards primary, on the smaller forecast. */
+.costs section.costs-today-spacious{padding:18px 0 21px}
+.costs-today-spacious h3{margin-bottom:20px}
+.costs-today-spacious .daily-groups{gap:18px}
+.costs-today-spacious .daily-components{padding:8px 8px 7px}
+.costs-today-spacious .daily-components .cost-grid{margin:0 0 15px;gap:18px}
+.costs-today-spacious .daily-components .cost-grid>div{gap:8px}
+.costs-today-spacious .daily-components .cost-negative-credit{margin:15px 0 0}
+.costs-today-spacious .daily-components .cost-negative-credit .cost-note{margin:7px 0 0}
+.costs-today-spacious .daily-net .cost-grid>div{gap:8px}
+.costs-today-spacious .daily-net .cost-note{margin:14px 0 0}
+.costs-today-spacious .daily-groups.has-pair>.daily-net{padding:17px 8px 7px}
+.costs-today-spacious .daily-net .cost-grid.emphasize-actual>div:nth-child(2){
+ color:var(--secondary-text-color,#626262);
+ color:color-mix(in srgb,var(--primary-text-color,#171717) 25%,var(--secondary-text-color,#626262));
+}
+@container cost-grouped (min-width:560px){
+ .costs-today-spacious .daily-groups.has-pair{gap:0}
+ .costs-today-spacious .daily-groups.has-pair>.daily-components{padding:8px 23px 7px 10px}
+ .costs-today-spacious .daily-groups.has-pair>.daily-net{padding:8px 10px 7px 23px}
+}
+.mock-header{padding:12px 10px 9px;border-bottom:1px solid var(--divider-color);font-size:17px;font-weight:600;margin-bottom:0}
+</style><div class="mock-header">Costs</div><div class="costs"></div>`;
+  var panel = root.querySelector(".costs");
+  for (const s of scenarios) {
+    const o = document.createElement("option");
+    o.value = s.id;
+    o.textContent = s.label;
+    $("scenario").append(o);
+  }
+  var ctx;
+  function update() {
+    const s = scenarios.find((x) => x.id === $("scenario").value) || scenarios[0];
+    const mode = $("design").value, dark = $("theme").value === "dark";
+    $("description").textContent = s.description;
+    $("preview").dataset.theme = dark ? "dark" : "light";
+    $("preview").dataset.size = $("size").value;
+    panel._html = null;
+    ctx = createContext(panel, s, mode, dark);
+    ctx.update();
+  }
+  for (const id of ["scenario", "design", "theme", "size"]) $(id).addEventListener("change", update);
+  var observer = new ResizeObserver(() => ctx?.update());
+  observer.observe(panel);
+  update();
+})();
+</script></body></html>

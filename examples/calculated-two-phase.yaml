@@ -1,0 +1,12 @@
+type: custom:ha-energy-topology-card
+phases: 2
+phase_load_mode: calculated
+grid_positive_is: import
+phase_grid_positive_is: export
+entities:
+  grid_power: sensor.grid_net_power
+  house_load: sensor.house_power
+  inverter_l1: sensor.inverter_power_l1
+  grid_l1: sensor.grid_power_l1
+  inverter_l2: sensor.inverter_power_l2
+  grid_l2: sensor.grid_power_l2

@@ -1,0 +1,11 @@
+node_modules/
+.work/
+__pycache__/
+*.pyc
+*.log
+/ha-energy-topology-card.js
+/dist/*.debug.js
+/test-support/test-helpers*.js
+/lab/ha-energy-topology-card.js
+/lab/test-support/test-helpers*.js
+/lab/test-lab.html

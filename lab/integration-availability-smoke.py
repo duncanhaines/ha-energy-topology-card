@@ -1,0 +1,63 @@
+"""Real-browser optional data availability check. Requires working Chromium/Playwright."""
+from pathlib import Path
+from playwright.sync_api import sync_playwright, expect
+import shutil
+root=Path(__file__).resolve().parent
+with sync_playwright() as p:
+    browser=p.chromium.launch(executable_path=shutil.which('chromium') or None,args=['--no-sandbox'])
+    page=browser.new_page(viewport={'width':1600,'height':1050},timezone_id='UTC')
+    errors=[]
+    page.on('pageerror',lambda e:errors.append(str(e)))
+    page.set_content((root/'test-lab.html').read_text())
+    status=page.locator('#status')
+    card=page.frame_locator('#frame').locator('ha-energy-topology-card')
+    def ready(): expect(status).to_contain_text('Ready',timeout=15000)
+    def change(value):
+        page.locator('#integrationCase').select_option(value)
+        ready()
+        card.locator('[data-view=live]').click()
+        expect(card.locator('[data-node=home] .power')).to_have_text('2.05 kW')
+    def costs():
+        card.locator('[data-view=costs]').click()
+        return card.locator('.costs')
+    ready()
+    for width,theme in [('1100','light'),('390','dark')]:
+        page.locator('#width').select_option(width);ready()
+        page.locator('#theme').select_option(theme);ready()
+        change('normal')
+        expect(costs()).to_contain_text('Expected net cost')
+        expect(card.locator('[data-chart=tariff]')).to_be_visible()
+        expect(card.locator('[data-chart=history]')).to_be_visible()
+        change('predbat-unavailable')
+        card.locator('[data-node=home]').click()
+        expect(card.locator('.details')).to_contain_text('Consumption today')
+        expect(card.locator('.details')).not_to_contain_text('Expected daily consumption')
+        card.locator('[data-close]').click()
+        card.locator('[data-node=battery]').click()
+        expect(card.locator('.details')).to_contain_text('Charged today')
+        expect(card.locator('.details')).not_to_contain_text('Predicted empty')
+        expect(card.locator('.details')).not_to_contain_text('Predbat schedule')
+        card.locator('[data-close]').click()
+        expect(costs()).not_to_contain_text('Expected net cost')
+        change('predbat-partial')
+        card.locator('[data-node=grid_import]').click()
+        expect(card.locator('.details')).to_contain_text('Expected total')
+        expect(card.locator('.details')).to_contain_text('Grid export today')
+        card.locator('[data-close]').click()
+        change('import-cost-only')
+        expect(costs()).not_to_contain_text('Export credit')
+        expect(card.locator('[data-chart=history]')).to_be_visible()
+        change('export-cost-only')
+        expect(costs()).to_contain_text('Export credit')
+        expect(costs()).not_to_contain_text('Net cost so far')
+        expect(card.locator('[data-chart=history]')).to_be_visible()
+        change('octopus-unavailable')
+        expect(costs()).to_contain_text('Import tariff data unavailable')
+        expect(card.locator('[data-chart=tariff]')).to_have_count(0)
+        expect(card.locator('[data-chart=history]')).to_be_visible()
+        change('no-published-rates')
+        expect(costs()).to_contain_text('Current import')
+        expect(card.locator('[data-chart=tariff]')).to_have_count(0)
+    assert not errors, errors
+    print('PASS: normal/partial/unavailable integrations, actual-only fallback, independent cost history, compact tariff view, desktop/mobile themes.')
+    browser.close()

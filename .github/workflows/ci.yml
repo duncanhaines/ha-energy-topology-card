@@ -1,0 +1,26 @@
+name: Build and regression tests
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [native, minified, debug]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run verify:source
+      - run: npm run build
+      - run: git diff --exit-code -- dist/ha-energy-topology-card.js
+      - run: npm test
+      - run: node scripts/test-demo.cjs
+      - run: node scripts/build-demo.cjs
+      - run: python3 scripts/verify-crescent.py
+      - run: node scripts/run-regression.cjs ${{ matrix.mode }}

@@ -1,0 +1,9 @@
+type: custom:ha-energy-topology-card
+setup_mode: energy_dashboard
+tariffs:
+  import:
+    fixed_rate: 0.25
+    unit: GBP/kWh
+  export:
+    fixed_rate: 0.12
+    unit: GBP/kWh

@@ -1,0 +1,13 @@
+type: custom:ha-energy-topology-card
+setup_mode: energy_dashboard
+tariffs:
+  import:
+    schedule:
+      - entity: sensor.utility_rates
+        attribute: rates
+        start_field: from
+        end_field: to
+        rate_field: price
+        unit: EUR/kWh
+  export:
+    fixed_rate_entity: sensor.utility_export_rate

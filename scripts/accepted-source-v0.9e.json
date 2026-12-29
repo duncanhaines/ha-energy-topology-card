@@ -1,0 +1,6 @@
+{
+  "src/ui/details.mjs": "f410c81ecd3c1067e9cfbf40f7a6831ed596d415428d0f8ca51e6d193f352a15",
+  "src/core/constants.mjs": "9cf68eaa7ba45884781dcde83a7049be624cf243790604e5137871c7eee8f418",
+  "src/topology/render.mjs": "1492c8196f857551bacbaf4af660d09a17d294f537d1fb6826851bd39104c49c",
+  "src/card/energy-topology-card.mjs": "7fe34b732674a2e31439ec7158102a4111e210deddb5e9cbfc662fc4dee4b7e9"
+}

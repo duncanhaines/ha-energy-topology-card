@@ -1,0 +1,2884 @@
+{
+  "release": "v0.7.5b",
+  "sha256": "f18317e16d9a219a2fd5814b851f5f5fa31f692fec4f7f0aeee27f18c1197f84",
+  "shell": {
+    "pv0-total0-bat0-soc0-p1-none-direct": {
+      "height": 375,
+      "markup": "25b8e6da783af74919ae76b24c58e214274ca8419cbd04f5fa4500b92f37101b",
+      "styles": "cee834c1decbb2b751274adde57006c8a4c140bc7bbc50752dace24d70d59e33"
+    },
+    "pv0-total0-bat0-soc0-p2-none-direct": {
+      "height": 375,
+      "markup": "25b8e6da783af74919ae76b24c58e214274ca8419cbd04f5fa4500b92f37101b",
+      "styles": "cee834c1decbb2b751274adde57006c8a4c140bc7bbc50752dace24d70d59e33"
+    },
+    "pv0-total0-bat0-soc0-p2-first-direct": {
+      "height": 540,
+      "markup": "526ba3a7e8f322be5d45c4b150326c320b4ab85a6308d37de47d1af61df570e4",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat0-soc0-p2-first-calculated": {
+      "height": 540,
+      "markup": "847ead32491c71284b5d0d9dc505666f6d3a6815c34b8fdca4e604e082d21c09",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat0-soc0-p2-second-direct": {
+      "height": 540,
+      "markup": "4045335e7c938b0113bb0755bb2e51170deb78c7786107778f18efa0d35c45f2",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat0-soc0-p2-second-calculated": {
+      "height": 540,
+      "markup": "38fa7cbecca5097e423102d20cda7cfb568057da47c1484a344d1e5cff68f7df",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat0-soc0-p2-all-direct": {
+      "height": 540,
+      "markup": "55310d3343aae7d14e75a4d10aadc724e8e9e4c6b7f434644f0344b7dadfc75c",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat0-soc0-p2-all-calculated": {
+      "height": 540,
+      "markup": "0476e8f178107ed5e33fe375c5c49e9a8f0ac4a38b1bf8d0ad00c5472b9e53d2",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat0-soc0-p3-none-direct": {
+      "height": 375,
+      "markup": "25b8e6da783af74919ae76b24c58e214274ca8419cbd04f5fa4500b92f37101b",
+      "styles": "cee834c1decbb2b751274adde57006c8a4c140bc7bbc50752dace24d70d59e33"
+    },
+    "pv0-total0-bat0-soc0-p3-first-direct": {
+      "height": 540,
+      "markup": "1dd55e7547c243e28f014c02223aa2c9b595c8acde2303ff41bc2a6d185fd1f8",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat0-soc0-p3-first-calculated": {
+      "height": 540,
+      "markup": "e245abbc7d93145b0f157446968d7490bc81008114b41ade006135922a7cefd6",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat0-soc0-p3-second-direct": {
+      "height": 540,
+      "markup": "f2960d15a253546ab488fc33c208663cdab1b59057f460e86e4a1857dc204b3d",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat0-soc0-p3-second-calculated": {
+      "height": 540,
+      "markup": "4f68355ae3e804d36dd5f4af2162d1bf0150ff608fb46fd0973b34235a1ea5d9",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat0-soc0-p3-last-direct": {
+      "height": 540,
+      "markup": "7474210120e3fb94f01cab8eb6cfe4cdeaa75efbec333db6121b3dd3cd289f97",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat0-soc0-p3-last-calculated": {
+      "height": 540,
+      "markup": "fce4c4371d3106ca3e3821a47c410e65e20bfc84b8d7529920762e59bf2d1744",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat0-soc0-p3-firsttwo-direct": {
+      "height": 540,
+      "markup": "1462270d8e762ef3a91aa5583283487a34b7dd588861bc0770d6165bbdc09c7f",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat0-soc0-p3-firsttwo-calculated": {
+      "height": 540,
+      "markup": "a8e5ab410b788ac6b0f955a8527ee8e0a528599f0deec564b823838b4dc794be",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat0-soc0-p3-outer-direct": {
+      "height": 540,
+      "markup": "9dccbd0a4c3a89f65911e0486227aa7d1d70493d305b21e80a6555b3796cb4b5",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat0-soc0-p3-outer-calculated": {
+      "height": 540,
+      "markup": "c83b3d1d39904320da662d254cf5c97de6a3afb695d5f69d0ffbd40c2dc9695a",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat0-soc0-p3-lasttwo-direct": {
+      "height": 540,
+      "markup": "5301f807cc8759efe067e84a4df0a9e1f48859d93e23266cf58d163d92240ae4",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat0-soc0-p3-lasttwo-calculated": {
+      "height": 540,
+      "markup": "3c232a1f7e987306bd5d149e17f86323861f3654b1e0717dd957c122c75439dd",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat0-soc0-p3-all-direct": {
+      "height": 540,
+      "markup": "99c16b8e9655f053c10370edf343abb017536be26f20eaaa2a4710d3f5f07c30",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat0-soc0-p3-all-calculated": {
+      "height": 540,
+      "markup": "02113b8010b35e29dffe5eb5d478049a7f822d0a73dfcd78f8d152ab18e7b545",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat1-soc0-p1-none-direct": {
+      "height": 375,
+      "markup": "534d436cef93bd9d4aba03b94605bb9b530769feb292e925c8bbe5a13065b488",
+      "styles": "cee834c1decbb2b751274adde57006c8a4c140bc7bbc50752dace24d70d59e33"
+    },
+    "pv0-total0-bat1-soc0-p2-none-direct": {
+      "height": 375,
+      "markup": "534d436cef93bd9d4aba03b94605bb9b530769feb292e925c8bbe5a13065b488",
+      "styles": "cee834c1decbb2b751274adde57006c8a4c140bc7bbc50752dace24d70d59e33"
+    },
+    "pv0-total0-bat1-soc0-p2-first-direct": {
+      "height": 540,
+      "markup": "af65e44888619456af26f21717e8682b783ad3102fda27f47c2e5f68d307f988",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat1-soc0-p2-first-calculated": {
+      "height": 540,
+      "markup": "8aedfa7904630ded936c7a7594283bc54beca187ce0935d1ef0572fa600c1ebd",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat1-soc0-p2-second-direct": {
+      "height": 540,
+      "markup": "bac7674e88dc66b2ab999733662e252db7ac4c5a016f42b7a8b9fd85b3631fe5",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat1-soc0-p2-second-calculated": {
+      "height": 540,
+      "markup": "4c2e167a5a1fdca1312578392a1bdd3963691502e03de8898a6cdb39f8ac3c3f",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat1-soc0-p2-all-direct": {
+      "height": 540,
+      "markup": "da3d9b8a299f0c88a274b1e006c61f824fecfd44fff354fa3dbac8bd046a0bfc",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat1-soc0-p2-all-calculated": {
+      "height": 540,
+      "markup": "ae0c7df5abf163b03e5bd3045e3af48ad5849f4db87e30f887970686367e1459",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat1-soc0-p3-none-direct": {
+      "height": 375,
+      "markup": "534d436cef93bd9d4aba03b94605bb9b530769feb292e925c8bbe5a13065b488",
+      "styles": "cee834c1decbb2b751274adde57006c8a4c140bc7bbc50752dace24d70d59e33"
+    },
+    "pv0-total0-bat1-soc0-p3-first-direct": {
+      "height": 540,
+      "markup": "a089031f905a13c2c842c895e20c3524a26861566415d57f76576a5da091adf4",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat1-soc0-p3-first-calculated": {
+      "height": 540,
+      "markup": "24a355d0e4fac09813d70bef25a7bd54b386523659f306d0a056c18292835ce0",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat1-soc0-p3-second-direct": {
+      "height": 540,
+      "markup": "bd411e8eb5921563b2361e995fb52960b4a2987b53f1df7f66d3ae9052b50649",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat1-soc0-p3-second-calculated": {
+      "height": 540,
+      "markup": "25fc54d43b6f51e03fc0e4c542f3eb3073bf7e5a0ecebba72b1054ac67997dc9",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat1-soc0-p3-last-direct": {
+      "height": 540,
+      "markup": "574ed686003bae46b370020603f27f2179f0010994ab7d64aa98fbb3c8c0b509",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat1-soc0-p3-last-calculated": {
+      "height": 540,
+      "markup": "0defc16e4304ca1a8ba7eede0166ca604207410db48c2551c9d9a26f7a0380ea",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat1-soc0-p3-firsttwo-direct": {
+      "height": 540,
+      "markup": "10b90f71b19d9934496756e1bd64602706093cc25284398f20e4073639f027dc",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat1-soc0-p3-firsttwo-calculated": {
+      "height": 540,
+      "markup": "8d9744155356eb434d102519ef01cff0de7b13fa8f2903eefe1b5530e6451468",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat1-soc0-p3-outer-direct": {
+      "height": 540,
+      "markup": "56247eb7e04e2e09caf4cf8bb24046214ad676947e2df4e689dd9c86b164a6bb",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat1-soc0-p3-outer-calculated": {
+      "height": 540,
+      "markup": "3e5c2f693b927c3b403d4e1448f8a01e9afa4986a01a4f47428fcf3a3189e9df",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat1-soc0-p3-lasttwo-direct": {
+      "height": 540,
+      "markup": "c47a4785f4f45ab9d22bfd688ac931d10c04288e54c2bbad6988b564e2422758",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat1-soc0-p3-lasttwo-calculated": {
+      "height": 540,
+      "markup": "f852d70cddfd8a81825d02a5b42aee6f8598459092bfe1ead42f4206814d6e9a",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat1-soc0-p3-all-direct": {
+      "height": 540,
+      "markup": "9c6fc59364b23ce5c918ac6224ab9bc02d3ee58534fedc587ec5415bcb540bb8",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat1-soc0-p3-all-calculated": {
+      "height": 540,
+      "markup": "b114f1216cbbb58dfcbfbe91b03d46a1fe50db4cedcfcaa77021ed41653ee89b",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat1-soc1-p1-none-direct": {
+      "height": 375,
+      "markup": "534d436cef93bd9d4aba03b94605bb9b530769feb292e925c8bbe5a13065b488",
+      "styles": "cee834c1decbb2b751274adde57006c8a4c140bc7bbc50752dace24d70d59e33"
+    },
+    "pv0-total0-bat1-soc1-p2-none-direct": {
+      "height": 375,
+      "markup": "534d436cef93bd9d4aba03b94605bb9b530769feb292e925c8bbe5a13065b488",
+      "styles": "cee834c1decbb2b751274adde57006c8a4c140bc7bbc50752dace24d70d59e33"
+    },
+    "pv0-total0-bat1-soc1-p2-first-direct": {
+      "height": 540,
+      "markup": "d6a988f20e5bbd59c28d75ec2d4be35fa77336b896cdbbbbb058fdfef4bf6035",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat1-soc1-p2-first-calculated": {
+      "height": 540,
+      "markup": "af137c37e382552cbac0be959f51b45c4e0c03f6623ef6a43f8e4efa7c4594f6",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat1-soc1-p2-second-direct": {
+      "height": 540,
+      "markup": "fb78311ad1c4feea4e6bb23610e9402b88f76e176f32d3404349bba81a4d12a6",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat1-soc1-p2-second-calculated": {
+      "height": 540,
+      "markup": "dc2bc771334b4279e8ec5a03eed63d2b0e03efa579abd1b1dca8d5043dde0c07",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat1-soc1-p2-all-direct": {
+      "height": 540,
+      "markup": "0d3b38cd06737294e3d837fb833d14a0d0a3e0bfaca4d1330ecb79fdf40e67ea",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat1-soc1-p2-all-calculated": {
+      "height": 540,
+      "markup": "c6baa4b5385474eb88c8d6c1f68b4d26d5a469415b144e3599311b617e439069",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat1-soc1-p3-none-direct": {
+      "height": 375,
+      "markup": "534d436cef93bd9d4aba03b94605bb9b530769feb292e925c8bbe5a13065b488",
+      "styles": "cee834c1decbb2b751274adde57006c8a4c140bc7bbc50752dace24d70d59e33"
+    },
+    "pv0-total0-bat1-soc1-p3-first-direct": {
+      "height": 540,
+      "markup": "539b4b2ae424d50b9a132a30a58b7cac754c434784990ee0d3744e0bebfa0499",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat1-soc1-p3-first-calculated": {
+      "height": 540,
+      "markup": "2978f4bfd32ae94297a948512b9a3c271ee80bcca501ebf31c95f254934b973d",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat1-soc1-p3-second-direct": {
+      "height": 540,
+      "markup": "b2e51cb7f539bca3e09d282df6237387d45cfd9213eaa46e48d95a95b943d848",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat1-soc1-p3-second-calculated": {
+      "height": 540,
+      "markup": "a624c520e107823a96de7505ec283af1a4b6ab8410b9bdb1ce9c1424e5a0c267",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat1-soc1-p3-last-direct": {
+      "height": 540,
+      "markup": "ba0aba7f77ff01938f16f959e91722bcfb9423982d373348cf14f00d6cd081b1",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat1-soc1-p3-last-calculated": {
+      "height": 540,
+      "markup": "5176c1a13f9b59150aaccdd499ae9146ac711cb1155fe5a36ba6a2ed8d42cd88",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat1-soc1-p3-firsttwo-direct": {
+      "height": 540,
+      "markup": "d2bdde18ef7906b3477ca3bc56fe1c562a899a02d265bedd223d4f7a0bcf3c2a",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat1-soc1-p3-firsttwo-calculated": {
+      "height": 540,
+      "markup": "411a2a45eaa4828259165498fbaa52f9ad54624308f962f0843307b340a7dad3",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat1-soc1-p3-outer-direct": {
+      "height": 540,
+      "markup": "6761c15bf264b681c3dfc19955b9249b75de571b54dbe601ebdab1893735d338",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat1-soc1-p3-outer-calculated": {
+      "height": 540,
+      "markup": "0c02d073d78acd0ac993f720620076a0cea50c65fb959856d85cafc2624bf560",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat1-soc1-p3-lasttwo-direct": {
+      "height": 540,
+      "markup": "d40f38e39e457ab4c8097e64128f77037c60da2fa82a3d286a58edc8d5c4056d",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat1-soc1-p3-lasttwo-calculated": {
+      "height": 540,
+      "markup": "2e94ad828c7c4a0be835c14be0374eaa7229c49477ddbb1ebd9220e623fd0813",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat1-soc1-p3-all-direct": {
+      "height": 540,
+      "markup": "8b3e1a8d7c97567399b4acaf3a220f8ec4668438c70e8d6adc7a0dcdff18c2f4",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total0-bat1-soc1-p3-all-calculated": {
+      "height": 540,
+      "markup": "b6a13995254b823102a0cf8b04df2d27db8ecc08f4e7f49e020883dc779024f6",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat0-soc0-p1-none-direct": {
+      "height": 375,
+      "markup": "61cfdaed875447ecdf4e57b6cd1946a763e53725eeaf5643502e68bbbba30a3c",
+      "styles": "cee834c1decbb2b751274adde57006c8a4c140bc7bbc50752dace24d70d59e33"
+    },
+    "pv0-total1-bat0-soc0-p2-none-direct": {
+      "height": 375,
+      "markup": "61cfdaed875447ecdf4e57b6cd1946a763e53725eeaf5643502e68bbbba30a3c",
+      "styles": "cee834c1decbb2b751274adde57006c8a4c140bc7bbc50752dace24d70d59e33"
+    },
+    "pv0-total1-bat0-soc0-p2-first-direct": {
+      "height": 540,
+      "markup": "edcb698f867cbd3d94cd158ff1f654ced1251ab5ac151dc7fc4041e888335cc0",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat0-soc0-p2-first-calculated": {
+      "height": 540,
+      "markup": "d48518842ca3796cb27c18290f9b0c62650dbe9f38c8d04fb522b36e671db034",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat0-soc0-p2-second-direct": {
+      "height": 540,
+      "markup": "d9864aad8709d96d2d144ecf75232b3012ff82c67f30a261493cdba7e08c8c17",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat0-soc0-p2-second-calculated": {
+      "height": 540,
+      "markup": "bafac825cfafea6c34aba5b3658cf8ef2313c6b8740f1955edfdbcecde8ce53e",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat0-soc0-p2-all-direct": {
+      "height": 540,
+      "markup": "6378c922a6c74836ba182ba894108a0a043f503095812bed76993f674c667e57",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat0-soc0-p2-all-calculated": {
+      "height": 540,
+      "markup": "2534ddc4a96cddfbea2682b6c33ae7da8eb1145c210bf19a874e6002eecf4a96",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat0-soc0-p3-none-direct": {
+      "height": 375,
+      "markup": "61cfdaed875447ecdf4e57b6cd1946a763e53725eeaf5643502e68bbbba30a3c",
+      "styles": "cee834c1decbb2b751274adde57006c8a4c140bc7bbc50752dace24d70d59e33"
+    },
+    "pv0-total1-bat0-soc0-p3-first-direct": {
+      "height": 540,
+      "markup": "21a7ea1f0761dba2aaa81c8ace47c38331a27e02d4caa38f1475dfd8f44f9536",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat0-soc0-p3-first-calculated": {
+      "height": 540,
+      "markup": "6469698ea229e3598d1c268e08f194c9f8e508fe22496dce876d119520f326b3",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat0-soc0-p3-second-direct": {
+      "height": 540,
+      "markup": "ec264362a2c5ecf40db1dd4feea6630934e37dd4ca950f332beb1c4cd56eb78b",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat0-soc0-p3-second-calculated": {
+      "height": 540,
+      "markup": "1f7552c684a3880c529bad848a915c5d1ef676bd754c88997547ffd5fdd6e8eb",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat0-soc0-p3-last-direct": {
+      "height": 540,
+      "markup": "1336d3175a59f96a5c452220f4d516ccb62f1edfc0c3aa2fd6fadaada4a8f040",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat0-soc0-p3-last-calculated": {
+      "height": 540,
+      "markup": "db3c3810823579556846f5d3aaeb4e3f86ca199cf114d5f1f3d3cf0df75e3df6",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat0-soc0-p3-firsttwo-direct": {
+      "height": 540,
+      "markup": "b72983a7d7e50e2dce442c91344d69ec81065aef65ef59060254d6a91a1d3979",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat0-soc0-p3-firsttwo-calculated": {
+      "height": 540,
+      "markup": "910a490e8416770d9eca8a3ea5bd6319f1ddf7b9fb176b851ff54522db333d2a",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat0-soc0-p3-outer-direct": {
+      "height": 540,
+      "markup": "aca11ee4f01180be0603a45f4188a41d05f96f353515fdb73b98fc922e01ff0b",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat0-soc0-p3-outer-calculated": {
+      "height": 540,
+      "markup": "c779b803ea557fc9093306df330111f5486c3679fd02b50118da425e2fe87d98",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat0-soc0-p3-lasttwo-direct": {
+      "height": 540,
+      "markup": "ad5bed636a8541b444bdf0949916fe6fc0488cba70dd31487ef8424eae1b6184",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat0-soc0-p3-lasttwo-calculated": {
+      "height": 540,
+      "markup": "daf946d6e40f973c681b9e4d660931dce87d765c21718a3d2605213d76036647",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat0-soc0-p3-all-direct": {
+      "height": 540,
+      "markup": "3f8a085f414fb02e2d074af8dae268c23ea799804d7fd9751e83eca840fde37f",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat0-soc0-p3-all-calculated": {
+      "height": 540,
+      "markup": "6713cb2ce76ef702d2b6eada964e4435e73a0a44e5d9c34a38c3df52bc6c01db",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat1-soc0-p1-none-direct": {
+      "height": 375,
+      "markup": "3260ae48774f9700128dfd40bc182162d782132e25aef4f8a0c466d162a42a93",
+      "styles": "cee834c1decbb2b751274adde57006c8a4c140bc7bbc50752dace24d70d59e33"
+    },
+    "pv0-total1-bat1-soc0-p2-none-direct": {
+      "height": 375,
+      "markup": "3260ae48774f9700128dfd40bc182162d782132e25aef4f8a0c466d162a42a93",
+      "styles": "cee834c1decbb2b751274adde57006c8a4c140bc7bbc50752dace24d70d59e33"
+    },
+    "pv0-total1-bat1-soc0-p2-first-direct": {
+      "height": 540,
+      "markup": "4dce5aaac7bc37e895c5bbbc31744d51538a0801fd008ec11ff1e3b3e988b324",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat1-soc0-p2-first-calculated": {
+      "height": 540,
+      "markup": "c178d789fe7f0cc4893bf7253538af20eab307247be964f450e770a57a73b80c",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat1-soc0-p2-second-direct": {
+      "height": 540,
+      "markup": "b16179f50acc9f429e9306af57b2f3024f576c4bba395939d29d2e07623b19a3",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat1-soc0-p2-second-calculated": {
+      "height": 540,
+      "markup": "f6f77a9c582e8a20764af9715f761cf2079e536b2119fe384a9a7c3dda53cc48",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat1-soc0-p2-all-direct": {
+      "height": 540,
+      "markup": "80b697f4ecd92e1db92a71bf8a7c3bbc1b57377304c82193c520330479470deb",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat1-soc0-p2-all-calculated": {
+      "height": 540,
+      "markup": "30073b62a0e304ce8115c38ba574b4bab6b8ee535042f2ab222116ef71c18266",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat1-soc0-p3-none-direct": {
+      "height": 375,
+      "markup": "3260ae48774f9700128dfd40bc182162d782132e25aef4f8a0c466d162a42a93",
+      "styles": "cee834c1decbb2b751274adde57006c8a4c140bc7bbc50752dace24d70d59e33"
+    },
+    "pv0-total1-bat1-soc0-p3-first-direct": {
+      "height": 540,
+      "markup": "f156cc63b9e730eb3f59fe8072131bc1d6af0dc3ba04dee56adedd09ff3db095",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat1-soc0-p3-first-calculated": {
+      "height": 540,
+      "markup": "9f9aa108f938c2e79ad97a21a5053fef7c07c99bcad278024e0c6fa8870d5bcb",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat1-soc0-p3-second-direct": {
+      "height": 540,
+      "markup": "c92d1f6fa06839e36a06d7d78806dab524e3fafe1a1f2868db937978655ba75d",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat1-soc0-p3-second-calculated": {
+      "height": 540,
+      "markup": "dfb61b03f35be541f488b0f18641337c2c7b1bbec5eff8ddb3c6bb22d9179c49",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat1-soc0-p3-last-direct": {
+      "height": 540,
+      "markup": "c8efab646db6b4eb3737787595a99c010eb6ce3ca1fd12db9d052b0f218a1e07",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat1-soc0-p3-last-calculated": {
+      "height": 540,
+      "markup": "e05a809f1f438d271f1a43e8fbe2900f2b8d6b17cb5cfadd92a31100618464f3",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat1-soc0-p3-firsttwo-direct": {
+      "height": 540,
+      "markup": "3da349fae1e89b0cdb7b91429db1abffd1b76767a57594e1233a61755c7f4b4a",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat1-soc0-p3-firsttwo-calculated": {
+      "height": 540,
+      "markup": "7945bfe61a0a6c5874f924b6a61113c026c324bbbe475ba1d426f5c8c90dc8da",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat1-soc0-p3-outer-direct": {
+      "height": 540,
+      "markup": "87e8070fb704d316a7845557fc24b0f6265a5832ffb3166d7c642536041ef9dd",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat1-soc0-p3-outer-calculated": {
+      "height": 540,
+      "markup": "f33bfcd2e29017f7a8e80f9b280fb229d2a2a4899b0b6e6c4c97ab27d8b1c58a",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat1-soc0-p3-lasttwo-direct": {
+      "height": 540,
+      "markup": "9f62e90c543d191668add7cd63ffdd97e56049986e1e8602be9100d985ab8d2d",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat1-soc0-p3-lasttwo-calculated": {
+      "height": 540,
+      "markup": "4ef428c81afa245cde56a3d4576626f89f8af1da3d830a6fef55ec5d4bc293a3",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat1-soc0-p3-all-direct": {
+      "height": 540,
+      "markup": "4a9754762b7b17fe0de01f29f4af928ef4e9b066195cca188bb5400a85e10e3b",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat1-soc0-p3-all-calculated": {
+      "height": 540,
+      "markup": "d48eccd16ba590295c0e6cae1c344cae082b64b68e9ac5c7eeb253814c7e37ec",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat1-soc1-p1-none-direct": {
+      "height": 375,
+      "markup": "3260ae48774f9700128dfd40bc182162d782132e25aef4f8a0c466d162a42a93",
+      "styles": "cee834c1decbb2b751274adde57006c8a4c140bc7bbc50752dace24d70d59e33"
+    },
+    "pv0-total1-bat1-soc1-p2-none-direct": {
+      "height": 375,
+      "markup": "3260ae48774f9700128dfd40bc182162d782132e25aef4f8a0c466d162a42a93",
+      "styles": "cee834c1decbb2b751274adde57006c8a4c140bc7bbc50752dace24d70d59e33"
+    },
+    "pv0-total1-bat1-soc1-p2-first-direct": {
+      "height": 540,
+      "markup": "8908d6fc3ae88060ecb068a250382373502990870b3c3d256e1364a43d726005",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat1-soc1-p2-first-calculated": {
+      "height": 540,
+      "markup": "0bd771833fa2df2ef24d11f6c52c1d5c4d9b331b3b77dae1f232681e6f027a1c",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat1-soc1-p2-second-direct": {
+      "height": 540,
+      "markup": "df94431df7b716a88d91929361ff4dff889ff6b7e90dbd9b4381d9562c261aae",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat1-soc1-p2-second-calculated": {
+      "height": 540,
+      "markup": "18e8bf9dac9d4f78828926ef8c0f46935467cfbf96774f3f1e9cb4d0cf850c12",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat1-soc1-p2-all-direct": {
+      "height": 540,
+      "markup": "e15a040941137843ec3e67d0dd06217c005fdd1017618ff842e4f3512b088d5f",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat1-soc1-p2-all-calculated": {
+      "height": 540,
+      "markup": "8fca824b3805e21d54e16f8c3bb2746bd24dd1691c6003f2022b4fcb811ea1f6",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat1-soc1-p3-none-direct": {
+      "height": 375,
+      "markup": "3260ae48774f9700128dfd40bc182162d782132e25aef4f8a0c466d162a42a93",
+      "styles": "cee834c1decbb2b751274adde57006c8a4c140bc7bbc50752dace24d70d59e33"
+    },
+    "pv0-total1-bat1-soc1-p3-first-direct": {
+      "height": 540,
+      "markup": "76e8c1799fc0d0f9937daae3514db6891f86aaef0400614a14593b8a23e7a6f7",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat1-soc1-p3-first-calculated": {
+      "height": 540,
+      "markup": "5159b2a122ff28dbe3b9b766fdc09afd1a3626ce8c86c9d02ca692ae0a4abd01",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat1-soc1-p3-second-direct": {
+      "height": 540,
+      "markup": "5605bf1bc1cf1e141c48f6629f0c3a9f24917703e55ca5a38a43bf913fd8fe0e",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat1-soc1-p3-second-calculated": {
+      "height": 540,
+      "markup": "ab0ff56842acd1cbef66c057b90e1369ce6aa89f0f9cc1d5c8903e474be86e84",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat1-soc1-p3-last-direct": {
+      "height": 540,
+      "markup": "034323df78b3c93cdc9fcf2c5942a748bbbfe56ef20012397f17bcad7bce0414",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat1-soc1-p3-last-calculated": {
+      "height": 540,
+      "markup": "a1c0ac3a810d3d5b9dc6374f8e3424d8422baa697fedd3fe1c8088e8a0fc194a",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat1-soc1-p3-firsttwo-direct": {
+      "height": 540,
+      "markup": "eb34cbfdf72a1978e9e9acfa3a15f1b1a57218ee683c7cc92e677335625d4962",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat1-soc1-p3-firsttwo-calculated": {
+      "height": 540,
+      "markup": "dfa665288fc651f75bb9ae28ba0767a8a03814783ece41db86c889249057d55f",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat1-soc1-p3-outer-direct": {
+      "height": 540,
+      "markup": "0e9a8ed9a23b34d80a6181361b427d28d055450effa8eaba7e79a9359f615b6b",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat1-soc1-p3-outer-calculated": {
+      "height": 540,
+      "markup": "a5c640be42ded4a6a21e9d821df3f7ef5b79dc089df512e1229b7c25448cafb9",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat1-soc1-p3-lasttwo-direct": {
+      "height": 540,
+      "markup": "a7da58f9bcbffca88f6bb9e315c9bc0824e4e880dc4b04c04e225d25bb7662cc",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat1-soc1-p3-lasttwo-calculated": {
+      "height": 540,
+      "markup": "cf04f4bb6e9d338a8f4d8e4946adee36ccbee63ea2b128fd5acae693b71703d7",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat1-soc1-p3-all-direct": {
+      "height": 540,
+      "markup": "b07e079376fbb186a5ecfa6057b553a9340f35ff21690530cce962f5a56dc45a",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv0-total1-bat1-soc1-p3-all-calculated": {
+      "height": 540,
+      "markup": "399b4cf29e5dfcf5ceb860db846e6ba4205504df15194eecc8d55bc10bcdc9f1",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat0-soc0-p1-none-direct": {
+      "height": 375,
+      "markup": "61cfdaed875447ecdf4e57b6cd1946a763e53725eeaf5643502e68bbbba30a3c",
+      "styles": "cee834c1decbb2b751274adde57006c8a4c140bc7bbc50752dace24d70d59e33"
+    },
+    "pv1-total0-bat0-soc0-p2-none-direct": {
+      "height": 375,
+      "markup": "61cfdaed875447ecdf4e57b6cd1946a763e53725eeaf5643502e68bbbba30a3c",
+      "styles": "cee834c1decbb2b751274adde57006c8a4c140bc7bbc50752dace24d70d59e33"
+    },
+    "pv1-total0-bat0-soc0-p2-first-direct": {
+      "height": 540,
+      "markup": "9b40855808d0b8dbc36af7d1d0d20e9eabc04b9e07f9def14d5852de69bce29d",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat0-soc0-p2-first-calculated": {
+      "height": 540,
+      "markup": "edcb698f867cbd3d94cd158ff1f654ced1251ab5ac151dc7fc4041e888335cc0",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat0-soc0-p2-second-direct": {
+      "height": 540,
+      "markup": "4f88bdbfce53d33514b82aa87e13b3b551b8f88e3eb69d886f044e2ff7d4b08f",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat0-soc0-p2-second-calculated": {
+      "height": 540,
+      "markup": "d9864aad8709d96d2d144ecf75232b3012ff82c67f30a261493cdba7e08c8c17",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat0-soc0-p2-all-direct": {
+      "height": 540,
+      "markup": "f111b44940a3fc26cada62272cc6c4b7fcf04e1536572a9a45cf13cb9c8c80d6",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat0-soc0-p2-all-calculated": {
+      "height": 540,
+      "markup": "6378c922a6c74836ba182ba894108a0a043f503095812bed76993f674c667e57",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat0-soc0-p3-none-direct": {
+      "height": 375,
+      "markup": "61cfdaed875447ecdf4e57b6cd1946a763e53725eeaf5643502e68bbbba30a3c",
+      "styles": "cee834c1decbb2b751274adde57006c8a4c140bc7bbc50752dace24d70d59e33"
+    },
+    "pv1-total0-bat0-soc0-p3-first-direct": {
+      "height": 540,
+      "markup": "ff7ddd6d77d78390a28a2c72bc365efb6ac963ce903e7d3ba0176866a78a27d5",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat0-soc0-p3-first-calculated": {
+      "height": 540,
+      "markup": "21a7ea1f0761dba2aaa81c8ace47c38331a27e02d4caa38f1475dfd8f44f9536",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat0-soc0-p3-second-direct": {
+      "height": 540,
+      "markup": "8337718555fb56d0c78e8e19c92ad843bbfaf2cc51ea5138d6c216b29bb4b334",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat0-soc0-p3-second-calculated": {
+      "height": 540,
+      "markup": "ec264362a2c5ecf40db1dd4feea6630934e37dd4ca950f332beb1c4cd56eb78b",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat0-soc0-p3-last-direct": {
+      "height": 540,
+      "markup": "e3b3ccb0a526f893a4290833c14ef5d2b0fd4ab78fe2db824a9a602ffda2447e",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat0-soc0-p3-last-calculated": {
+      "height": 540,
+      "markup": "1336d3175a59f96a5c452220f4d516ccb62f1edfc0c3aa2fd6fadaada4a8f040",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat0-soc0-p3-firsttwo-direct": {
+      "height": 540,
+      "markup": "e7580fc4782affc53e42a9c1704100a9bde652489a03fa8c75d81970e1265183",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat0-soc0-p3-firsttwo-calculated": {
+      "height": 540,
+      "markup": "b72983a7d7e50e2dce442c91344d69ec81065aef65ef59060254d6a91a1d3979",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat0-soc0-p3-outer-direct": {
+      "height": 540,
+      "markup": "cda713025aadddfdc9b0f481b9c5195c765db0b581b89fb3821f74060f789ebf",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat0-soc0-p3-outer-calculated": {
+      "height": 540,
+      "markup": "aca11ee4f01180be0603a45f4188a41d05f96f353515fdb73b98fc922e01ff0b",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat0-soc0-p3-lasttwo-direct": {
+      "height": 540,
+      "markup": "2aeca1db31ad6b11d1fa944e5574cf8cb5bebb7a1ecfdf2254c67eb0dc723b72",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat0-soc0-p3-lasttwo-calculated": {
+      "height": 540,
+      "markup": "ad5bed636a8541b444bdf0949916fe6fc0488cba70dd31487ef8424eae1b6184",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat0-soc0-p3-all-direct": {
+      "height": 540,
+      "markup": "415041c4c5514960e904fc6e065594402b207a4f33ebf29f7b6cf36f81417d6a",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat0-soc0-p3-all-calculated": {
+      "height": 540,
+      "markup": "3f8a085f414fb02e2d074af8dae268c23ea799804d7fd9751e83eca840fde37f",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat1-soc0-p1-none-direct": {
+      "height": 375,
+      "markup": "3260ae48774f9700128dfd40bc182162d782132e25aef4f8a0c466d162a42a93",
+      "styles": "cee834c1decbb2b751274adde57006c8a4c140bc7bbc50752dace24d70d59e33"
+    },
+    "pv1-total0-bat1-soc0-p2-none-direct": {
+      "height": 375,
+      "markup": "3260ae48774f9700128dfd40bc182162d782132e25aef4f8a0c466d162a42a93",
+      "styles": "cee834c1decbb2b751274adde57006c8a4c140bc7bbc50752dace24d70d59e33"
+    },
+    "pv1-total0-bat1-soc0-p2-first-direct": {
+      "height": 540,
+      "markup": "0bd771833fa2df2ef24d11f6c52c1d5c4d9b331b3b77dae1f232681e6f027a1c",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat1-soc0-p2-first-calculated": {
+      "height": 540,
+      "markup": "4dce5aaac7bc37e895c5bbbc31744d51538a0801fd008ec11ff1e3b3e988b324",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat1-soc0-p2-second-direct": {
+      "height": 540,
+      "markup": "18e8bf9dac9d4f78828926ef8c0f46935467cfbf96774f3f1e9cb4d0cf850c12",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat1-soc0-p2-second-calculated": {
+      "height": 540,
+      "markup": "b16179f50acc9f429e9306af57b2f3024f576c4bba395939d29d2e07623b19a3",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat1-soc0-p2-all-direct": {
+      "height": 540,
+      "markup": "8fca824b3805e21d54e16f8c3bb2746bd24dd1691c6003f2022b4fcb811ea1f6",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat1-soc0-p2-all-calculated": {
+      "height": 540,
+      "markup": "80b697f4ecd92e1db92a71bf8a7c3bbc1b57377304c82193c520330479470deb",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat1-soc0-p3-none-direct": {
+      "height": 375,
+      "markup": "3260ae48774f9700128dfd40bc182162d782132e25aef4f8a0c466d162a42a93",
+      "styles": "cee834c1decbb2b751274adde57006c8a4c140bc7bbc50752dace24d70d59e33"
+    },
+    "pv1-total0-bat1-soc0-p3-first-direct": {
+      "height": 540,
+      "markup": "5159b2a122ff28dbe3b9b766fdc09afd1a3626ce8c86c9d02ca692ae0a4abd01",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat1-soc0-p3-first-calculated": {
+      "height": 540,
+      "markup": "f156cc63b9e730eb3f59fe8072131bc1d6af0dc3ba04dee56adedd09ff3db095",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat1-soc0-p3-second-direct": {
+      "height": 540,
+      "markup": "ab0ff56842acd1cbef66c057b90e1369ce6aa89f0f9cc1d5c8903e474be86e84",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat1-soc0-p3-second-calculated": {
+      "height": 540,
+      "markup": "c92d1f6fa06839e36a06d7d78806dab524e3fafe1a1f2868db937978655ba75d",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat1-soc0-p3-last-direct": {
+      "height": 540,
+      "markup": "a1c0ac3a810d3d5b9dc6374f8e3424d8422baa697fedd3fe1c8088e8a0fc194a",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat1-soc0-p3-last-calculated": {
+      "height": 540,
+      "markup": "c8efab646db6b4eb3737787595a99c010eb6ce3ca1fd12db9d052b0f218a1e07",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat1-soc0-p3-firsttwo-direct": {
+      "height": 540,
+      "markup": "dfa665288fc651f75bb9ae28ba0767a8a03814783ece41db86c889249057d55f",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat1-soc0-p3-firsttwo-calculated": {
+      "height": 540,
+      "markup": "3da349fae1e89b0cdb7b91429db1abffd1b76767a57594e1233a61755c7f4b4a",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat1-soc0-p3-outer-direct": {
+      "height": 540,
+      "markup": "a5c640be42ded4a6a21e9d821df3f7ef5b79dc089df512e1229b7c25448cafb9",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat1-soc0-p3-outer-calculated": {
+      "height": 540,
+      "markup": "87e8070fb704d316a7845557fc24b0f6265a5832ffb3166d7c642536041ef9dd",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat1-soc0-p3-lasttwo-direct": {
+      "height": 540,
+      "markup": "cf04f4bb6e9d338a8f4d8e4946adee36ccbee63ea2b128fd5acae693b71703d7",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat1-soc0-p3-lasttwo-calculated": {
+      "height": 540,
+      "markup": "9f62e90c543d191668add7cd63ffdd97e56049986e1e8602be9100d985ab8d2d",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat1-soc0-p3-all-direct": {
+      "height": 540,
+      "markup": "399b4cf29e5dfcf5ceb860db846e6ba4205504df15194eecc8d55bc10bcdc9f1",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat1-soc0-p3-all-calculated": {
+      "height": 540,
+      "markup": "4a9754762b7b17fe0de01f29f4af928ef4e9b066195cca188bb5400a85e10e3b",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat1-soc1-p1-none-direct": {
+      "height": 375,
+      "markup": "3260ae48774f9700128dfd40bc182162d782132e25aef4f8a0c466d162a42a93",
+      "styles": "cee834c1decbb2b751274adde57006c8a4c140bc7bbc50752dace24d70d59e33"
+    },
+    "pv1-total0-bat1-soc1-p2-none-direct": {
+      "height": 375,
+      "markup": "3260ae48774f9700128dfd40bc182162d782132e25aef4f8a0c466d162a42a93",
+      "styles": "cee834c1decbb2b751274adde57006c8a4c140bc7bbc50752dace24d70d59e33"
+    },
+    "pv1-total0-bat1-soc1-p2-first-direct": {
+      "height": 540,
+      "markup": "f4e95f9dcc503d537763737885c1b2245f9c373f91fd23e8b9a2e173c0cfa669",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat1-soc1-p2-first-calculated": {
+      "height": 540,
+      "markup": "8908d6fc3ae88060ecb068a250382373502990870b3c3d256e1364a43d726005",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat1-soc1-p2-second-direct": {
+      "height": 540,
+      "markup": "d2e5e61c8feec48d79eda39779685e39caf5529d0dc4eaf649c4265cfd5d9901",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat1-soc1-p2-second-calculated": {
+      "height": 540,
+      "markup": "df94431df7b716a88d91929361ff4dff889ff6b7e90dbd9b4381d9562c261aae",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat1-soc1-p2-all-direct": {
+      "height": 540,
+      "markup": "5b4da8a9ed3b6397f91db44d120e6d3c299f6125ef1ff1c683059c5108f7fa06",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat1-soc1-p2-all-calculated": {
+      "height": 540,
+      "markup": "e15a040941137843ec3e67d0dd06217c005fdd1017618ff842e4f3512b088d5f",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat1-soc1-p3-none-direct": {
+      "height": 375,
+      "markup": "3260ae48774f9700128dfd40bc182162d782132e25aef4f8a0c466d162a42a93",
+      "styles": "cee834c1decbb2b751274adde57006c8a4c140bc7bbc50752dace24d70d59e33"
+    },
+    "pv1-total0-bat1-soc1-p3-first-direct": {
+      "height": 540,
+      "markup": "1b942d95e1ee406284434c6895382554adaf580b10b1bf9e52d78491c7705cb1",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat1-soc1-p3-first-calculated": {
+      "height": 540,
+      "markup": "76e8c1799fc0d0f9937daae3514db6891f86aaef0400614a14593b8a23e7a6f7",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat1-soc1-p3-second-direct": {
+      "height": 540,
+      "markup": "c002d5d09392541830ca74103af2a425f91c713f6dbad16b75671b9db6a37f1a",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat1-soc1-p3-second-calculated": {
+      "height": 540,
+      "markup": "5605bf1bc1cf1e141c48f6629f0c3a9f24917703e55ca5a38a43bf913fd8fe0e",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat1-soc1-p3-last-direct": {
+      "height": 540,
+      "markup": "0ce2d0c60d2e86540c1ae2d5c8050cddd9fbd1a30d8a4047a8124c02f2b9a5f9",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat1-soc1-p3-last-calculated": {
+      "height": 540,
+      "markup": "034323df78b3c93cdc9fcf2c5942a748bbbfe56ef20012397f17bcad7bce0414",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat1-soc1-p3-firsttwo-direct": {
+      "height": 540,
+      "markup": "2a484ec49c679b37de93a9542a920b27e4deeb4983bc0809a31b075069de3513",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat1-soc1-p3-firsttwo-calculated": {
+      "height": 540,
+      "markup": "eb34cbfdf72a1978e9e9acfa3a15f1b1a57218ee683c7cc92e677335625d4962",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat1-soc1-p3-outer-direct": {
+      "height": 540,
+      "markup": "44ec858fd5e37142fce57e6d890844de134f8267c97118e85b47788de10b2ba5",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat1-soc1-p3-outer-calculated": {
+      "height": 540,
+      "markup": "0e9a8ed9a23b34d80a6181361b427d28d055450effa8eaba7e79a9359f615b6b",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat1-soc1-p3-lasttwo-direct": {
+      "height": 540,
+      "markup": "bb677bf9572a64eda91f2e033e86350fdd4f81e71a1d8c826c9cbe86331e3868",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat1-soc1-p3-lasttwo-calculated": {
+      "height": 540,
+      "markup": "a7da58f9bcbffca88f6bb9e315c9bc0824e4e880dc4b04c04e225d25bb7662cc",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat1-soc1-p3-all-direct": {
+      "height": 540,
+      "markup": "2a7767264128d58a66755fc0548967bf911e430ba835fb3e2223ca4ccaf4de19",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total0-bat1-soc1-p3-all-calculated": {
+      "height": 540,
+      "markup": "b07e079376fbb186a5ecfa6057b553a9340f35ff21690530cce962f5a56dc45a",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat0-soc0-p1-none-direct": {
+      "height": 375,
+      "markup": "61cfdaed875447ecdf4e57b6cd1946a763e53725eeaf5643502e68bbbba30a3c",
+      "styles": "cee834c1decbb2b751274adde57006c8a4c140bc7bbc50752dace24d70d59e33"
+    },
+    "pv1-total1-bat0-soc0-p2-none-direct": {
+      "height": 375,
+      "markup": "61cfdaed875447ecdf4e57b6cd1946a763e53725eeaf5643502e68bbbba30a3c",
+      "styles": "cee834c1decbb2b751274adde57006c8a4c140bc7bbc50752dace24d70d59e33"
+    },
+    "pv1-total1-bat0-soc0-p2-first-direct": {
+      "height": 540,
+      "markup": "7d624ae272939a6d86e1983d208eccb73bb033e5963c0e9c324731d227d6c740",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat0-soc0-p2-first-calculated": {
+      "height": 540,
+      "markup": "9b40855808d0b8dbc36af7d1d0d20e9eabc04b9e07f9def14d5852de69bce29d",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat0-soc0-p2-second-direct": {
+      "height": 540,
+      "markup": "5bed0e7bf23f9d4e3909377e8bb3a5fdc8e43d8474c613ced4e6f71e6b5954ac",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat0-soc0-p2-second-calculated": {
+      "height": 540,
+      "markup": "4f88bdbfce53d33514b82aa87e13b3b551b8f88e3eb69d886f044e2ff7d4b08f",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat0-soc0-p2-all-direct": {
+      "height": 540,
+      "markup": "0fad441402b56dbd4adda93dea697a410646b2527b3d6f54b009e7444bf06651",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat0-soc0-p2-all-calculated": {
+      "height": 540,
+      "markup": "f111b44940a3fc26cada62272cc6c4b7fcf04e1536572a9a45cf13cb9c8c80d6",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat0-soc0-p3-none-direct": {
+      "height": 375,
+      "markup": "61cfdaed875447ecdf4e57b6cd1946a763e53725eeaf5643502e68bbbba30a3c",
+      "styles": "cee834c1decbb2b751274adde57006c8a4c140bc7bbc50752dace24d70d59e33"
+    },
+    "pv1-total1-bat0-soc0-p3-first-direct": {
+      "height": 540,
+      "markup": "1bdee8d207e536812bd2967544ce13b50d0370935396e01cb5b53762bb8bf999",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat0-soc0-p3-first-calculated": {
+      "height": 540,
+      "markup": "ff7ddd6d77d78390a28a2c72bc365efb6ac963ce903e7d3ba0176866a78a27d5",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat0-soc0-p3-second-direct": {
+      "height": 540,
+      "markup": "ed6c3891b6b6ab2950202172ba8dfdc3110854f501a03b6ef749ce7c89fda169",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat0-soc0-p3-second-calculated": {
+      "height": 540,
+      "markup": "8337718555fb56d0c78e8e19c92ad843bbfaf2cc51ea5138d6c216b29bb4b334",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat0-soc0-p3-last-direct": {
+      "height": 540,
+      "markup": "3d8d6dd814767a539e2ca40846b9f98b934c6f17978da41afa16e0ad0de85992",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat0-soc0-p3-last-calculated": {
+      "height": 540,
+      "markup": "e3b3ccb0a526f893a4290833c14ef5d2b0fd4ab78fe2db824a9a602ffda2447e",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat0-soc0-p3-firsttwo-direct": {
+      "height": 540,
+      "markup": "82e8450a180cb46be7bb340a5e881e7d89d4d483bdb433ca4dd9cb7caa42cca2",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat0-soc0-p3-firsttwo-calculated": {
+      "height": 540,
+      "markup": "e7580fc4782affc53e42a9c1704100a9bde652489a03fa8c75d81970e1265183",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat0-soc0-p3-outer-direct": {
+      "height": 540,
+      "markup": "497cb3b5078a99995c1907a45720198517d898dcaaee319b6d2e2019e310e399",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat0-soc0-p3-outer-calculated": {
+      "height": 540,
+      "markup": "cda713025aadddfdc9b0f481b9c5195c765db0b581b89fb3821f74060f789ebf",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat0-soc0-p3-lasttwo-direct": {
+      "height": 540,
+      "markup": "99442a708df6935a5e2fdb21922a91379e99af658a8a9f360b29833749f6c8cd",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat0-soc0-p3-lasttwo-calculated": {
+      "height": 540,
+      "markup": "2aeca1db31ad6b11d1fa944e5574cf8cb5bebb7a1ecfdf2254c67eb0dc723b72",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat0-soc0-p3-all-direct": {
+      "height": 540,
+      "markup": "888b282fc87e3f34e884c871eaf320e62be8270cb25bcdba387d02364d3306be",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat0-soc0-p3-all-calculated": {
+      "height": 540,
+      "markup": "415041c4c5514960e904fc6e065594402b207a4f33ebf29f7b6cf36f81417d6a",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat1-soc0-p1-none-direct": {
+      "height": 375,
+      "markup": "3260ae48774f9700128dfd40bc182162d782132e25aef4f8a0c466d162a42a93",
+      "styles": "cee834c1decbb2b751274adde57006c8a4c140bc7bbc50752dace24d70d59e33"
+    },
+    "pv1-total1-bat1-soc0-p2-none-direct": {
+      "height": 375,
+      "markup": "3260ae48774f9700128dfd40bc182162d782132e25aef4f8a0c466d162a42a93",
+      "styles": "cee834c1decbb2b751274adde57006c8a4c140bc7bbc50752dace24d70d59e33"
+    },
+    "pv1-total1-bat1-soc0-p2-first-direct": {
+      "height": 540,
+      "markup": "8908d6fc3ae88060ecb068a250382373502990870b3c3d256e1364a43d726005",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat1-soc0-p2-first-calculated": {
+      "height": 540,
+      "markup": "0bd771833fa2df2ef24d11f6c52c1d5c4d9b331b3b77dae1f232681e6f027a1c",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat1-soc0-p2-second-direct": {
+      "height": 540,
+      "markup": "df94431df7b716a88d91929361ff4dff889ff6b7e90dbd9b4381d9562c261aae",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat1-soc0-p2-second-calculated": {
+      "height": 540,
+      "markup": "18e8bf9dac9d4f78828926ef8c0f46935467cfbf96774f3f1e9cb4d0cf850c12",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat1-soc0-p2-all-direct": {
+      "height": 540,
+      "markup": "e15a040941137843ec3e67d0dd06217c005fdd1017618ff842e4f3512b088d5f",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat1-soc0-p2-all-calculated": {
+      "height": 540,
+      "markup": "8fca824b3805e21d54e16f8c3bb2746bd24dd1691c6003f2022b4fcb811ea1f6",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat1-soc0-p3-none-direct": {
+      "height": 375,
+      "markup": "3260ae48774f9700128dfd40bc182162d782132e25aef4f8a0c466d162a42a93",
+      "styles": "cee834c1decbb2b751274adde57006c8a4c140bc7bbc50752dace24d70d59e33"
+    },
+    "pv1-total1-bat1-soc0-p3-first-direct": {
+      "height": 540,
+      "markup": "76e8c1799fc0d0f9937daae3514db6891f86aaef0400614a14593b8a23e7a6f7",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat1-soc0-p3-first-calculated": {
+      "height": 540,
+      "markup": "5159b2a122ff28dbe3b9b766fdc09afd1a3626ce8c86c9d02ca692ae0a4abd01",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat1-soc0-p3-second-direct": {
+      "height": 540,
+      "markup": "5605bf1bc1cf1e141c48f6629f0c3a9f24917703e55ca5a38a43bf913fd8fe0e",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat1-soc0-p3-second-calculated": {
+      "height": 540,
+      "markup": "ab0ff56842acd1cbef66c057b90e1369ce6aa89f0f9cc1d5c8903e474be86e84",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat1-soc0-p3-last-direct": {
+      "height": 540,
+      "markup": "034323df78b3c93cdc9fcf2c5942a748bbbfe56ef20012397f17bcad7bce0414",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat1-soc0-p3-last-calculated": {
+      "height": 540,
+      "markup": "a1c0ac3a810d3d5b9dc6374f8e3424d8422baa697fedd3fe1c8088e8a0fc194a",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat1-soc0-p3-firsttwo-direct": {
+      "height": 540,
+      "markup": "eb34cbfdf72a1978e9e9acfa3a15f1b1a57218ee683c7cc92e677335625d4962",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat1-soc0-p3-firsttwo-calculated": {
+      "height": 540,
+      "markup": "dfa665288fc651f75bb9ae28ba0767a8a03814783ece41db86c889249057d55f",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat1-soc0-p3-outer-direct": {
+      "height": 540,
+      "markup": "0e9a8ed9a23b34d80a6181361b427d28d055450effa8eaba7e79a9359f615b6b",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat1-soc0-p3-outer-calculated": {
+      "height": 540,
+      "markup": "a5c640be42ded4a6a21e9d821df3f7ef5b79dc089df512e1229b7c25448cafb9",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat1-soc0-p3-lasttwo-direct": {
+      "height": 540,
+      "markup": "a7da58f9bcbffca88f6bb9e315c9bc0824e4e880dc4b04c04e225d25bb7662cc",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat1-soc0-p3-lasttwo-calculated": {
+      "height": 540,
+      "markup": "cf04f4bb6e9d338a8f4d8e4946adee36ccbee63ea2b128fd5acae693b71703d7",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat1-soc0-p3-all-direct": {
+      "height": 540,
+      "markup": "b07e079376fbb186a5ecfa6057b553a9340f35ff21690530cce962f5a56dc45a",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat1-soc0-p3-all-calculated": {
+      "height": 540,
+      "markup": "399b4cf29e5dfcf5ceb860db846e6ba4205504df15194eecc8d55bc10bcdc9f1",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat1-soc1-p1-none-direct": {
+      "height": 375,
+      "markup": "3260ae48774f9700128dfd40bc182162d782132e25aef4f8a0c466d162a42a93",
+      "styles": "cee834c1decbb2b751274adde57006c8a4c140bc7bbc50752dace24d70d59e33"
+    },
+    "pv1-total1-bat1-soc1-p2-none-direct": {
+      "height": 375,
+      "markup": "3260ae48774f9700128dfd40bc182162d782132e25aef4f8a0c466d162a42a93",
+      "styles": "cee834c1decbb2b751274adde57006c8a4c140bc7bbc50752dace24d70d59e33"
+    },
+    "pv1-total1-bat1-soc1-p2-first-direct": {
+      "height": 540,
+      "markup": "c178d789fe7f0cc4893bf7253538af20eab307247be964f450e770a57a73b80c",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat1-soc1-p2-first-calculated": {
+      "height": 540,
+      "markup": "f4e95f9dcc503d537763737885c1b2245f9c373f91fd23e8b9a2e173c0cfa669",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat1-soc1-p2-second-direct": {
+      "height": 540,
+      "markup": "f6f77a9c582e8a20764af9715f761cf2079e536b2119fe384a9a7c3dda53cc48",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat1-soc1-p2-second-calculated": {
+      "height": 540,
+      "markup": "d2e5e61c8feec48d79eda39779685e39caf5529d0dc4eaf649c4265cfd5d9901",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat1-soc1-p2-all-direct": {
+      "height": 540,
+      "markup": "30073b62a0e304ce8115c38ba574b4bab6b8ee535042f2ab222116ef71c18266",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat1-soc1-p2-all-calculated": {
+      "height": 540,
+      "markup": "5b4da8a9ed3b6397f91db44d120e6d3c299f6125ef1ff1c683059c5108f7fa06",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat1-soc1-p3-none-direct": {
+      "height": 375,
+      "markup": "3260ae48774f9700128dfd40bc182162d782132e25aef4f8a0c466d162a42a93",
+      "styles": "cee834c1decbb2b751274adde57006c8a4c140bc7bbc50752dace24d70d59e33"
+    },
+    "pv1-total1-bat1-soc1-p3-first-direct": {
+      "height": 540,
+      "markup": "9f9aa108f938c2e79ad97a21a5053fef7c07c99bcad278024e0c6fa8870d5bcb",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat1-soc1-p3-first-calculated": {
+      "height": 540,
+      "markup": "1b942d95e1ee406284434c6895382554adaf580b10b1bf9e52d78491c7705cb1",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat1-soc1-p3-second-direct": {
+      "height": 540,
+      "markup": "dfb61b03f35be541f488b0f18641337c2c7b1bbec5eff8ddb3c6bb22d9179c49",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat1-soc1-p3-second-calculated": {
+      "height": 540,
+      "markup": "c002d5d09392541830ca74103af2a425f91c713f6dbad16b75671b9db6a37f1a",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat1-soc1-p3-last-direct": {
+      "height": 540,
+      "markup": "e05a809f1f438d271f1a43e8fbe2900f2b8d6b17cb5cfadd92a31100618464f3",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat1-soc1-p3-last-calculated": {
+      "height": 540,
+      "markup": "0ce2d0c60d2e86540c1ae2d5c8050cddd9fbd1a30d8a4047a8124c02f2b9a5f9",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat1-soc1-p3-firsttwo-direct": {
+      "height": 540,
+      "markup": "7945bfe61a0a6c5874f924b6a61113c026c324bbbe475ba1d426f5c8c90dc8da",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat1-soc1-p3-firsttwo-calculated": {
+      "height": 540,
+      "markup": "2a484ec49c679b37de93a9542a920b27e4deeb4983bc0809a31b075069de3513",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat1-soc1-p3-outer-direct": {
+      "height": 540,
+      "markup": "f33bfcd2e29017f7a8e80f9b280fb229d2a2a4899b0b6e6c4c97ab27d8b1c58a",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat1-soc1-p3-outer-calculated": {
+      "height": 540,
+      "markup": "44ec858fd5e37142fce57e6d890844de134f8267c97118e85b47788de10b2ba5",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat1-soc1-p3-lasttwo-direct": {
+      "height": 540,
+      "markup": "4ef428c81afa245cde56a3d4576626f89f8af1da3d830a6fef55ec5d4bc293a3",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat1-soc1-p3-lasttwo-calculated": {
+      "height": 540,
+      "markup": "bb677bf9572a64eda91f2e033e86350fdd4f81e71a1d8c826c9cbe86331e3868",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat1-soc1-p3-all-direct": {
+      "height": 540,
+      "markup": "d48eccd16ba590295c0e6cae1c344cae082b64b68e9ac5c7eeb253814c7e37ec",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv1-total1-bat1-soc1-p3-all-calculated": {
+      "height": 540,
+      "markup": "2a7767264128d58a66755fc0548967bf911e430ba835fb3e2223ca4ccaf4de19",
+      "styles": "d2fb0f37eb44f4cebaad12fded2e0fbac0fbb67b8011aa89436901917cdee591"
+    },
+    "pv2-total0-bat0-soc0-p1-none-direct": {
+      "height": 530,
+      "markup": "16c372263f102fa9e9287c880a3aed3ca3c6d91a6638ad4008c1ac3575af268d",
+      "styles": "06ddeaf85bbbe55c285623b6d7a9914d7bfb62304311ca3106cbf4f857ccbaa3"
+    },
+    "pv2-total0-bat0-soc0-p2-none-direct": {
+      "height": 530,
+      "markup": "16c372263f102fa9e9287c880a3aed3ca3c6d91a6638ad4008c1ac3575af268d",
+      "styles": "06ddeaf85bbbe55c285623b6d7a9914d7bfb62304311ca3106cbf4f857ccbaa3"
+    },
+    "pv2-total0-bat0-soc0-p2-first-direct": {
+      "height": 695,
+      "markup": "12d835cea556ac8c93b9100fc05f7719b38f76ed7eb8167a3cb67ce35de6afbf",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat0-soc0-p2-first-calculated": {
+      "height": 695,
+      "markup": "61f74cdc1ee09776635ed5a54697527651c38d90a6586b18ade94f7ab0738d66",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat0-soc0-p2-second-direct": {
+      "height": 695,
+      "markup": "f1aee81584b82e36cdc1795ad6192b52085de65260bf303ab1644907d8c8045a",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat0-soc0-p2-second-calculated": {
+      "height": 695,
+      "markup": "88948426d9c1a3ebb00573d2cf0987dde8440933c69c0c9cafb67d34f7358ecf",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat0-soc0-p2-all-direct": {
+      "height": 695,
+      "markup": "23752f3cfd0dfd84386fc8f0014c403308ecedf032fa2026cd5662ae6d7aba4f",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat0-soc0-p2-all-calculated": {
+      "height": 695,
+      "markup": "d75c39a6eac68ef943c8e20144a58c628627c4d1d1584447ef2597bcb451cbd5",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat0-soc0-p3-none-direct": {
+      "height": 530,
+      "markup": "16c372263f102fa9e9287c880a3aed3ca3c6d91a6638ad4008c1ac3575af268d",
+      "styles": "06ddeaf85bbbe55c285623b6d7a9914d7bfb62304311ca3106cbf4f857ccbaa3"
+    },
+    "pv2-total0-bat0-soc0-p3-first-direct": {
+      "height": 695,
+      "markup": "8340a9cc96bd88c9fb2f019b85e334718d21f9afa6f0a34d60d6491c44f1a04d",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat0-soc0-p3-first-calculated": {
+      "height": 695,
+      "markup": "5a9404ce26bffd9193a6cfc75a7bf576101c509d7473f1dd2367ac2bb1bbe1b6",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat0-soc0-p3-second-direct": {
+      "height": 695,
+      "markup": "bba3672fbe8b94d55a9c78262e27d5f0cfc643e73ef7442387cd64f1e7f832ef",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat0-soc0-p3-second-calculated": {
+      "height": 695,
+      "markup": "a8642e1a9cc4549665374bdcd592bfb80998b15b1dd5c1258eff835184842af4",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat0-soc0-p3-last-direct": {
+      "height": 695,
+      "markup": "fb160bb7b6559b130beda74164e6c4f355db6759ffd4e6bf68e724e6cb8f69f6",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat0-soc0-p3-last-calculated": {
+      "height": 695,
+      "markup": "39a1210bf7e9919aef16bdb781dec9e1ea1c09eb98efedb41800f17489ea1613",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat0-soc0-p3-firsttwo-direct": {
+      "height": 695,
+      "markup": "4a282ceba603c8b039611f130a5b9c522ffa21ea1599d94e92b4f9f6482c4a54",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat0-soc0-p3-firsttwo-calculated": {
+      "height": 695,
+      "markup": "92a234004646b4075e53657cff739c5d5baad58bb31bb83981efb6e275efd397",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat0-soc0-p3-outer-direct": {
+      "height": 695,
+      "markup": "7eca5c78cce9c30da9c79f836ff7979d26d3f28a735ac875e2d4fe93d1078baf",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat0-soc0-p3-outer-calculated": {
+      "height": 695,
+      "markup": "1bb3c854ed6d1f16880a3d435cb43b3dbf42c777c9705a5bd07eb429febbe038",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat0-soc0-p3-lasttwo-direct": {
+      "height": 695,
+      "markup": "4fc7e76821fbca811acdf28269a92860725186e018aa0f7adfa1a00f753a3796",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat0-soc0-p3-lasttwo-calculated": {
+      "height": 695,
+      "markup": "b916210be2fb2165c9736f69a7b16cf5ac47dd6223683f3f6e459a8dfc6d2983",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat0-soc0-p3-all-direct": {
+      "height": 695,
+      "markup": "4eb690ef69bbf8b97989e00fec9f24a0275eaeb54aa2b019ce8dcdacb5f1971f",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat0-soc0-p3-all-calculated": {
+      "height": 695,
+      "markup": "efc1dfc36fe2ffcf67ded842f45831bd1420b1340fb62e3e85012b7a07fefb8f",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat1-soc0-p1-none-direct": {
+      "height": 530,
+      "markup": "37168180ef310ffcf659c12a256ff6f49ca5329819b047ef60077f17ce23c847",
+      "styles": "06ddeaf85bbbe55c285623b6d7a9914d7bfb62304311ca3106cbf4f857ccbaa3"
+    },
+    "pv2-total0-bat1-soc0-p2-none-direct": {
+      "height": 530,
+      "markup": "37168180ef310ffcf659c12a256ff6f49ca5329819b047ef60077f17ce23c847",
+      "styles": "06ddeaf85bbbe55c285623b6d7a9914d7bfb62304311ca3106cbf4f857ccbaa3"
+    },
+    "pv2-total0-bat1-soc0-p2-first-direct": {
+      "height": 695,
+      "markup": "2e18742ecb7102ff637b8318d2d34de91a4e93c4cca31c7224a45030b1a21fd4",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat1-soc0-p2-first-calculated": {
+      "height": 695,
+      "markup": "1409bc8b6bedbe54a34d251cefbd377a4d30e4bb0e37666f57902507da862b25",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat1-soc0-p2-second-direct": {
+      "height": 695,
+      "markup": "dee1a7c80e6c2eba49554c889a28bc2872b8fe0d522cc7de9f8a280ae471d162",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat1-soc0-p2-second-calculated": {
+      "height": 695,
+      "markup": "a6cb56a251e6a09309f8739a6a6d34050fe3a27613576515c92967cdcf213f4f",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat1-soc0-p2-all-direct": {
+      "height": 695,
+      "markup": "6a4fe3aae629e54c45e58380c1196d7c0684ad7f09c7f8b260af1917d5b627c1",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat1-soc0-p2-all-calculated": {
+      "height": 695,
+      "markup": "58df1ff85e6432fad6797619665f60c23ac3fb0c8b62fa1cfe321bfa54326347",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat1-soc0-p3-none-direct": {
+      "height": 530,
+      "markup": "37168180ef310ffcf659c12a256ff6f49ca5329819b047ef60077f17ce23c847",
+      "styles": "06ddeaf85bbbe55c285623b6d7a9914d7bfb62304311ca3106cbf4f857ccbaa3"
+    },
+    "pv2-total0-bat1-soc0-p3-first-direct": {
+      "height": 695,
+      "markup": "b577ae32d242ce741b6c4f8aad4637ec8a99f51efc103e187e514b8e30b0cca9",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat1-soc0-p3-first-calculated": {
+      "height": 695,
+      "markup": "eb3fab272fd9c2273196bb271aa6aaa70173628da13263af3a670bec6b116302",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat1-soc0-p3-second-direct": {
+      "height": 695,
+      "markup": "204beb2398915d26943b1ef427a9bb404f760723ec7adc75985db80d61c7e69d",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat1-soc0-p3-second-calculated": {
+      "height": 695,
+      "markup": "22008187fdd28307f84dad7693a7a331336f0ff020380882a9df13fec446e009",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat1-soc0-p3-last-direct": {
+      "height": 695,
+      "markup": "9306f9505ae06d0ecd2a7ee23b33114b0c3f174e8b45b40f4cf0ecd037074f11",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat1-soc0-p3-last-calculated": {
+      "height": 695,
+      "markup": "f7e7c38908b12629dd866363cba0ec17a4d5e7af7f883daf6873d0e81aee3a5f",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat1-soc0-p3-firsttwo-direct": {
+      "height": 695,
+      "markup": "f5c25cbe1bb6de67c9e2d4a2114fa29a65386faa0b63435809b1507b75fd6127",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat1-soc0-p3-firsttwo-calculated": {
+      "height": 695,
+      "markup": "9025d97ea184d9e9d429691f1b6eff2361fa6d0930c3624cd6b9b515d7a1b98e",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat1-soc0-p3-outer-direct": {
+      "height": 695,
+      "markup": "65aa9e7bb637804e03193912a49419a6571de70852f3eb01b7adcd7dd9950da8",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat1-soc0-p3-outer-calculated": {
+      "height": 695,
+      "markup": "b0a83f0da5c5496acbe22d9fd77e8efde690c9e787f8a187ed19291e8c9ab1a2",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat1-soc0-p3-lasttwo-direct": {
+      "height": 695,
+      "markup": "b196158b75fc93c582ff514bc50d79a9079acfc04cf71843fd1944d41b23fc79",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat1-soc0-p3-lasttwo-calculated": {
+      "height": 695,
+      "markup": "b49946c21844b614a77eb1087ffde537424975750222c1903972f3ce649a9a43",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat1-soc0-p3-all-direct": {
+      "height": 695,
+      "markup": "fffa5092478f04fee8d8661563ca133d15bc514883ec8c4699efc362967ca482",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat1-soc0-p3-all-calculated": {
+      "height": 695,
+      "markup": "e761cd3d9b6e541b3e40945812c4b375789f1d48c04f484f59608d2061f54679",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat1-soc1-p1-none-direct": {
+      "height": 530,
+      "markup": "37168180ef310ffcf659c12a256ff6f49ca5329819b047ef60077f17ce23c847",
+      "styles": "06ddeaf85bbbe55c285623b6d7a9914d7bfb62304311ca3106cbf4f857ccbaa3"
+    },
+    "pv2-total0-bat1-soc1-p2-none-direct": {
+      "height": 530,
+      "markup": "37168180ef310ffcf659c12a256ff6f49ca5329819b047ef60077f17ce23c847",
+      "styles": "06ddeaf85bbbe55c285623b6d7a9914d7bfb62304311ca3106cbf4f857ccbaa3"
+    },
+    "pv2-total0-bat1-soc1-p2-first-direct": {
+      "height": 695,
+      "markup": "3d10686ab2753b456f09a14dedca7995560c7de48ea37621c62e93faf71c1476",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat1-soc1-p2-first-calculated": {
+      "height": 695,
+      "markup": "81bc9225b75f546bf73f194592ea28dc1bb8828ee353d473f2b159ef99aa672b",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat1-soc1-p2-second-direct": {
+      "height": 695,
+      "markup": "ba500e9004c2c6575089f863dca0607271c675327668fed38a97b1b5126491f9",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat1-soc1-p2-second-calculated": {
+      "height": 695,
+      "markup": "ee3c5a3389bc1548734d2c0e888bfc4c03c04190b7c0af5cb4da08dbba6d45b4",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat1-soc1-p2-all-direct": {
+      "height": 695,
+      "markup": "95f015152c06463dd97faeb46be6b241b9884178467355abd9ae8acf907f1035",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat1-soc1-p2-all-calculated": {
+      "height": 695,
+      "markup": "a41fe5888e447f1a5804cdab32fe77b5a7e84eddb0ab61e44699f218ebfb845b",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat1-soc1-p3-none-direct": {
+      "height": 530,
+      "markup": "37168180ef310ffcf659c12a256ff6f49ca5329819b047ef60077f17ce23c847",
+      "styles": "06ddeaf85bbbe55c285623b6d7a9914d7bfb62304311ca3106cbf4f857ccbaa3"
+    },
+    "pv2-total0-bat1-soc1-p3-first-direct": {
+      "height": 695,
+      "markup": "7dc0ed14646a3d657408b4e7aed597ce657c78f62e2228d7b39e646d72b33cc8",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat1-soc1-p3-first-calculated": {
+      "height": 695,
+      "markup": "05db8d78fe3f3368f35a998e326a90d127fa8dbc3b49f558b8a049073a953d20",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat1-soc1-p3-second-direct": {
+      "height": 695,
+      "markup": "2e4d714db4d0b2f6e51fa90b2c0d345fdc2a0fff34fd9f8a04f946961952e0a2",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat1-soc1-p3-second-calculated": {
+      "height": 695,
+      "markup": "254748b8dda6afe0342b82f57dafd0f2e50ef94b5d4463ea641722492423ee80",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat1-soc1-p3-last-direct": {
+      "height": 695,
+      "markup": "358c2036543baa40a2f2b07fb76f303c9abb20b4030094f09f250caa7685ebef",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat1-soc1-p3-last-calculated": {
+      "height": 695,
+      "markup": "6b5af4c1ceb1449d1627fc1f8f5013774e294015024349cc8e12ca60d750040d",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat1-soc1-p3-firsttwo-direct": {
+      "height": 695,
+      "markup": "e5579298035f4bddcec5f51f108a31e2b4f09b7e6339c1ee27d5bdb6692c9fd8",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat1-soc1-p3-firsttwo-calculated": {
+      "height": 695,
+      "markup": "be28b4fa078d894ffaa7c02eb109e005591c72327108c9a28376eaa019990cb9",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat1-soc1-p3-outer-direct": {
+      "height": 695,
+      "markup": "5aba353bc42855f6a7eb25c96f9722ce3cf21ffe85edff657a296b30bab85069",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat1-soc1-p3-outer-calculated": {
+      "height": 695,
+      "markup": "d14a700c4661851d945b942c0ff8176bfe5e28c5e2a1d85da9c344dc1535cc99",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat1-soc1-p3-lasttwo-direct": {
+      "height": 695,
+      "markup": "da679ee5fcc3217780d59718cdbfecb7379940ef7e25d7ebe650be820948e7e7",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat1-soc1-p3-lasttwo-calculated": {
+      "height": 695,
+      "markup": "5c0a3ca34c214b1d36a11a765e0ca3555ffd47367d67e896c4f036ece37cd5fa",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat1-soc1-p3-all-direct": {
+      "height": 695,
+      "markup": "3510eb0de45366960765f586095340b6c372229cdb44b0a61aee3cb283ca5f5f",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total0-bat1-soc1-p3-all-calculated": {
+      "height": 695,
+      "markup": "bfb950295867801caffab7ffa38680c3e64016ca74446c5efae18245f2ce85ea",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat0-soc0-p1-none-direct": {
+      "height": 530,
+      "markup": "16c372263f102fa9e9287c880a3aed3ca3c6d91a6638ad4008c1ac3575af268d",
+      "styles": "06ddeaf85bbbe55c285623b6d7a9914d7bfb62304311ca3106cbf4f857ccbaa3"
+    },
+    "pv2-total1-bat0-soc0-p2-none-direct": {
+      "height": 530,
+      "markup": "16c372263f102fa9e9287c880a3aed3ca3c6d91a6638ad4008c1ac3575af268d",
+      "styles": "06ddeaf85bbbe55c285623b6d7a9914d7bfb62304311ca3106cbf4f857ccbaa3"
+    },
+    "pv2-total1-bat0-soc0-p2-first-direct": {
+      "height": 695,
+      "markup": "6f3e2c82a180b199eaf81ae001f4f0d0ef4cfc7ada78ccfcfe41635cbdf78125",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat0-soc0-p2-first-calculated": {
+      "height": 695,
+      "markup": "12d835cea556ac8c93b9100fc05f7719b38f76ed7eb8167a3cb67ce35de6afbf",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat0-soc0-p2-second-direct": {
+      "height": 695,
+      "markup": "5a6699087f5e45949fad43851c3d9516ec83eb1df687ccd658b7b35e0f468ada",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat0-soc0-p2-second-calculated": {
+      "height": 695,
+      "markup": "f1aee81584b82e36cdc1795ad6192b52085de65260bf303ab1644907d8c8045a",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat0-soc0-p2-all-direct": {
+      "height": 695,
+      "markup": "10ac4bfe2e0096a6b5f49d7f6427d3ea1c6626f098de5555a93d4c11641cd851",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat0-soc0-p2-all-calculated": {
+      "height": 695,
+      "markup": "23752f3cfd0dfd84386fc8f0014c403308ecedf032fa2026cd5662ae6d7aba4f",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat0-soc0-p3-none-direct": {
+      "height": 530,
+      "markup": "16c372263f102fa9e9287c880a3aed3ca3c6d91a6638ad4008c1ac3575af268d",
+      "styles": "06ddeaf85bbbe55c285623b6d7a9914d7bfb62304311ca3106cbf4f857ccbaa3"
+    },
+    "pv2-total1-bat0-soc0-p3-first-direct": {
+      "height": 695,
+      "markup": "103eb1c48aa9dddc0c4087da6218cf573edcf5950d11a4d2634904d32349c50a",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat0-soc0-p3-first-calculated": {
+      "height": 695,
+      "markup": "8340a9cc96bd88c9fb2f019b85e334718d21f9afa6f0a34d60d6491c44f1a04d",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat0-soc0-p3-second-direct": {
+      "height": 695,
+      "markup": "40512254f6d937c3c4bd70fc8899cee1574edbd2708b7ba255dc668f4a6a844a",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat0-soc0-p3-second-calculated": {
+      "height": 695,
+      "markup": "bba3672fbe8b94d55a9c78262e27d5f0cfc643e73ef7442387cd64f1e7f832ef",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat0-soc0-p3-last-direct": {
+      "height": 695,
+      "markup": "93866c2468f95285e4f0a99cd50acc8532d09df66fa47a7dff03a4adf485d222",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat0-soc0-p3-last-calculated": {
+      "height": 695,
+      "markup": "fb160bb7b6559b130beda74164e6c4f355db6759ffd4e6bf68e724e6cb8f69f6",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat0-soc0-p3-firsttwo-direct": {
+      "height": 695,
+      "markup": "7bd6cd3a9f7ce8b11031217dff0c1da669b715cce7df6100bf2bcdb5c2789e7d",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat0-soc0-p3-firsttwo-calculated": {
+      "height": 695,
+      "markup": "4a282ceba603c8b039611f130a5b9c522ffa21ea1599d94e92b4f9f6482c4a54",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat0-soc0-p3-outer-direct": {
+      "height": 695,
+      "markup": "4f9424b0b21ac8c148f15fca84965c0a03b9efc23d1e26e2848979f398708531",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat0-soc0-p3-outer-calculated": {
+      "height": 695,
+      "markup": "7eca5c78cce9c30da9c79f836ff7979d26d3f28a735ac875e2d4fe93d1078baf",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat0-soc0-p3-lasttwo-direct": {
+      "height": 695,
+      "markup": "d34baf0499cef4a8c41560870896a580090db0e9d63d2c54721aa10d3915cefd",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat0-soc0-p3-lasttwo-calculated": {
+      "height": 695,
+      "markup": "4fc7e76821fbca811acdf28269a92860725186e018aa0f7adfa1a00f753a3796",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat0-soc0-p3-all-direct": {
+      "height": 695,
+      "markup": "716eda1479d9499730e29b6c050e1758a0c475a774e67389e53cf22a4b6a8128",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat0-soc0-p3-all-calculated": {
+      "height": 695,
+      "markup": "4eb690ef69bbf8b97989e00fec9f24a0275eaeb54aa2b019ce8dcdacb5f1971f",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat1-soc0-p1-none-direct": {
+      "height": 530,
+      "markup": "37168180ef310ffcf659c12a256ff6f49ca5329819b047ef60077f17ce23c847",
+      "styles": "06ddeaf85bbbe55c285623b6d7a9914d7bfb62304311ca3106cbf4f857ccbaa3"
+    },
+    "pv2-total1-bat1-soc0-p2-none-direct": {
+      "height": 530,
+      "markup": "37168180ef310ffcf659c12a256ff6f49ca5329819b047ef60077f17ce23c847",
+      "styles": "06ddeaf85bbbe55c285623b6d7a9914d7bfb62304311ca3106cbf4f857ccbaa3"
+    },
+    "pv2-total1-bat1-soc0-p2-first-direct": {
+      "height": 695,
+      "markup": "81bc9225b75f546bf73f194592ea28dc1bb8828ee353d473f2b159ef99aa672b",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat1-soc0-p2-first-calculated": {
+      "height": 695,
+      "markup": "2e18742ecb7102ff637b8318d2d34de91a4e93c4cca31c7224a45030b1a21fd4",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat1-soc0-p2-second-direct": {
+      "height": 695,
+      "markup": "ee3c5a3389bc1548734d2c0e888bfc4c03c04190b7c0af5cb4da08dbba6d45b4",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat1-soc0-p2-second-calculated": {
+      "height": 695,
+      "markup": "dee1a7c80e6c2eba49554c889a28bc2872b8fe0d522cc7de9f8a280ae471d162",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat1-soc0-p2-all-direct": {
+      "height": 695,
+      "markup": "a41fe5888e447f1a5804cdab32fe77b5a7e84eddb0ab61e44699f218ebfb845b",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat1-soc0-p2-all-calculated": {
+      "height": 695,
+      "markup": "6a4fe3aae629e54c45e58380c1196d7c0684ad7f09c7f8b260af1917d5b627c1",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat1-soc0-p3-none-direct": {
+      "height": 530,
+      "markup": "37168180ef310ffcf659c12a256ff6f49ca5329819b047ef60077f17ce23c847",
+      "styles": "06ddeaf85bbbe55c285623b6d7a9914d7bfb62304311ca3106cbf4f857ccbaa3"
+    },
+    "pv2-total1-bat1-soc0-p3-first-direct": {
+      "height": 695,
+      "markup": "05db8d78fe3f3368f35a998e326a90d127fa8dbc3b49f558b8a049073a953d20",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat1-soc0-p3-first-calculated": {
+      "height": 695,
+      "markup": "b577ae32d242ce741b6c4f8aad4637ec8a99f51efc103e187e514b8e30b0cca9",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat1-soc0-p3-second-direct": {
+      "height": 695,
+      "markup": "254748b8dda6afe0342b82f57dafd0f2e50ef94b5d4463ea641722492423ee80",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat1-soc0-p3-second-calculated": {
+      "height": 695,
+      "markup": "204beb2398915d26943b1ef427a9bb404f760723ec7adc75985db80d61c7e69d",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat1-soc0-p3-last-direct": {
+      "height": 695,
+      "markup": "6b5af4c1ceb1449d1627fc1f8f5013774e294015024349cc8e12ca60d750040d",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat1-soc0-p3-last-calculated": {
+      "height": 695,
+      "markup": "9306f9505ae06d0ecd2a7ee23b33114b0c3f174e8b45b40f4cf0ecd037074f11",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat1-soc0-p3-firsttwo-direct": {
+      "height": 695,
+      "markup": "be28b4fa078d894ffaa7c02eb109e005591c72327108c9a28376eaa019990cb9",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat1-soc0-p3-firsttwo-calculated": {
+      "height": 695,
+      "markup": "f5c25cbe1bb6de67c9e2d4a2114fa29a65386faa0b63435809b1507b75fd6127",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat1-soc0-p3-outer-direct": {
+      "height": 695,
+      "markup": "d14a700c4661851d945b942c0ff8176bfe5e28c5e2a1d85da9c344dc1535cc99",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat1-soc0-p3-outer-calculated": {
+      "height": 695,
+      "markup": "65aa9e7bb637804e03193912a49419a6571de70852f3eb01b7adcd7dd9950da8",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat1-soc0-p3-lasttwo-direct": {
+      "height": 695,
+      "markup": "5c0a3ca34c214b1d36a11a765e0ca3555ffd47367d67e896c4f036ece37cd5fa",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat1-soc0-p3-lasttwo-calculated": {
+      "height": 695,
+      "markup": "b196158b75fc93c582ff514bc50d79a9079acfc04cf71843fd1944d41b23fc79",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat1-soc0-p3-all-direct": {
+      "height": 695,
+      "markup": "bfb950295867801caffab7ffa38680c3e64016ca74446c5efae18245f2ce85ea",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat1-soc0-p3-all-calculated": {
+      "height": 695,
+      "markup": "fffa5092478f04fee8d8661563ca133d15bc514883ec8c4699efc362967ca482",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat1-soc1-p1-none-direct": {
+      "height": 530,
+      "markup": "37168180ef310ffcf659c12a256ff6f49ca5329819b047ef60077f17ce23c847",
+      "styles": "06ddeaf85bbbe55c285623b6d7a9914d7bfb62304311ca3106cbf4f857ccbaa3"
+    },
+    "pv2-total1-bat1-soc1-p2-none-direct": {
+      "height": 530,
+      "markup": "37168180ef310ffcf659c12a256ff6f49ca5329819b047ef60077f17ce23c847",
+      "styles": "06ddeaf85bbbe55c285623b6d7a9914d7bfb62304311ca3106cbf4f857ccbaa3"
+    },
+    "pv2-total1-bat1-soc1-p2-first-direct": {
+      "height": 695,
+      "markup": "496dbc06d9b9873b6011578e664e1bca28ba8e04567591b1027e2c430e340698",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat1-soc1-p2-first-calculated": {
+      "height": 695,
+      "markup": "3d10686ab2753b456f09a14dedca7995560c7de48ea37621c62e93faf71c1476",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat1-soc1-p2-second-direct": {
+      "height": 695,
+      "markup": "2af3739f3f2e41eb721945b2dfca28fb9ada745aa2baba03884612bc8292bc70",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat1-soc1-p2-second-calculated": {
+      "height": 695,
+      "markup": "ba500e9004c2c6575089f863dca0607271c675327668fed38a97b1b5126491f9",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat1-soc1-p2-all-direct": {
+      "height": 695,
+      "markup": "a73b17022148eaab164b658a162d688dcca1cd6b44b213cd58dbd0f9fe74ffd3",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat1-soc1-p2-all-calculated": {
+      "height": 695,
+      "markup": "95f015152c06463dd97faeb46be6b241b9884178467355abd9ae8acf907f1035",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat1-soc1-p3-none-direct": {
+      "height": 530,
+      "markup": "37168180ef310ffcf659c12a256ff6f49ca5329819b047ef60077f17ce23c847",
+      "styles": "06ddeaf85bbbe55c285623b6d7a9914d7bfb62304311ca3106cbf4f857ccbaa3"
+    },
+    "pv2-total1-bat1-soc1-p3-first-direct": {
+      "height": 695,
+      "markup": "26d356085d2b634e9d928a0cd5ad41e16a2ffed753b3fa55e706a1c274241562",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat1-soc1-p3-first-calculated": {
+      "height": 695,
+      "markup": "7dc0ed14646a3d657408b4e7aed597ce657c78f62e2228d7b39e646d72b33cc8",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat1-soc1-p3-second-direct": {
+      "height": 695,
+      "markup": "2d48e2a512944d3fcb1eb815abfda9aac98439c6aab85e46c79c5fb7e6d4f1b3",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat1-soc1-p3-second-calculated": {
+      "height": 695,
+      "markup": "2e4d714db4d0b2f6e51fa90b2c0d345fdc2a0fff34fd9f8a04f946961952e0a2",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat1-soc1-p3-last-direct": {
+      "height": 695,
+      "markup": "121e30fc08fbf4ff44c6ec6bc179305bea7670ef77186c98fe6eef7a6a1e0c8c",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat1-soc1-p3-last-calculated": {
+      "height": 695,
+      "markup": "358c2036543baa40a2f2b07fb76f303c9abb20b4030094f09f250caa7685ebef",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat1-soc1-p3-firsttwo-direct": {
+      "height": 695,
+      "markup": "ebf562c0d96977f7847020ef06047511e8950c812698c46ffdf8d4e4efb2ea28",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat1-soc1-p3-firsttwo-calculated": {
+      "height": 695,
+      "markup": "e5579298035f4bddcec5f51f108a31e2b4f09b7e6339c1ee27d5bdb6692c9fd8",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat1-soc1-p3-outer-direct": {
+      "height": 695,
+      "markup": "600c49a3aad7c044298f9c99f83ed3c2521b34ae3bfb782f316b19331af62204",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat1-soc1-p3-outer-calculated": {
+      "height": 695,
+      "markup": "5aba353bc42855f6a7eb25c96f9722ce3cf21ffe85edff657a296b30bab85069",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat1-soc1-p3-lasttwo-direct": {
+      "height": 695,
+      "markup": "aaa84e86bfed5887abb7026ed6c2436cb55ffb757744b290d3b3f946f7849061",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat1-soc1-p3-lasttwo-calculated": {
+      "height": 695,
+      "markup": "da679ee5fcc3217780d59718cdbfecb7379940ef7e25d7ebe650be820948e7e7",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat1-soc1-p3-all-direct": {
+      "height": 695,
+      "markup": "cb08d060212c5e7ffd7f123e022320b4a982c4077748dad2b9a1dfea33315b5e",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv2-total1-bat1-soc1-p3-all-calculated": {
+      "height": 695,
+      "markup": "3510eb0de45366960765f586095340b6c372229cdb44b0a61aee3cb283ca5f5f",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat0-soc0-p1-none-direct": {
+      "height": 530,
+      "markup": "b11041018252190883b5ccb5616957aa7d910271bef76e3a605fd50092e8ceda",
+      "styles": "06ddeaf85bbbe55c285623b6d7a9914d7bfb62304311ca3106cbf4f857ccbaa3"
+    },
+    "pv3-total0-bat0-soc0-p2-none-direct": {
+      "height": 530,
+      "markup": "b11041018252190883b5ccb5616957aa7d910271bef76e3a605fd50092e8ceda",
+      "styles": "06ddeaf85bbbe55c285623b6d7a9914d7bfb62304311ca3106cbf4f857ccbaa3"
+    },
+    "pv3-total0-bat0-soc0-p2-first-direct": {
+      "height": 695,
+      "markup": "14b8153e0ad46f0e0cbc0ed33834f00ba6fe6dd25f4edf54036b3686ac2d7446",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat0-soc0-p2-first-calculated": {
+      "height": 695,
+      "markup": "4f90a6dce263c4479157af677f272e5c8a59fe306a4e0fd88365ca0aff3cdf53",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat0-soc0-p2-second-direct": {
+      "height": 695,
+      "markup": "41ec7e42905dc6030323092aa41bd7ab9656e4d5dc857b052949572fa9d23be1",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat0-soc0-p2-second-calculated": {
+      "height": 695,
+      "markup": "308769558266a1c5a51c9c925b3c0694fbd3d6642aa9c45b7b9d225b9a629dbf",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat0-soc0-p2-all-direct": {
+      "height": 695,
+      "markup": "95cf6b10fd56e47406b3c83dd5e938008b3d0827e41e9b099de805b674484869",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat0-soc0-p2-all-calculated": {
+      "height": 695,
+      "markup": "9c81fd23259b3cda06e64c908b1bad6d1d8fd37619b34d1c000b0619050d0e25",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat0-soc0-p3-none-direct": {
+      "height": 530,
+      "markup": "b11041018252190883b5ccb5616957aa7d910271bef76e3a605fd50092e8ceda",
+      "styles": "06ddeaf85bbbe55c285623b6d7a9914d7bfb62304311ca3106cbf4f857ccbaa3"
+    },
+    "pv3-total0-bat0-soc0-p3-first-direct": {
+      "height": 695,
+      "markup": "9893e50c0c84f9b3f0932d21377ee6eb49f423a574e4427f4092fd556c31b558",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat0-soc0-p3-first-calculated": {
+      "height": 695,
+      "markup": "bc86be7708a59458587f997ce6ec5cdc0eb74a692c2c082ef3f0b5c7b2745ed2",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat0-soc0-p3-second-direct": {
+      "height": 695,
+      "markup": "d1a21783a1764a1747e167897352f796a734f82e86abd97d4ff87ff541ceff33",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat0-soc0-p3-second-calculated": {
+      "height": 695,
+      "markup": "d2073a82d00bf205bd726fb34997a9f570961c688296093c06cc8c6c1b0db460",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat0-soc0-p3-last-direct": {
+      "height": 695,
+      "markup": "3f2a4a9e7eab57e82f164fb188f867431df2dc880c007dfe4f65b6fd65d1557e",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat0-soc0-p3-last-calculated": {
+      "height": 695,
+      "markup": "506f532b545e2d2f8741228561730962ef49cdf2208d2e24a98b23819142882d",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat0-soc0-p3-firsttwo-direct": {
+      "height": 695,
+      "markup": "3d4fc1a2e2696873b88174964582a3888e9bbe3ee429e6158e78468ccf766084",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat0-soc0-p3-firsttwo-calculated": {
+      "height": 695,
+      "markup": "1d5366c10903893b51adf0d90a0e667a05c5847c2fe309d21dc5e01962589a69",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat0-soc0-p3-outer-direct": {
+      "height": 695,
+      "markup": "671c9db043163536dec9b9c230d994871f5f6a297a512236f99a86a3e285d07b",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat0-soc0-p3-outer-calculated": {
+      "height": 695,
+      "markup": "76a870d2b5082ece9158de883f70c05e88a2a4d2119f934e35f0fc78fcee3a4a",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat0-soc0-p3-lasttwo-direct": {
+      "height": 695,
+      "markup": "a92ad6c257a3057c26eafbf1b947c64f8b7579c3462a4edc649e651832c67f3f",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat0-soc0-p3-lasttwo-calculated": {
+      "height": 695,
+      "markup": "0223105ec38d89228d458837dd4bab205d1d02b39fc519389ecb4d4a3e35c9f7",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat0-soc0-p3-all-direct": {
+      "height": 695,
+      "markup": "7bc8abfe209397f908a81c5d50d52b5a3f8b8fd2a9e4b22f32a95adf0596ba73",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat0-soc0-p3-all-calculated": {
+      "height": 695,
+      "markup": "1f18cdee02069beeef59c37628f8b58314d0fae33d0abd7c24ebf9fa0fa278a7",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat1-soc0-p1-none-direct": {
+      "height": 530,
+      "markup": "ab21af95533e068bdeccc8b4bfcd66dd03a6f628b26e7015e19fc5615b73cd58",
+      "styles": "06ddeaf85bbbe55c285623b6d7a9914d7bfb62304311ca3106cbf4f857ccbaa3"
+    },
+    "pv3-total0-bat1-soc0-p2-none-direct": {
+      "height": 530,
+      "markup": "ab21af95533e068bdeccc8b4bfcd66dd03a6f628b26e7015e19fc5615b73cd58",
+      "styles": "06ddeaf85bbbe55c285623b6d7a9914d7bfb62304311ca3106cbf4f857ccbaa3"
+    },
+    "pv3-total0-bat1-soc0-p2-first-direct": {
+      "height": 695,
+      "markup": "1a09018201054c1f68477148204382b4c9444deccb689cfe23a413a904bb4f46",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat1-soc0-p2-first-calculated": {
+      "height": 695,
+      "markup": "3752a2116e652a607eee211cd45676feea2bd6d5f2ae6ca45d10b040cf45a15a",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat1-soc0-p2-second-direct": {
+      "height": 695,
+      "markup": "d50fd5d3317bbc8a6e920a05ef8eef5a3f90a1485af2e36a32962a6670ada174",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat1-soc0-p2-second-calculated": {
+      "height": 695,
+      "markup": "3713f7fddcb7d2f86e2c60c2aa327098197e4bdca5028dfc174c87cfda226b21",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat1-soc0-p2-all-direct": {
+      "height": 695,
+      "markup": "041ca8a092caba54d1936ff5bbeb1e2e68aa5481856872815ecb30417d238217",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat1-soc0-p2-all-calculated": {
+      "height": 695,
+      "markup": "791481eeea516f24ebb701bd8fd2f1abc499893c78b1e6564316fe5669c6de08",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat1-soc0-p3-none-direct": {
+      "height": 530,
+      "markup": "ab21af95533e068bdeccc8b4bfcd66dd03a6f628b26e7015e19fc5615b73cd58",
+      "styles": "06ddeaf85bbbe55c285623b6d7a9914d7bfb62304311ca3106cbf4f857ccbaa3"
+    },
+    "pv3-total0-bat1-soc0-p3-first-direct": {
+      "height": 695,
+      "markup": "1e0ad8451c52f44b61d01621f67c6f0a90917f72772ab17d7ea17ecf60869d38",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat1-soc0-p3-first-calculated": {
+      "height": 695,
+      "markup": "018346a6b66e47553a5d4459a07ff0028a2ffd0a0d4db276573cf5f266e70031",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat1-soc0-p3-second-direct": {
+      "height": 695,
+      "markup": "6cfe2b3baed56852c41721348510fd2b45e18a8ba3daa2fcfe20a3ceaffcbfed",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat1-soc0-p3-second-calculated": {
+      "height": 695,
+      "markup": "dad19ea283200a2687e9389d91d91bbac386fbac807e90321619e6da9bdd38af",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat1-soc0-p3-last-direct": {
+      "height": 695,
+      "markup": "1cc8a69d3c400169f5cbf79c710327126ab9ed104be9b79b12f8c1897d11cd74",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat1-soc0-p3-last-calculated": {
+      "height": 695,
+      "markup": "3199caf255e6a1ea3539a95ae7f1c5a88f5cf747acfee2760a36d54e79dec18f",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat1-soc0-p3-firsttwo-direct": {
+      "height": 695,
+      "markup": "e10fe6522b00dd864480367533fb2e7b87cd4156dfa1d82a35d59f5370362336",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat1-soc0-p3-firsttwo-calculated": {
+      "height": 695,
+      "markup": "1e5029e03df9f3a7738fdbb67ed1bf476fa7e3169134a4b21450d262ae7efe92",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat1-soc0-p3-outer-direct": {
+      "height": 695,
+      "markup": "420aa0e07273000a552011b626cf0cfde65549acef8be38aaa7e0ee2d5a45082",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat1-soc0-p3-outer-calculated": {
+      "height": 695,
+      "markup": "ccba7a33e93367aa22f0ed980fdbb3bf18196d59504ff785218d77cefe012486",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat1-soc0-p3-lasttwo-direct": {
+      "height": 695,
+      "markup": "e9a2514a57d70b330ceb1680b176a3847612067de90a0b24ea8c7e7bcdb0bf50",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat1-soc0-p3-lasttwo-calculated": {
+      "height": 695,
+      "markup": "7cf41662c4f5ae90c8ad0d6f660e4e84a8703e35180b564010b2f1a27dcfc18b",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat1-soc0-p3-all-direct": {
+      "height": 695,
+      "markup": "a80d4bba1085cec22a9fe97f229ae1a7a125cbf93080b90f8f7eeeb512465fd2",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat1-soc0-p3-all-calculated": {
+      "height": 695,
+      "markup": "a9b9164d111357ba7ef015dda9b0effe596a6500041c572f9fb43bfa4ff28bba",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat1-soc1-p1-none-direct": {
+      "height": 530,
+      "markup": "ab21af95533e068bdeccc8b4bfcd66dd03a6f628b26e7015e19fc5615b73cd58",
+      "styles": "06ddeaf85bbbe55c285623b6d7a9914d7bfb62304311ca3106cbf4f857ccbaa3"
+    },
+    "pv3-total0-bat1-soc1-p2-none-direct": {
+      "height": 530,
+      "markup": "ab21af95533e068bdeccc8b4bfcd66dd03a6f628b26e7015e19fc5615b73cd58",
+      "styles": "06ddeaf85bbbe55c285623b6d7a9914d7bfb62304311ca3106cbf4f857ccbaa3"
+    },
+    "pv3-total0-bat1-soc1-p2-first-direct": {
+      "height": 695,
+      "markup": "e3bb77119a30bcb2362d46421468e35fc245286fb8a244a5907786b7c726d428",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat1-soc1-p2-first-calculated": {
+      "height": 695,
+      "markup": "37829908e2415e34557a2c0a966c34f94026b7b481bed87cb97738b4b7cbe318",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat1-soc1-p2-second-direct": {
+      "height": 695,
+      "markup": "e18e6ef8ad238a1d8d41a09732ceede7bb5a8e601072fc6d23db096cfb14f8c7",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat1-soc1-p2-second-calculated": {
+      "height": 695,
+      "markup": "1dc37484c627e1e6588da9f91785ba7c0f9fb8c2da399a5b0b7c3c4c111a9e07",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat1-soc1-p2-all-direct": {
+      "height": 695,
+      "markup": "cec21e367bc7da19ac9cab505f6ebb6855064bb0bb76839bbaf5e2a469ff3fe4",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat1-soc1-p2-all-calculated": {
+      "height": 695,
+      "markup": "8ce24eb9a66f3ddbdf3505dff2fd128a4b27717fd007d885b675fab5a63af512",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat1-soc1-p3-none-direct": {
+      "height": 530,
+      "markup": "ab21af95533e068bdeccc8b4bfcd66dd03a6f628b26e7015e19fc5615b73cd58",
+      "styles": "06ddeaf85bbbe55c285623b6d7a9914d7bfb62304311ca3106cbf4f857ccbaa3"
+    },
+    "pv3-total0-bat1-soc1-p3-first-direct": {
+      "height": 695,
+      "markup": "2b6732b74c54f964bd0e5f140a549c518086d9ea0e92842c4613787938fc3d09",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat1-soc1-p3-first-calculated": {
+      "height": 695,
+      "markup": "11cc37e83cb290d1581ba44ffa73d171a10721658a78aa41f894821f0f3e4c26",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat1-soc1-p3-second-direct": {
+      "height": 695,
+      "markup": "1acc798a36edaeeb0d3e8f6b09f80a5caeece99e6839073f7d3d9a042f4cabf8",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat1-soc1-p3-second-calculated": {
+      "height": 695,
+      "markup": "2a912f9cd1addf880da9c2984c2a7b2c52c913541ec9cfcdb4b67efa81d9fdb0",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat1-soc1-p3-last-direct": {
+      "height": 695,
+      "markup": "b2c2754d104e43f86fe9dd2f6317c63d36ad0581a81ec01cba4f1c63f2229ebf",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat1-soc1-p3-last-calculated": {
+      "height": 695,
+      "markup": "9f48df7ff02bc59734ccce4ebb0007620fb954022b45888a280c331aac1f8536",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat1-soc1-p3-firsttwo-direct": {
+      "height": 695,
+      "markup": "48ca303f8634c2508e73fefd72370c7246bb9270ae2187f72fcd38427e5aaa36",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat1-soc1-p3-firsttwo-calculated": {
+      "height": 695,
+      "markup": "56e778504b6fccaba5679435daa817d4f35069d7ad36097ebdc1b75bdb747106",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat1-soc1-p3-outer-direct": {
+      "height": 695,
+      "markup": "8f92906ec8c150ffcd85a35125425b209019f47a59e17e74f28df48f340351ff",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat1-soc1-p3-outer-calculated": {
+      "height": 695,
+      "markup": "6a298af8ff98f8f3b147fb3fddbf8675bcf85761ec5f2f8e6d8b7c8723334454",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat1-soc1-p3-lasttwo-direct": {
+      "height": 695,
+      "markup": "f62446921390a5b3677ca6ee02120b6fc9d48fb3a4b1caa76d70e0d6021ec1a5",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat1-soc1-p3-lasttwo-calculated": {
+      "height": 695,
+      "markup": "7ab087cbe4122ce6e1691e19f70180649117b71e3c89f3791396343c0830e890",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat1-soc1-p3-all-direct": {
+      "height": 695,
+      "markup": "337ba60392a457a9edc47b84871fd3e14e41ac2baa8215b9edc780baf3532faa",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total0-bat1-soc1-p3-all-calculated": {
+      "height": 695,
+      "markup": "aee1b51f8e024131f9fbd2cf792f0e8af97d2e802357e7a1bfd4d09e09ab4961",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat0-soc0-p1-none-direct": {
+      "height": 530,
+      "markup": "b11041018252190883b5ccb5616957aa7d910271bef76e3a605fd50092e8ceda",
+      "styles": "06ddeaf85bbbe55c285623b6d7a9914d7bfb62304311ca3106cbf4f857ccbaa3"
+    },
+    "pv3-total1-bat0-soc0-p2-none-direct": {
+      "height": 530,
+      "markup": "b11041018252190883b5ccb5616957aa7d910271bef76e3a605fd50092e8ceda",
+      "styles": "06ddeaf85bbbe55c285623b6d7a9914d7bfb62304311ca3106cbf4f857ccbaa3"
+    },
+    "pv3-total1-bat0-soc0-p2-first-direct": {
+      "height": 695,
+      "markup": "9d984bf63149b57d19f9aa706d9cbb50e2114e1edf1610b2076a49a06655a0e8",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat0-soc0-p2-first-calculated": {
+      "height": 695,
+      "markup": "14b8153e0ad46f0e0cbc0ed33834f00ba6fe6dd25f4edf54036b3686ac2d7446",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat0-soc0-p2-second-direct": {
+      "height": 695,
+      "markup": "6de67aa6d9ed1ceee38ee2db9826c88ecda9732e4ebc5422d9973e6632570ab7",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat0-soc0-p2-second-calculated": {
+      "height": 695,
+      "markup": "41ec7e42905dc6030323092aa41bd7ab9656e4d5dc857b052949572fa9d23be1",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat0-soc0-p2-all-direct": {
+      "height": 695,
+      "markup": "910e570e215182796ec26746366da534c6bc93ea387beb2b116c527db09b741c",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat0-soc0-p2-all-calculated": {
+      "height": 695,
+      "markup": "95cf6b10fd56e47406b3c83dd5e938008b3d0827e41e9b099de805b674484869",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat0-soc0-p3-none-direct": {
+      "height": 530,
+      "markup": "b11041018252190883b5ccb5616957aa7d910271bef76e3a605fd50092e8ceda",
+      "styles": "06ddeaf85bbbe55c285623b6d7a9914d7bfb62304311ca3106cbf4f857ccbaa3"
+    },
+    "pv3-total1-bat0-soc0-p3-first-direct": {
+      "height": 695,
+      "markup": "28f0a7023762e158c577170a9e5a435a8496d41deb3a6ef8b2bed54320d530f2",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat0-soc0-p3-first-calculated": {
+      "height": 695,
+      "markup": "9893e50c0c84f9b3f0932d21377ee6eb49f423a574e4427f4092fd556c31b558",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat0-soc0-p3-second-direct": {
+      "height": 695,
+      "markup": "65b3e59d9fbb656ce24e287e61ac0bbeb397256363431fbe8581c47e2731efe7",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat0-soc0-p3-second-calculated": {
+      "height": 695,
+      "markup": "d1a21783a1764a1747e167897352f796a734f82e86abd97d4ff87ff541ceff33",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat0-soc0-p3-last-direct": {
+      "height": 695,
+      "markup": "906ed979a0cee78bfbbb2036449c0913e37a4a102160de5de320ee94bf64fb8e",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat0-soc0-p3-last-calculated": {
+      "height": 695,
+      "markup": "3f2a4a9e7eab57e82f164fb188f867431df2dc880c007dfe4f65b6fd65d1557e",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat0-soc0-p3-firsttwo-direct": {
+      "height": 695,
+      "markup": "a1807c22b07158ea787d1c8e71bc942aa71cf666d66efef67bc94ef158657bb7",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat0-soc0-p3-firsttwo-calculated": {
+      "height": 695,
+      "markup": "3d4fc1a2e2696873b88174964582a3888e9bbe3ee429e6158e78468ccf766084",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat0-soc0-p3-outer-direct": {
+      "height": 695,
+      "markup": "290ec33262eceb87a6a5ba9b32355264c070ab2883881aca21dea4a96697d5ab",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat0-soc0-p3-outer-calculated": {
+      "height": 695,
+      "markup": "671c9db043163536dec9b9c230d994871f5f6a297a512236f99a86a3e285d07b",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat0-soc0-p3-lasttwo-direct": {
+      "height": 695,
+      "markup": "20ec54c69162622c5548058db16aeeff6c6dece6cf7a7e62457c8c59c86b4013",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat0-soc0-p3-lasttwo-calculated": {
+      "height": 695,
+      "markup": "a92ad6c257a3057c26eafbf1b947c64f8b7579c3462a4edc649e651832c67f3f",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat0-soc0-p3-all-direct": {
+      "height": 695,
+      "markup": "60b452b5bc85af8337e781c59641ff1651a40bc5b7d625f6d567221550173bc8",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat0-soc0-p3-all-calculated": {
+      "height": 695,
+      "markup": "7bc8abfe209397f908a81c5d50d52b5a3f8b8fd2a9e4b22f32a95adf0596ba73",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat1-soc0-p1-none-direct": {
+      "height": 530,
+      "markup": "ab21af95533e068bdeccc8b4bfcd66dd03a6f628b26e7015e19fc5615b73cd58",
+      "styles": "06ddeaf85bbbe55c285623b6d7a9914d7bfb62304311ca3106cbf4f857ccbaa3"
+    },
+    "pv3-total1-bat1-soc0-p2-none-direct": {
+      "height": 530,
+      "markup": "ab21af95533e068bdeccc8b4bfcd66dd03a6f628b26e7015e19fc5615b73cd58",
+      "styles": "06ddeaf85bbbe55c285623b6d7a9914d7bfb62304311ca3106cbf4f857ccbaa3"
+    },
+    "pv3-total1-bat1-soc0-p2-first-direct": {
+      "height": 695,
+      "markup": "37829908e2415e34557a2c0a966c34f94026b7b481bed87cb97738b4b7cbe318",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat1-soc0-p2-first-calculated": {
+      "height": 695,
+      "markup": "1a09018201054c1f68477148204382b4c9444deccb689cfe23a413a904bb4f46",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat1-soc0-p2-second-direct": {
+      "height": 695,
+      "markup": "1dc37484c627e1e6588da9f91785ba7c0f9fb8c2da399a5b0b7c3c4c111a9e07",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat1-soc0-p2-second-calculated": {
+      "height": 695,
+      "markup": "d50fd5d3317bbc8a6e920a05ef8eef5a3f90a1485af2e36a32962a6670ada174",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat1-soc0-p2-all-direct": {
+      "height": 695,
+      "markup": "8ce24eb9a66f3ddbdf3505dff2fd128a4b27717fd007d885b675fab5a63af512",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat1-soc0-p2-all-calculated": {
+      "height": 695,
+      "markup": "041ca8a092caba54d1936ff5bbeb1e2e68aa5481856872815ecb30417d238217",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat1-soc0-p3-none-direct": {
+      "height": 530,
+      "markup": "ab21af95533e068bdeccc8b4bfcd66dd03a6f628b26e7015e19fc5615b73cd58",
+      "styles": "06ddeaf85bbbe55c285623b6d7a9914d7bfb62304311ca3106cbf4f857ccbaa3"
+    },
+    "pv3-total1-bat1-soc0-p3-first-direct": {
+      "height": 695,
+      "markup": "11cc37e83cb290d1581ba44ffa73d171a10721658a78aa41f894821f0f3e4c26",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat1-soc0-p3-first-calculated": {
+      "height": 695,
+      "markup": "1e0ad8451c52f44b61d01621f67c6f0a90917f72772ab17d7ea17ecf60869d38",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat1-soc0-p3-second-direct": {
+      "height": 695,
+      "markup": "2a912f9cd1addf880da9c2984c2a7b2c52c913541ec9cfcdb4b67efa81d9fdb0",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat1-soc0-p3-second-calculated": {
+      "height": 695,
+      "markup": "6cfe2b3baed56852c41721348510fd2b45e18a8ba3daa2fcfe20a3ceaffcbfed",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat1-soc0-p3-last-direct": {
+      "height": 695,
+      "markup": "9f48df7ff02bc59734ccce4ebb0007620fb954022b45888a280c331aac1f8536",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat1-soc0-p3-last-calculated": {
+      "height": 695,
+      "markup": "1cc8a69d3c400169f5cbf79c710327126ab9ed104be9b79b12f8c1897d11cd74",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat1-soc0-p3-firsttwo-direct": {
+      "height": 695,
+      "markup": "56e778504b6fccaba5679435daa817d4f35069d7ad36097ebdc1b75bdb747106",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat1-soc0-p3-firsttwo-calculated": {
+      "height": 695,
+      "markup": "e10fe6522b00dd864480367533fb2e7b87cd4156dfa1d82a35d59f5370362336",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat1-soc0-p3-outer-direct": {
+      "height": 695,
+      "markup": "6a298af8ff98f8f3b147fb3fddbf8675bcf85761ec5f2f8e6d8b7c8723334454",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat1-soc0-p3-outer-calculated": {
+      "height": 695,
+      "markup": "420aa0e07273000a552011b626cf0cfde65549acef8be38aaa7e0ee2d5a45082",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat1-soc0-p3-lasttwo-direct": {
+      "height": 695,
+      "markup": "7ab087cbe4122ce6e1691e19f70180649117b71e3c89f3791396343c0830e890",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat1-soc0-p3-lasttwo-calculated": {
+      "height": 695,
+      "markup": "e9a2514a57d70b330ceb1680b176a3847612067de90a0b24ea8c7e7bcdb0bf50",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat1-soc0-p3-all-direct": {
+      "height": 695,
+      "markup": "aee1b51f8e024131f9fbd2cf792f0e8af97d2e802357e7a1bfd4d09e09ab4961",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat1-soc0-p3-all-calculated": {
+      "height": 695,
+      "markup": "a80d4bba1085cec22a9fe97f229ae1a7a125cbf93080b90f8f7eeeb512465fd2",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat1-soc1-p1-none-direct": {
+      "height": 530,
+      "markup": "ab21af95533e068bdeccc8b4bfcd66dd03a6f628b26e7015e19fc5615b73cd58",
+      "styles": "06ddeaf85bbbe55c285623b6d7a9914d7bfb62304311ca3106cbf4f857ccbaa3"
+    },
+    "pv3-total1-bat1-soc1-p2-none-direct": {
+      "height": 530,
+      "markup": "ab21af95533e068bdeccc8b4bfcd66dd03a6f628b26e7015e19fc5615b73cd58",
+      "styles": "06ddeaf85bbbe55c285623b6d7a9914d7bfb62304311ca3106cbf4f857ccbaa3"
+    },
+    "pv3-total1-bat1-soc1-p2-first-direct": {
+      "height": 695,
+      "markup": "aaa917abe77a5b8ae0b372f2c6f17985a95cc2079b10468d84b3db5d34f925a4",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat1-soc1-p2-first-calculated": {
+      "height": 695,
+      "markup": "e3bb77119a30bcb2362d46421468e35fc245286fb8a244a5907786b7c726d428",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat1-soc1-p2-second-direct": {
+      "height": 695,
+      "markup": "7b77eaf32e293c19eb1fca60179523d56bd1485be29ba0c7a09eda1f2b13d8d6",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat1-soc1-p2-second-calculated": {
+      "height": 695,
+      "markup": "e18e6ef8ad238a1d8d41a09732ceede7bb5a8e601072fc6d23db096cfb14f8c7",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat1-soc1-p2-all-direct": {
+      "height": 695,
+      "markup": "6790cac7006dfa05eebcbf15f420973a674f958bbc32a84ddbe6307c0c6fc342",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat1-soc1-p2-all-calculated": {
+      "height": 695,
+      "markup": "cec21e367bc7da19ac9cab505f6ebb6855064bb0bb76839bbaf5e2a469ff3fe4",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat1-soc1-p3-none-direct": {
+      "height": 530,
+      "markup": "ab21af95533e068bdeccc8b4bfcd66dd03a6f628b26e7015e19fc5615b73cd58",
+      "styles": "06ddeaf85bbbe55c285623b6d7a9914d7bfb62304311ca3106cbf4f857ccbaa3"
+    },
+    "pv3-total1-bat1-soc1-p3-first-direct": {
+      "height": 695,
+      "markup": "5944a03c0b1273a01a3186a6f098855138fd6746cedcd1cd27909a31dd9f3bd4",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat1-soc1-p3-first-calculated": {
+      "height": 695,
+      "markup": "2b6732b74c54f964bd0e5f140a549c518086d9ea0e92842c4613787938fc3d09",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat1-soc1-p3-second-direct": {
+      "height": 695,
+      "markup": "f8878f68d9be49cd7fc18750496c2e3e61646df989a131200818fc3eba8554d9",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat1-soc1-p3-second-calculated": {
+      "height": 695,
+      "markup": "1acc798a36edaeeb0d3e8f6b09f80a5caeece99e6839073f7d3d9a042f4cabf8",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat1-soc1-p3-last-direct": {
+      "height": 695,
+      "markup": "10c71db6a6244d1d26750f302a6a96fc6671c6f0c954a26cb13580454c57c606",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat1-soc1-p3-last-calculated": {
+      "height": 695,
+      "markup": "b2c2754d104e43f86fe9dd2f6317c63d36ad0581a81ec01cba4f1c63f2229ebf",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat1-soc1-p3-firsttwo-direct": {
+      "height": 695,
+      "markup": "fede2d7700bdbbd6ea9ff951c6654f4d8239cd115e22b344839415ed4363c956",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat1-soc1-p3-firsttwo-calculated": {
+      "height": 695,
+      "markup": "48ca303f8634c2508e73fefd72370c7246bb9270ae2187f72fcd38427e5aaa36",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat1-soc1-p3-outer-direct": {
+      "height": 695,
+      "markup": "0f7d3de318d0e0bb57521b4037caafc795b645a745e1f57ea56a36fd59afcbbc",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat1-soc1-p3-outer-calculated": {
+      "height": 695,
+      "markup": "8f92906ec8c150ffcd85a35125425b209019f47a59e17e74f28df48f340351ff",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat1-soc1-p3-lasttwo-direct": {
+      "height": 695,
+      "markup": "12636a3c0176d58c21d59f86a17c8339e7ec889f9c93850b506f91e760877f79",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat1-soc1-p3-lasttwo-calculated": {
+      "height": 695,
+      "markup": "f62446921390a5b3677ca6ee02120b6fc9d48fb3a4b1caa76d70e0d6021ec1a5",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat1-soc1-p3-all-direct": {
+      "height": 695,
+      "markup": "5b3296a2e1b20c8a4bd418f86662d461514cd52d9eb42b995b89fd2a80a571d1",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    },
+    "pv3-total1-bat1-soc1-p3-all-calculated": {
+      "height": 695,
+      "markup": "337ba60392a457a9edc47b84871fd3e14e41ac2baa8215b9edc780baf3532faa",
+      "styles": "7ddefa05b59194e4475012edbe7862f0fc55b788c93068b3d415c12a58dcf642"
+    }
+  },
+  "panels": {
+    "grid-only-available": {
+      "costs": "074f90c449345098341c11b8e4c15d45591888af3ea493ce8a4088ebc4a28e51",
+      "home": "5675ff9e8bac954435ce093755364c96b5a814486cfa806e337d5bea77ee493a",
+      "grid_import": "48b361f83314be463ffbcc05635b568778a347dc3f6ca0545ca3428d9956b59a"
+    },
+    "grid-only-missing": {
+      "costs": "aa0b9235ff919246d3156b728f3eb7d788f05c98b72b6e5820b5a54fab355e8e",
+      "home": "69c492469e48400a7bb2c7b0875b362cf54a99a2598dabc4238309f1a5b21b0f",
+      "grid_import": "5c4bcf5891974c8cef324808aaefe678ba0ca24cfe4c1f376096b51e6e675bd0"
+    },
+    "solar-only-split-available": {
+      "costs": "c7d40ab51d654e45c270704c194dc15b79ec2a5253630a0c32a706cf01efbc89",
+      "home": "9b1683bff7e81244fcbff2bb2ae18e811e37ae5b1ea5fb1a4db55003aa93509a",
+      "grid_import": "9e85f71a5e4a0e9c27b09f476dd4396ac2cc952c0023df1f0b22e6ec6cd97968",
+      "solar": "c6b8416a5299abba1e343070d22b63a56a95fbe74c8331989531e63671b37f0f"
+    },
+    "solar-only-split-missing": {
+      "costs": "b2b61aa355ea4f337ab748c432fdf715300d8aa98029d5bab03d32d94f517892",
+      "home": "81bd3a65a2f0177fa2468aef76dbbd672a7ad8c27d944973a98529b46df66098",
+      "grid_import": "16e0a031281bf10c469fd71f3e734a78d742add6816348596e37962c59f274ee",
+      "solar": "697273121a554c5c2fadf0fb177dbf58def0c5ffb7b2a7f235db5bd4ac1c4fe7"
+    },
+    "single-pv-partial-available": {
+      "costs": "c7d40ab51d654e45c270704c194dc15b79ec2a5253630a0c32a706cf01efbc89",
+      "home": "1d615ef487debc933fdc927d96b9219d094a478fada9373c6e70ea97045a8a5f",
+      "grid_import": "9e85f71a5e4a0e9c27b09f476dd4396ac2cc952c0023df1f0b22e6ec6cd97968",
+      "solar": "c6b8416a5299abba1e343070d22b63a56a95fbe74c8331989531e63671b37f0f"
+    },
+    "single-pv-partial-missing": {
+      "costs": "b2b61aa355ea4f337ab748c432fdf715300d8aa98029d5bab03d32d94f517892",
+      "home": "597b19d52e495d0b1cff0221a10641a4ca4e75ea22535c27304bb59877f5893a",
+      "grid_import": "16e0a031281bf10c469fd71f3e734a78d742add6816348596e37962c59f274ee",
+      "solar": "697273121a554c5c2fadf0fb177dbf58def0c5ffb7b2a7f235db5bd4ac1c4fe7"
+    },
+    "battery-only-three-available": {
+      "costs": "a09f62ba8a1fb0aa270109c2f01f0653c186369b0f351c855b1fd740e25deff9",
+      "home": "afc4295968a72abb87c37401ca5a549ba055db3b4ae2e11ddb471d840711a2d4",
+      "grid_import": "6c6b785cf96c0e49a02867cd9c8492dad2f4b90d6de6fff46cabd7f62a72d09c",
+      "battery": "c88cfc8ee7455132f292de65826ab90ed1c6eb03dc7c83d9158e9e330e04e19c"
+    },
+    "battery-only-three-missing": {
+      "costs": "4349751ead3ecbd42f3dfe29d2c9c57912d4a84ff37cd4fee6789f54b8c8cb3e",
+      "home": "917a088c11ecd1f214a047035caa6a0f9ac69584624a1605f69364b65fa62645",
+      "grid_import": "df10c88cd68c43c919be1e37a65492fef7547695b5f9f2cd6890d60c70f4a3a7",
+      "battery": "d7f097377efa25adc5aaf5cb82b420baa256c77904a3216abed99f398e26eb43"
+    },
+    "split-hybrid-without-soc-available": {
+      "costs": "de216a6076985c2abcfab04d8af2f31138a636472793837b4181f5e9b3187ab5",
+      "home": "3f03d1ce4d482b37ac5f36f3505324c42650c3f5c71e023cb2587f8b532e07cc",
+      "grid_import": "d38ce333e29f006823d3ad35e2befa9091c580b7d8132398a71fe92e5f49fa78",
+      "solar": "c6b8416a5299abba1e343070d22b63a56a95fbe74c8331989531e63671b37f0f",
+      "battery": "44fcd752825c18df22aaec4cdd1cc020bb700219fbd36c69193e5e0df2bfc6cc"
+    },
+    "split-hybrid-without-soc-missing": {
+      "costs": "e103fd556acb2b9a6c18e83e0f14a093deebc319878404e067b263c825fd7a0a",
+      "home": "a584dd7d0e92bc735876f0471b035ecc538dd7cf7823b38a512265adcab101bd",
+      "grid_import": "4ba7208d0f67e7cbf9b9cdb008758f56ae2c6a4252d1cd1df989b2a8a5f247b6",
+      "solar": "697273121a554c5c2fadf0fb177dbf58def0c5ffb7b2a7f235db5bd4ac1c4fe7",
+      "battery": "48db47fe787df886c48fcb9f479b286b82ca6cb901013929d0712853571ed771"
+    },
+    "three-pv-hybrid-available": {
+      "costs": "de216a6076985c2abcfab04d8af2f31138a636472793837b4181f5e9b3187ab5",
+      "home": "30aca3509ef24918831fdf110e7b281e6b38ec73212990c94982a3675e85b635",
+      "grid_import": "d38ce333e29f006823d3ad35e2befa9091c580b7d8132398a71fe92e5f49fa78",
+      "solar": "c6b8416a5299abba1e343070d22b63a56a95fbe74c8331989531e63671b37f0f",
+      "battery": "14c951cb0ce51512e4fa228f55f523a88e73b9db6398ab832d2150ce70e31947"
+    },
+    "three-pv-hybrid-missing": {
+      "costs": "e103fd556acb2b9a6c18e83e0f14a093deebc319878404e067b263c825fd7a0a",
+      "home": "bdbae56f5db35b8726ccdad865d3002b63187b7d861a6cbf29cf407fc86102a3",
+      "grid_import": "4ba7208d0f67e7cbf9b9cdb008758f56ae2c6a4252d1cd1df989b2a8a5f247b6",
+      "solar": "697273121a554c5c2fadf0fb177dbf58def0c5ffb7b2a7f235db5bd4ac1c4fe7",
+      "battery": "48db47fe787df886c48fcb9f479b286b82ca6cb901013929d0712853571ed771"
+    },
+    "three-pv-hybrid-partial-available": {
+      "costs": "de216a6076985c2abcfab04d8af2f31138a636472793837b4181f5e9b3187ab5",
+      "home": "dd1d7d403423f76b76361b285bd1368f09370902dbf5788d83a9723be42f457f",
+      "grid_import": "d38ce333e29f006823d3ad35e2befa9091c580b7d8132398a71fe92e5f49fa78",
+      "solar": "c6b8416a5299abba1e343070d22b63a56a95fbe74c8331989531e63671b37f0f",
+      "battery": "14c951cb0ce51512e4fa228f55f523a88e73b9db6398ab832d2150ce70e31947"
+    },
+    "three-pv-hybrid-partial-missing": {
+      "costs": "e103fd556acb2b9a6c18e83e0f14a093deebc319878404e067b263c825fd7a0a",
+      "home": "b7a84fac67cf8ec65a793cea6717d86051934bec2e7b19194921e80a92e6367b",
+      "grid_import": "4ba7208d0f67e7cbf9b9cdb008758f56ae2c6a4252d1cd1df989b2a8a5f247b6",
+      "solar": "697273121a554c5c2fadf0fb177dbf58def0c5ffb7b2a7f235db5bd4ac1c4fe7",
+      "battery": "48db47fe787df886c48fcb9f479b286b82ca6cb901013929d0712853571ed771"
+    },
+    "three-phase-aggregate-available": {
+      "costs": "de216a6076985c2abcfab04d8af2f31138a636472793837b4181f5e9b3187ab5",
+      "home": "30aca3509ef24918831fdf110e7b281e6b38ec73212990c94982a3675e85b635",
+      "grid_import": "d38ce333e29f006823d3ad35e2befa9091c580b7d8132398a71fe92e5f49fa78",
+      "solar": "c6b8416a5299abba1e343070d22b63a56a95fbe74c8331989531e63671b37f0f",
+      "battery": "14c951cb0ce51512e4fa228f55f523a88e73b9db6398ab832d2150ce70e31947"
+    },
+    "three-phase-aggregate-missing": {
+      "costs": "e103fd556acb2b9a6c18e83e0f14a093deebc319878404e067b263c825fd7a0a",
+      "home": "bdbae56f5db35b8726ccdad865d3002b63187b7d861a6cbf29cf407fc86102a3",
+      "grid_import": "4ba7208d0f67e7cbf9b9cdb008758f56ae2c6a4252d1cd1df989b2a8a5f247b6",
+      "solar": "697273121a554c5c2fadf0fb177dbf58def0c5ffb7b2a7f235db5bd4ac1c4fe7",
+      "battery": "48db47fe787df886c48fcb9f479b286b82ca6cb901013929d0712853571ed771"
+    },
+    "reference-full-available": {
+      "costs": "de216a6076985c2abcfab04d8af2f31138a636472793837b4181f5e9b3187ab5",
+      "home": "30aca3509ef24918831fdf110e7b281e6b38ec73212990c94982a3675e85b635",
+      "grid_import": "d38ce333e29f006823d3ad35e2befa9091c580b7d8132398a71fe92e5f49fa78",
+      "solar": "c6b8416a5299abba1e343070d22b63a56a95fbe74c8331989531e63671b37f0f",
+      "battery": "14c951cb0ce51512e4fa228f55f523a88e73b9db6398ab832d2150ce70e31947"
+    },
+    "reference-full-missing": {
+      "costs": "e103fd556acb2b9a6c18e83e0f14a093deebc319878404e067b263c825fd7a0a",
+      "home": "bdbae56f5db35b8726ccdad865d3002b63187b7d861a6cbf29cf407fc86102a3",
+      "grid_import": "4ba7208d0f67e7cbf9b9cdb008758f56ae2c6a4252d1cd1df989b2a8a5f247b6",
+      "solar": "697273121a554c5c2fadf0fb177dbf58def0c5ffb7b2a7f235db5bd4ac1c4fe7",
+      "battery": "48db47fe787df886c48fcb9f479b286b82ca6cb901013929d0712853571ed771"
+    }
+  }
+}

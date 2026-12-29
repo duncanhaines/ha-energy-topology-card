@@ -1,0 +1,18 @@
+{
+  "name": "ha-energy-topology-card",
+  "version": "0.9.0-e",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": "24.24.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "test": "node tests/phase-logic-test.js && node tests/foundation-test.js",
+    "verify:source": "node scripts/verify-foundation.cjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "packageManager": "npm@11.21.3"
+}
