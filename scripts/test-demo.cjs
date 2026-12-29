@@ -2,8 +2,19 @@
 const assert=require('node:assert/strict');
 const {options,allowed}=require('../demo/demo.js');
 const {load}=require('../test-support/test-loader.cjs');
-const {testing:{normalizeConfig}}=load();
-const {newCard}=require('../lab/combined-matrix-test.js');
+const {testing:{normalizeConfig,EnergyTopologyCard}}=load();
+global.window={};require('../lab/fixtures.js');
+// Use the freshly built release, not the separately staged regression Lab bundle.
+// Only DOM mounting and unrelated Recorder history requests are stubbed here.
+function mountCostPanel(){
+ const c=new EnergyTopologyCard();
+ const panel={clientWidth:710,innerHTML:'',querySelector:()=>null,querySelectorAll:()=>[]};
+ c.build=()=>{};
+ c.update=()=>{};
+ c.costLoad=()=>{};
+ c.shadowRoot.querySelector=k=>k==='.costs'?panel:null;
+ return {c,panel};
+}
 const originalNow=Date.now;
 let n=0,forecasts=0;
 try{
@@ -26,8 +37,7 @@ try{
      // Exercise the real Costs renderer with the synthetic Predbat metric,
      // then without it so the card independently prices the component forecasts.
      Date.now=()=>fixture.now;
-     const c=newCard();c.setConfig(fixture.cfg);c.hass=fixture.hass;c.view='costs';
-     const panel=c.q('.costs');panel.clientWidth=710;panel.querySelectorAll=()=>[];
+     const {c,panel}=mountCostPanel();c.setConfig(fixture.cfg);c.hass=fixture.hass;c.view='costs';
      const expected=()=>panel.innerHTML.match(/<small>Expected net cost<\/small><b[^>]*>([^<]+)<\/b>/)?.[1];
      c.updateCosts();
      const metricNet=expected();
