@@ -16,12 +16,14 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
       - name: Confirm release metadata is ready
         run: |
           test -f LICENSE
           node -e 'const v=require("./package.json").version;if(!/^[1-9][0-9]*\./.test(v))throw Error("Stamp public release version before deploying")'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version-file: .node-version
           cache: npm

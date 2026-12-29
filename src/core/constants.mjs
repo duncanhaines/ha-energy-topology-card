@@ -1,4 +1,4 @@
-const VERSION='0.9e', W=360;
+const VERSION='1.0.0-beta.1', W=360;
 const PV_KEYS=['pv1','pv2','pv3'];
 const PHASES=['l1','l2','l3'];
 const PHASE_NAMES=Object.freeze({iec:['L1','L2','L3'],abc:['A','B','C'],rst:['R','S','T'],ryb:['R','Y','B'],numeric:['1','2','3']});

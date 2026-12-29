@@ -89,4 +89,4 @@ try{
   const {c}=mount(full,{availability:'unavailable'});const h=detail(c,'home');assert(h.includes('Incoming power now'));assert(h.includes('Power balance unavailable'));assert(!h.includes('grid-only-diagnostics'));
  });
 }finally{Date.now=oldNow;}
-console.log('TOTAL:',pass,'v0.9e final review checks.');
+console.log('TOTAL:',pass,'final UI review checks.');

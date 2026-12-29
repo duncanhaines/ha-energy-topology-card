@@ -1,4 +1,4 @@
-"""Real browser check for v0.9e accessibility names and grid-only warning visibility."""
+"""Real browser check for topology accessibility names and grid-only warning visibility."""
 import re, shutil
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect

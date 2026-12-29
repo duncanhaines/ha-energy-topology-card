@@ -4,7 +4,11 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const root=path.resolve(__dirname,'..'),pkg=require('../package.json');
 assert.equal(process.versions.node,pkg.engines.node,'Use pinned Node version');
 assert.equal(esbuild.version,pkg.devDependencies.esbuild,'Use lockfile-pinned esbuild');
-const version=pkg.version.replace(/\.0-([a-z])(?=$|-)/,'$1').replace(/^(\d+\.\d+)\.0$/,'$1');
+const {VERSION:version}=require('../src/core/constants.mjs');
+const lock=require('../package-lock.json');
+assert.equal(version,pkg.version,'Runtime and package versions must match');
+assert.equal(lock.version,pkg.version,'Lockfile version must match package');
+assert.equal(lock.packages[''].version,pkg.version,'Root lockfile package version must match');
 const licence=fs.readFileSync(path.join(root,'LICENSE'),'utf8').trim();
 assert(!licence.includes('*/'),'Unsafe licence comment terminator');
 const banner='/* HA Energy Topology Card v'+version+' — standalone Lovelace card */\n/*!\n'+licence+'\n*/';
