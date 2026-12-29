@@ -17,7 +17,9 @@ The diagram is a logical energy topology, not an electrical wiring diagram. The 
 
 ## Try the card
 
-The [interactive demo](docs/demo.md) lets you explore the card using example households in Home Assistant’s embedded frontend, without installing anything or connecting to your own Home Assistant.
+**[Launch the interactive demo](https://duncanhaines.github.io/ha-energy-topology-card/)** — explore the card using example households in Home Assistant’s embedded frontend, without installing anything or connecting to your own Home Assistant.
+
+[About the demo](docs/demo.md)
 
 ## Getting started
 
