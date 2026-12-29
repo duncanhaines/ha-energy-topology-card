@@ -54,6 +54,7 @@ For automatic discovery **with extra settings**, set `setup_mode: energy_dashboa
 - [Example configurations](examples/)
 - [Development and tests](docs/development.md)
 - [Changelog](CHANGELOG.md)
+- [Roadmap](ROADMAP.md)
 
 ## Compatibility and privacy
 
