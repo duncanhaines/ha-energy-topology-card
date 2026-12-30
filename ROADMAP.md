@@ -10,7 +10,7 @@ The focus is validating the existing card rather than expanding its scope.
 
 - Complete final live-installation checks and publish the beta and interactive demo.
 - Collect feedback across hardware, tariff providers, Home Assistant versions, mobile and desktop, light and dark themes, and accessibility.
-- Resolve reported regressions, improve compatibility and documentation, and verify HACS custom-repository installation.
+- Resolve reported regressions, improve compatibility and documentation, and broaden testing of the verified HACS custom-repository installation.
 - Progress towards a stable v1.0 release and official HACS listing.
 
 The following features are intentionally reserved for after v1.0. They are not release blockers.
