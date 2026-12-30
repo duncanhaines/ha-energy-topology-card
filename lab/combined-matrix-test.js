@@ -139,6 +139,36 @@ async function run(){
    if(id==='solar')assert.notEqual(text(card,'pv1'),'—');
    faultCount++;
  }
+ // Inactive readings match the equipment idle colour, including independent Today directions.
+ {
+  const {C}=ctx.testing,base=representative.find(c=>c.id==='reference-full').options;
+  const f=window.LabFixtures.create({...base,scenario:'night',time:'21:30',phaseMonitoring:'outer'});
+  Date.now=()=>f.now;
+  const card=newCard();card.setConfig(f.cfg);card.hass=f.hass;
+  const reading=(id)=>card.nodes[id].attrs['--reading-color'];
+  const secondary=(id)=>card.nodes[id].attrs['--daily-secondary'];
+  const state=(id,value)=>{f.states[id].state=String(value);};
+  for(const id of ['pv1','pv2','solar','load_l2'])assert.equal(reading(id),C.idle,id);
+  assert.equal(reading('grid_import'),C.import);assert.equal(reading('battery'),C.discharge);assert.equal(reading('home'),C.home);
+  state('sensor.demo_grid_power',0);state('sensor.demo_battery_power',0);state('sensor.demo_load_l1',0);state('sensor.demo_pv1','unavailable');card.update();
+  for(const id of ['grid_import','battery','load_l1','pv1'])assert.equal(reading(id),C.idle,id);
+  assert.equal(text(card,'pv1'),'—');assert.equal(text(card,'load_l2'),'N/A');
+  for(const [id,value] of Object.entries({import:4,export:0,charge:0,discharge:2,pv1:0,pv2:0,solar:0,l1:0}))state('sensor.demo_'+id+'_daily',value);
+  card.view='today';card.update();
+  for(const id of ['pv1','pv2','solar','load_l1','load_l2'])assert.equal(reading(id),C.idle,id);
+  assert.equal(reading('home'),C.home);
+  assert.equal(reading('grid_import'),C.import);assert.equal(secondary('grid_import'),C.idle);assert.equal(small(card,'grid_import'),'↑ 0.00 kWh');
+  assert.equal(reading('battery'),C.discharge);assert.equal(secondary('battery'),C.idle);
+  for(const [id,value] of Object.entries({import:0,export:3,charge:5,discharge:0}))state('sensor.demo_'+id+'_daily',value);
+  card.update();
+  assert.equal(reading('grid_import'),C.idle);assert.equal(secondary('grid_import'),C.export);
+  assert.equal(reading('battery'),C.idle);assert.equal(secondary('battery'),C.charge);
+  state('sensor.demo_export_daily',0);state('sensor.demo_charge_daily',0);card.update();
+  for(const id of ['grid_import','battery']){assert.equal(reading(id),C.idle);assert.equal(secondary(id),C.idle);assert.equal(card.nodes[id].attrs['--circle-quality'],C.idle);}
+  state('sensor.demo_grid_power',500);state('sensor.demo_battery_power',-500);card.view='live';card.update();
+  assert.equal(reading('grid_import'),C.import);assert.equal(reading('battery'),C.discharge);
+  console.log('PASS: idle reading colours, independent Today import/export and charge/discharge, and Live view restoration.');
+ }
  // Integration switches independent of actual hardware. Data availability is deliberate.
  for(const {options:base} of representative){
   for(const predbat of [false,true])for(const octopus of [false,true])for(const installed of [false,true]){

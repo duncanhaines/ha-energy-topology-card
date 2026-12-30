@@ -1,5 +1,5 @@
 {
-  "src/card/energy-topology-card.mjs": "7fe34b732674a2e31439ec7158102a4111e210deddb5e9cbfc662fc4dee4b7e9",
+  "src/card/energy-topology-card.mjs": "b4a4fb48c89fd5215d83857845a7532bda134fcfcb8ade246838e49a9501d289",
   "src/charts/costs.mjs": "d032647539681f9ebcfe967b6a51e73a349c988bc5246106bef5dcb6200a2a54",
   "src/charts/interaction.mjs": "28a05313da156ca1f0d68b1e3480e26d069d9d243a75e88880f59429b52fd988",
   "src/charts/power.mjs": "dc438dbc778ea975921822345facaa60be2286f6bc9399e9f4eec2c09404c12e",
@@ -37,7 +37,7 @@
   "src/topology/icons.mjs": "66909d390edca17d412c1280ebc0af8d01b3615cca38e94ae069003c4f7ae317",
   "src/topology/layout.mjs": "9a6eff96d444b05b925491fef28f291ecd3dd7e234bf08fbea7ee39bb40fc827",
   "src/topology/markup.mjs": "1009589591397af66a18a064ed377ee9bd9eb1c36a94c4835f37eba2bf626b6e",
-  "src/topology/render.mjs": "1492c8196f857551bacbaf4af660d09a17d294f537d1fb6826851bd39104c49c",
+  "src/topology/render.mjs": "6da4cf9c4530db9e7f7dd2720a870d500436e207b2b27098bb10268b702a17a2",
   "src/ui/costs.mjs": "c51027da8f9ded2e7f7846669b7bbaa74452593126b5f8b0282a8d2764c5c18d",
   "src/ui/detail-primitives.mjs": "7ac514ce1fd78c4e7ce77ac648eb4ed88eb7a744db4bc51895fbb614be406110",
   "src/ui/details.mjs": "f410c81ecd3c1067e9cfbf40f7a6831ed596d415428d0f8ca51e6d193f352a15",
