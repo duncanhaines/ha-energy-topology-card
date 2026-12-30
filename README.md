@@ -6,6 +6,8 @@ It adapts to your installation, from Grid and Home only to solar, a battery and 
 
 > **v1.0.0-beta.1** is the first public beta. Tested primarily with Home Assistant 2026.12.x. Feedback from different setups and HA versions is welcome.
 
+![Energy Topology Card — Live view with solar, battery and three-phase monitoring (example data)](docs/images/energy-topology-card-live.webp)
+
 ## What it shows
 
 - **Live:** power in W/kW, import/export and charge/discharge, battery state of charge, up to three PV strings and phase loads when monitored.
