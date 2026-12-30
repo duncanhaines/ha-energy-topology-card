@@ -25,9 +25,24 @@ The diagram is a logical energy topology, not an electrical wiring diagram. The 
 
 ## Getting started
 
-1. Copy [ha-energy-topology-card.js](dist/ha-energy-topology-card.js) to your HA configuration directory under `www/` (normally `/config/www/`).
-2. Register `/local/ha-energy-topology-card.js?v=1.0.0-beta.1` as a **JavaScript module** in Settings → Dashboards → Resources. If you just created the `www` folder, restart HA first.
-3. Edit your dashboard, add **Energy Topology Card**, and save. Alternatively, add a manual card with:
+### Install using HACS (recommended)
+
+The card is available as a **custom repository** in HACS; it is not yet in the default HACS catalogue.
+
+1. Open **HACS → three-dot menu → Custom repositories**.
+2. Add `https://github.com/duncanhaines/ha-energy-topology-card` and select **Dashboard** as the category.
+3. Open **Energy Topology Card**, select **Download** and choose the published beta release. Enable pre-release updates if you want to receive subsequent beta versions.
+4. Refresh your dashboard. HACS manages the JavaScript resource and future downloads.
+
+If you have an existing manual installation, remove its old `/local/ha-energy-topology-card.js` resource before switching to HACS. Keep your card configuration.
+
+### Manual installation
+
+Download [ha-energy-topology-card.js from a release](https://github.com/duncanhaines/ha-energy-topology-card/releases) (or [dist/](dist/)), copy it to your HA configuration directory under `www/`, and register it as a JavaScript module in **Settings → Dashboards → Resources**. See [installation and updates](docs/installation.md) for the full steps.
+
+### Add the card
+
+Edit your dashboard, add **Energy Topology Card**, and save. Alternatively, add a manual card with:
 
 ```yaml
 type: custom:ha-energy-topology-card

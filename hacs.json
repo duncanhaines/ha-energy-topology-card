@@ -1,4 +1,5 @@
 {
   "name": "Energy Topology Card",
-  "filename": "ha-energy-topology-card.js"
+  "filename": "ha-energy-topology-card.js",
+  "render_readme": true
 }
